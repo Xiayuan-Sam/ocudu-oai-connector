@@ -30,7 +30,17 @@ build/                                    # generated, ignored by git
 
 ## Preparation
 
-Extract the two snapshots listed in [versions.yaml](versions.yaml) into the paths above, preserving symlinks. The directories are treated as read-only inputs: their content digest is checked against the lock file on every build, and `build/` gets disposable copies. See [docs/SOURCES.md](docs/SOURCES.md).
+The two snapshots are pinned to these upstream commits:
+
+| Snapshot | Repository | Branch | Commit | Committed | Tree digest |
+|---|---|---|---|---|---|
+| `repo_ocudu/ocudu-main/` | [`ocudu/ocudu`](https://github.com/ocudu/ocudu) | `main` | `0ad4b6c0ac13e4b22961679d1aa7519a8b41882e` | 2026-12-10 18:32:17 +0100 | `66693df4…` |
+| `repo_oai/openairinterface5g-develop/` | [`OPENAIRINTERFACE/openairinterface5g`](https://github.com/OPENAIRINTERFACE/openairinterface5g) | `develop` | `35b6462438ef5856e5fd6b54c90c81885b1aa4f9` | 2026-12-08 14:08:52 +0100 | `c2a96abf…` |
+
+The commits are provenance, the digests are the lock: exporting either commit and hashing its
+tree reproduces the digest in [versions.yaml](versions.yaml), so any archive of that commit is
+accepted while a newer commit of the same branch is not. Extract the two snapshots into the
+paths above, preserving symlinks. The directories are treated as read-only inputs: their content digest is checked against the lock file on every build, and `build/` gets disposable copies. See [docs/SOURCES.md](docs/SOURCES.md).
 
 Required: Linux, Bash, GNU Make, Git, flock, CMake, Ninja, a C/C++ toolchain, Python 3.10+ and the native build dependencies of both sides (ZeroMQ, mbedTLS, libconfig, and an asn1c that satisfies OAI). This machine uses `/opt/asn1c/bin/asn1c`; set `MBEDTLS_DIR` for a non-system mbedTLS. `python3 -m pip install -r requirements.txt`.
 

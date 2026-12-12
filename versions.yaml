@@ -1,10 +1,20 @@
-# Upstream snapshots this stage builds against, pinned by content digest.
+# Upstream snapshots this project builds against, pinned by content digest.
 # A same-named branch can still differ, so only the digest is authoritative.
-# See docs/SOURCES.md for how the digest is computed and used.
+# The commit and the date are provenance: they say where the tree came from, and
+# they were confirmed by comparing the digest of that commit's tree with the one
+# below. See docs/SOURCES.md for how the digest is computed and used.
 upstream:
   ocudu:
     path: repo_ocudu/ocudu-main
+    repository: https://github.com/ocudu/ocudu
+    branch: main
+    commit: 0ad4b6c0ac13e4b22961679d1aa7519a8b41882e
+    commit_date: "2026-12-10"
     sha256: 66693df46c60957aafbb1f83d3ef5d22ee37caa2ce030e11423ca9e63e4c9d2d
   oai:
     path: repo_oai/openairinterface5g-develop
+    repository: https://github.com/OPENAIRINTERFACE/openairinterface5g
+    branch: develop
+    commit: 35b6462438ef5856e5fd6b54c90c81885b1aa4f9
+    commit_date: "2026-12-08"
     sha256: c2a96abf5e04962729aff92bacd47378672e01ef91256530f9dbb18001c2b995
