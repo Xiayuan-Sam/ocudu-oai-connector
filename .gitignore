@@ -1,0 +1,10 @@
+# Third-party reference sources, not tracked in version control
+repo_oai/
+repo_ocudu/
+/build/
+__pycache__/
+*.pyc
+*.log
+core
+core.*
+/results/
