@@ -1,6 +1,6 @@
 # OCUDU OAI Connector
 
-The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP instead of radios, so one host can drive both stacks. Two milestones are covered here: the UE finds the OCUDU cell in band n78 and reaches `RRC_CONNECTED`, and the same link attaches to a local Open5GS to exercise NAS registration, PDU session setup and the GTP-U user plane.
+The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP instead of radios, so one host can drive both stacks. Three milestones are covered here: the UE finds the OCUDU cell in band n78 and reaches `RRC_CONNECTED`, the same link attaches to a local Open5GS to exercise NAS registration, PDU session setup and the GTP-U user plane, and a matrix runs every whole-cell configuration the OCUDU snapshot ships — other bands, other bandwidths, 2T2R/4T4R and a CU/DU split — against the same nrUE.
 
 ```
 OAI nrUE (ZMQ device)  <-- DL/UL IQ over TCP loopback -->  OCUDU gNB (ZMQ radio)
@@ -24,6 +24,9 @@ src/
   scripts/ue_zmq_stub.py                  # fake UE peer: validates the sockets without OAI
   scripts/verify.sh                       # refuse test targets before a finished build
   link.py                                 # run one isolated link, check it, stop it
+  cases.py                                # matrix: which upstream configuration is which case
+  derive.py                               # matrix: upstream YAML -> ZMQ case, UE arguments
+  matrix.py                               # matrix: run the cases, judge, record, report
   tests/                                  # offline unit tests
 build/                                    # generated, ignored by git
 ```
@@ -63,6 +66,33 @@ PASS
 `make unit` runs the offline tests. `make clean` removes `build/`.
 
 The ZMQ wiring is checked without OAI by `src/scripts/ue_zmq_stub.py`: it binds the UL socket, answers the gNB's sample requests and can dump or inject samples, which is the quickest way to tell a radio problem from a UE problem.
+
+## Configuration matrix
+
+The n78 cell above is one point in the OCUDU configuration library. The matrix runs every
+configuration that describes a whole cell and can start in this harness — n3 FDD, n28 FDD,
+n78 at 10/20/100 MHz, 1T1R, 2T2R, 4T4R and 4T2R — plus the CU/DU split. Configurations that
+cannot run here, including the XnAP example and the picocom front-haul cell, are listed as
+skipped with the reason. The upstream files are only loaded:
+the radio sections are replaced by the ZMQ radio in `results/matrix/<case>/gnb.yml`, and the
+UE command line is derived from the cell the gNB announces, so no configuration is edited and
+no case is tuned until it passes.
+
+```bash
+make matrix DURATION=12                            # all runnable cases plus the skip ledger
+make matrix KIND=cell                              # only the whole-cell configurations
+make matrix CASES=n3_20mhz_fdd_n310 DURATION=20    # one case
+python3 src/matrix.py --list                       # the inventory, with skip reasons
+```
+
+The verdict is `PASS` (gNB RRC setup and UE `RRC_CONNECTED`), `INCOMPLETE` (both sides ran,
+the link stopped at a named step), `FAIL` (a process refused to start or died) or `SKIP` (no
+cell, or an overlay this harness cannot exercise). `make matrix` exits non-zero when a case is
+`FAIL` or `INCOMPLETE`. Every case keeps `gnb.yml`, `gnb.log`, `ue.log` and `verdict.json`, and
+the run writes `results/matrix/matrix.md`. The measured run and the analysis of every failure
+are in [docs/CONFIG_MATRIX.md](docs/CONFIG_MATRIX.md).
+
+Note that `make build` also builds `ocu` and `odu` for the split case.
 
 ## 5GC end-to-end
 

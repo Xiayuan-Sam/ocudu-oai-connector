@@ -15,7 +15,8 @@ fi
 cmake -S build/ocudu-src -B build/ocudu -GNinja -DCMAKE_BUILD_TYPE=Release \
     -DENABLE_ZEROMQ=ON -DENABLE_UHD=OFF -DENABLE_FFTW=OFF -DBUILD_TESTING=OFF \
     -DENABLE_DPDK=OFF -DENABLE_BACKWARD=OFF
-cmake --build build/ocudu --target gnb -j "$jobs"
+# ocu/odu carry the CU/DU split example; gnb is the single-process gNB.
+cmake --build build/ocudu --target gnb ocu odu -j "$jobs"
 cmake -S build/oai-src -B build/oai -GNinja -DOAI_ZMQ=ON
 cmake --build build/oai --target nr-uesoftmodem oai_zmqdevif params_libconfig coding dfts ldpc -j "$jobs"
 echo zmq >build/profile

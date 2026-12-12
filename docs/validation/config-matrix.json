@@ -1,0 +1,972 @@
+{
+  "cases": [
+    {
+      "case": "n78_20mhz_b200",
+      "files": [
+        "gnb_rf_b200_tdd_n78_20mhz.yml"
+      ],
+      "kind": "cell",
+      "note": "n78, 20 MHz, 30 kHz, 1T1R",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n78_custom_cell_properties",
+      "files": [
+        "gnb_custom_cell_properties.yml"
+      ],
+      "kind": "cell",
+      "note": "cells: overrides the inherited cell: PCI 10 at 10 MHz",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 24,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ssb": 30,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 10,
+        "bandwidth_mhz": 10,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "prb": 24,
+        "scs_khz": 30,
+        "offset_to_point_a": 4,
+        "k_ssb": 12,
+        "dl_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 10,
+        "scs_khz": 30,
+        "prb": 24,
+        "srate": 15.36,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n78_20mhz_2x2_ofh",
+      "files": [
+        "gnb_ru_rpqn4800e_tdd_n78_20mhz_2x2.yml"
+      ],
+      "kind": "cell",
+      "note": "2T2R, 20 MHz, qam256",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3600000000,
+        "ssb": 10,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 640000,
+        "band": 78,
+        "dl_freq_mhz": "3600",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 20,
+        "dl_freq_hz": 3600000000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n78_100mhz_4x2_ofh",
+      "files": [
+        "gnb_ru_ran550_tdd_n78_100mhz_4x2.yml"
+      ],
+      "kind": "cell",
+      "note": "4T2R, 100 MHz",
+      "state": "FAIL",
+      "reason": "nrUE aborted: In verify_ue_cap() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/RRC/NR_UE/rrc_UE.c:1953 SRS antenna ports (4) > nb_antennas_tx (2)",
+      "checks": {
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": false,
+        "PRACH": false,
+        "RAR": false,
+        "Msg3": false,
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 273,
+        "band": 78,
+        "dl_freq_hz": 3558180000,
+        "ssb": 144,
+        "ue_tx": 2,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 100,
+        "tx_antennas": 4,
+        "rx_antennas": 2,
+        "arfcn": 637212,
+        "band": 78,
+        "dl_freq_mhz": "3558.18",
+        "prb": 273,
+        "scs_khz": 30,
+        "offset_to_point_a": 24,
+        "k_ssb": 0,
+        "dl_freq_hz": 3558180000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 100,
+        "scs_khz": 30,
+        "prb": 273,
+        "srate": 122.88,
+        "antennas": "4T2R"
+      },
+      "exit_codes": [
+        -6,
+        0
+      ]
+    },
+    {
+      "case": "n78_100mhz_4x4_capacity",
+      "files": [
+        "cell_cfg_mid_band_capacity_layer.yml"
+      ],
+      "kind": "cell",
+      "note": "4T4R, 100 MHz, capacity layer",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 273,
+        "band": 78,
+        "dl_freq_hz": 3549990000,
+        "ssb": 177,
+        "ue_tx": 4,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 100,
+        "tx_antennas": 4,
+        "rx_antennas": 4,
+        "arfcn": 636666,
+        "band": 78,
+        "dl_freq_mhz": "3549.99",
+        "prb": 273,
+        "scs_khz": 30,
+        "offset_to_point_a": 28,
+        "k_ssb": 18,
+        "dl_freq_hz": 3549990000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 100,
+        "scs_khz": 30,
+        "prb": 273,
+        "srate": 122.88,
+        "antennas": "4T4R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n28_10mhz_2x2_coverage",
+      "files": [
+        "cell_cfg_low_band_coverage_layer.yml"
+      ],
+      "kind": "cell",
+      "note": "n28 FDD, 10 MHz, 15 kHz, 2T2R",
+      "state": "INCOMPLETE",
+      "reason": "Msg3 PUSCH was not decoded (crc=KO)",
+      "checks": {
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": false,
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 52,
+        "band": 28,
+        "dl_freq_hz": 763000000,
+        "ssb": 62,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 10,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 152600,
+        "band": 28,
+        "dl_freq_mhz": "763",
+        "prb": 52,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 2,
+        "dl_freq_hz": 763000000
+      },
+      "run": {
+        "band": 28,
+        "bandwidth_mhz": 10,
+        "scs_khz": 15,
+        "prb": 52,
+        "srate": 15.36,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n3_20mhz_fdd_n310",
+      "files": [
+        "gnb_rf_n310_fdd_n3_20mhz.yml"
+      ],
+      "kind": "cell",
+      "note": "n3 FDD, 20 MHz, 15 kHz",
+      "state": "INCOMPLETE",
+      "reason": "Msg3 PUSCH was not decoded (crc=KO)",
+      "checks": {
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": false,
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1843200000,
+        "ssb": 46,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 368640,
+        "band": 3,
+        "dl_freq_mhz": "1843.2",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 3,
+        "k_ssb": 10,
+        "dl_freq_hz": 1843200000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "n3_20mhz_fdd_b210",
+      "files": [
+        "gnb_rf_b210_fdd_srsUE.yml"
+      ],
+      "kind": "cell",
+      "note": "n3 FDD with dedicated PDCCH/PRACH/qam64",
+      "state": "INCOMPLETE",
+      "reason": "Msg3 PUSCH was not decoded (crc=KO)",
+      "checks": {
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": false,
+        "RRC setup": false,
+        "RRC connected": false
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1842500000,
+        "ssb": 486,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 368500,
+        "band": 3,
+        "dl_freq_mhz": "1842.5",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 40,
+        "k_ssb": 6,
+        "dl_freq_hz": 1842500000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "cu_du_split",
+      "files": [
+        "cu.yml",
+        "du_rf_b200_tdd_n78_20mhz.yml"
+      ],
+      "kind": "split",
+      "note": "CU and DU as two processes, F1 over loopback, n78 20 MHz",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "milestones": {
+        "cell up": false,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3750000000,
+        "ssb": 2,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 650000,
+        "band": 78,
+        "dl_freq_mhz": "3750",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 4,
+        "dl_freq_hz": 3750000000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "amf",
+      "files": [
+        "amf.yml"
+      ],
+      "kind": "skip",
+      "note": "needs an AMF pool / SCTP multi-homing setup",
+      "state": "SKIP",
+      "reason": "needs an AMF pool / SCTP multi-homing setup",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "amf_pool",
+      "files": [
+        "amf_pool.yml"
+      ],
+      "kind": "skip",
+      "note": "needs an AMF pool / SCTP multi-homing setup",
+      "state": "SKIP",
+      "reason": "needs an AMF pool / SCTP multi-homing setup",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "amf_sctp_multihoming",
+      "files": [
+        "amf_sctp_multihoming.yml"
+      ],
+      "kind": "skip",
+      "note": "needs an AMF pool / SCTP multi-homing setup",
+      "state": "SKIP",
+      "reason": "needs an AMF pool / SCTP multi-homing setup",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_max_128_ues",
+      "files": [
+        "cell_cfg_max_128_ues.yml"
+      ],
+      "kind": "skip",
+      "note": "capacity overlay for a specific UE count",
+      "state": "SKIP",
+      "reason": "capacity overlay for a specific UE count",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_max_256_ues",
+      "files": [
+        "cell_cfg_max_256_ues.yml"
+      ],
+      "kind": "skip",
+      "note": "capacity overlay for a specific UE count",
+      "state": "SKIP",
+      "reason": "capacity overlay for a specific UE count",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_max_32_ues",
+      "files": [
+        "cell_cfg_max_32_ues.yml"
+      ],
+      "kind": "skip",
+      "note": "capacity overlay for a specific UE count",
+      "state": "SKIP",
+      "reason": "capacity overlay for a specific UE count",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_max_512_ues",
+      "files": [
+        "cell_cfg_max_512_ues.yml"
+      ],
+      "kind": "skip",
+      "note": "capacity overlay for a specific UE count",
+      "state": "SKIP",
+      "reason": "capacity overlay for a specific UE count",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_max_64_ues",
+      "files": [
+        "cell_cfg_max_64_ues.yml"
+      ],
+      "kind": "skip",
+      "note": "capacity overlay for a specific UE count",
+      "state": "SKIP",
+      "reason": "capacity overlay for a specific UE count",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cell_cfg_pucch_narrow_bw",
+      "files": [
+        "cell_cfg_pucch_narrow_bw.yml"
+      ],
+      "kind": "skip",
+      "note": "PUCCH overlay for a specific resource set",
+      "state": "SKIP",
+      "reason": "PUCCH overlay for a specific resource set",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cu_cp",
+      "files": [
+        "cu_cp.yml"
+      ],
+      "kind": "skip",
+      "note": "CU-CP example, cu.yml covers the split case",
+      "state": "SKIP",
+      "reason": "CU-CP example, cu.yml covers the split case",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cu_up",
+      "files": [
+        "cu_up.yml"
+      ],
+      "kind": "skip",
+      "note": "CU-UP example, cu.yml covers the split case",
+      "state": "SKIP",
+      "reason": "CU-UP example, cu.yml covers the split case",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cu_up_f1u_multiple_sockets",
+      "files": [
+        "cu_up_f1u_multiple_sockets.yml"
+      ],
+      "kind": "skip",
+      "note": "CU-UP F1-U socket example, needs a separate CU-CP process",
+      "state": "SKIP",
+      "reason": "CU-UP F1-U socket example, needs a separate CU-CP process",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "cu_up_multiple_cps",
+      "files": [
+        "cu_up_multiple_cps.yml"
+      ],
+      "kind": "skip",
+      "note": "CU-UP placement example, needs separate CU-CP and CU-UP processes",
+      "state": "SKIP",
+      "reason": "CU-UP placement example, needs separate CU-CP and CU-UP processes",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "debug",
+      "files": [
+        "debug.yml"
+      ],
+      "kind": "skip",
+      "note": "logging and capture overlay",
+      "state": "SKIP",
+      "reason": "logging and capture overlay",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "du_f1u_multiple_sockets",
+      "files": [
+        "du_f1u_multiple_sockets.yml"
+      ],
+      "kind": "skip",
+      "note": "DU F1-U socket example, needs a CU to connect to",
+      "state": "SKIP",
+      "reason": "DU F1-U socket example, needs a CU to connect to",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "eps_fallback",
+      "files": [
+        "eps_fallback.yml"
+      ],
+      "kind": "skip",
+      "note": "NAS signalling overlay, needs a core network",
+      "state": "SKIP",
+      "reason": "NAS signalling overlay, needs a core network",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "geo_coordinates",
+      "files": [
+        "geo_coordinates.yml"
+      ],
+      "kind": "skip",
+      "note": "location reporting overlay, needs an LMF",
+      "state": "SKIP",
+      "reason": "location reporting overlay, needs an LMF",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "geo_ntn",
+      "files": [
+        "geo_ntn.yml"
+      ],
+      "kind": "skip",
+      "note": "non-terrestrial network, needs an LMF and satellite ephemeris",
+      "state": "SKIP",
+      "reason": "non-terrestrial network, needs an LMF and satellite ephemeris",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "gnb_ru_picocom_scb_tdd_n78_20mhz",
+      "files": [
+        "gnb_ru_picocom_scb_tdd_n78_20mhz.yml"
+      ],
+      "kind": "skip",
+      "note": "the example does not pass the OCUDU cell validator (PRACH start overlaps PUCCH)",
+      "state": "SKIP",
+      "reason": "the example does not pass the OCUDU cell validator (PRACH start overlaps PUCCH)",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "low_latency",
+      "files": [
+        "low_latency.yml"
+      ],
+      "kind": "skip",
+      "note": "TDD timing overlay for a 20 MHz cell",
+      "state": "SKIP",
+      "reason": "TDD timing overlay for a 20 MHz cell",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "mimo_usrp",
+      "files": [
+        "mimo_usrp.yml"
+      ],
+      "kind": "skip",
+      "note": "antenna overlay, needs a 2T2R cell",
+      "state": "SKIP",
+      "reason": "antenna overlay, needs a 2T2R cell",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "mobility",
+      "files": [
+        "mobility.yml"
+      ],
+      "kind": "skip",
+      "note": "multi-cell mobility overlay, one cell in this harness",
+      "state": "SKIP",
+      "reason": "multi-cell mobility overlay, one cell in this harness",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "ngu_multiple_sockets",
+      "files": [
+        "ngu_multiple_sockets.yml"
+      ],
+      "kind": "skip",
+      "note": "NG-U socket overlay, needs a core network",
+      "state": "SKIP",
+      "reason": "NG-U socket overlay, needs a core network",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "qos",
+      "files": [
+        "qos.yml"
+      ],
+      "kind": "skip",
+      "note": "QoS flow overlay, needs a core network to be observable",
+      "state": "SKIP",
+      "reason": "QoS flow overlay, needs a core network to be observable",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "sibs",
+      "files": [
+        "sibs.yml"
+      ],
+      "kind": "skip",
+      "note": "SIB scheduling overlay, needs neighbour cells to be observable",
+      "state": "SKIP",
+      "reason": "SIB scheduling overlay, needs neighbour cells to be observable",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "slicing",
+      "files": [
+        "slicing.yml"
+      ],
+      "kind": "skip",
+      "note": "slicing overlay, needs a core network to be observable",
+      "state": "SKIP",
+      "reason": "slicing overlay, needs a core network to be observable",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "srb",
+      "files": [
+        "srb.yml"
+      ],
+      "kind": "skip",
+      "note": "SRB overlay, needs a core network to be observable",
+      "state": "SKIP",
+      "reason": "SRB overlay, needs a core network to be observable",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "testmode",
+      "files": [
+        "testmode.yml"
+      ],
+      "kind": "skip",
+      "note": "PHY self-test overlay, no air interface for the nrUE",
+      "state": "SKIP",
+      "reason": "PHY self-test overlay, no air interface for the nrUE",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    },
+    {
+      "case": "xnap",
+      "files": [
+        "xnap.yml"
+      ],
+      "kind": "skip",
+      "note": "binds 10.10.1.0/24 and 10.10.2.0/24, absent on this host, and needs a peer gNB",
+      "state": "SKIP",
+      "reason": "binds 10.10.1.0/24 and 10.10.2.0/24, absent on this host, and needs a peer gNB",
+      "checks": {},
+      "milestones": {},
+      "derived": null,
+      "cell": null,
+      "exit_codes": []
+    }
+  ]
+}

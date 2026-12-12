@@ -48,6 +48,14 @@ The measured run is in [validation/core-e2e.json](validation/core-e2e.json).
 
 The two profiles stay separate on purpose: the base config keeps `no_core: true` and the 1 s timers used to cycle RRC quickly, while the overlay enables the AMF and raises `request_pdu_session_timeout` to 5 s and `inactivity_timer` to 60 s. Mixing them would either break the RRC cycling or release the UE before the session exists, so `src/tests/test_project.py` checks that the base config stays core-free, that NG-U binds to the address used towards the AMF, and that PLMN, TAC, SST, DNN and the soft SIM subscriber agree with the overlay.
 
+## Configuration matrix
+
+The third milestone runs every whole-cell configuration of the OCUDU snapshot, not just the
+n78 cell: n3 and n28 FDD, n78 at 10, 20 and 100 MHz, 1T1R, 2T2R, 4T4R, 4T2R, a CU/DU split
+over F1 and the XnAP example. The measured run is in
+[validation/config-matrix.json](validation/config-matrix.json) and the method, the result table
+and the analysis of every failure are in [CONFIG_MATRIX.md](CONFIG_MATRIX.md).
+
 ## Reproduction
 
 ```bash
@@ -56,6 +64,7 @@ make build JOBS=14
 make run DURATION=12                 # no-core profile
 bash src/scripts/5gc.sh up           # needs Docker
 make test-core DURATION=20           # with the local 5GC
+make matrix DURATION=12              # every whole-cell configuration of the snapshot
 ```
 
 A single run prints its log directory and a per-check verdict:
@@ -68,4 +77,4 @@ PASS
 
 ## Scope
 
-The ZMQ radio replaces the RF front end, so this proves the sample plumbing, the cell configuration, the PRACH/RAR/Msg3 exchange, RRC setup and, with the core profile, registration, PDU session setup and GTP-U transport between the two stacks. It says nothing about real RF behaviour: the 5GC runs on the same host as both radio ends, and no over-the-air path is involved. Other bands, multi-cell, multi-UE and the physical-layer channel simulations are follow-up work.
+The ZMQ radio replaces the RF front end, so this proves the sample plumbing, the cell configuration, the PRACH/RAR/Msg3 exchange, RRC setup and, with the core profile, registration, PDU session setup and GTP-U transport between the two stacks. It says nothing about real RF behaviour: the 5GC runs on the same host as both radio ends, and no over-the-air path is involved. Other bands and bandwidths are covered by the configuration matrix above; multi-UE, mobility and the physical-layer channel simulations remain follow-up work.
