@@ -1,0 +1,45 @@
+{
+  "variant": "attach-n78",
+  "date": "2026-12-12",
+  "profile": "zmq, both snapshots unpatched",
+  "cell": {
+    "band": 78,
+    "channel_bandwidth_MHz": 20,
+    "common_scs": 30,
+    "dl_arfcn": 632628,
+    "dl_freq_MHz": 3489.42,
+    "pci": 1,
+    "plmn": "00101",
+    "tac": 7,
+    "nof_antennas": "1T1R"
+  },
+  "radio": {
+    "device": "zmq",
+    "srate_Msps": 23.04,
+    "dl": "gNB ZMQ_REP bind, UE connect",
+    "ul": "UE ZMQ_REP bind, gNB connect"
+  },
+  "ue": {
+    "binary": "nr-uesoftmodem",
+    "flags": "-r 51 --numerology 1 -E --band 78 -C 3489420000 --ssb 0"
+  },
+  "checks": {
+    "rrc_setup_gNB": true,
+    "rrc_connected_ue": true,
+    "rrc_release": true,
+    "ue_removal_routine": true,
+    "exit_codes": [0, 0],
+    "forced_stop": false,
+    "stop_seconds": 5.197
+  },
+  "counters": {
+    "pusch_crc_ok": 3,
+    "pusch_tbs": [11, 201, 544]
+  },
+  "reproduce": [
+    "make check",
+    "make build JOBS=14",
+    "make run DURATION=12"
+  ],
+  "verdict": "PASS"
+}

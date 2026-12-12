@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+.DEFAULT_GOAL := check
+.NOTPARALLEL:
+.PHONY: check prepare build run unit clean
+DURATION ?= 10
+JOBS ?= 6
+export JOBS DURATION
+export PYTHONDONTWRITEBYTECODE := 1
+# Readers share the selected build. Staging, building and cleanup take the exclusive lock.
+RUN = flock -s Makefile bash src/scripts/verify.sh
+
+check:
+	python3 src/scripts/prepare.py --check
+prepare:
+	flock -x Makefile python3 src/scripts/prepare.py
+build:
+	bash src/scripts/build.sh
+run:
+	$(RUN) src/link.py
+unit:
+	$(RUN) -m unittest discover -s src/tests -v
+clean:
+	flock -x Makefile python3 -c 'from pathlib import Path; import shutil; p=Path("build"); p.exists() and shutil.rmtree(p)'

@@ -1,0 +1,10 @@
+# Upstream snapshots this stage builds against, pinned by content digest.
+# A same-named branch can still differ, so only the digest is authoritative.
+# See docs/SOURCES.md for how the digest is computed and used.
+upstream:
+  ocudu:
+    path: repo_ocudu/ocudu-main
+    sha256: 66693df46c60957aafbb1f83d3ef5d22ee37caa2ce030e11423ca9e63e4c9d2d
+  oai:
+    path: repo_oai/openairinterface5g-develop
+    sha256: c2a96abf5e04962729aff92bacd47378672e01ef91256530f9dbb18001c2b995

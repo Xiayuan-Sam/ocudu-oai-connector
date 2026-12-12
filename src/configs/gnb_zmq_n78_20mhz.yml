@@ -1,0 +1,72 @@
+# OCUDU gNB - 20 MHz / 30 kHz / band n78 / 1T1R over ZeroMQ (soft-sim towards OAI nrUE).
+#
+# Ports (must be the mirror image of the UE side):
+#   OCUDU TX = ZMQ_REP bind tcp://127.0.0.1:2000   (DL samples out)
+#   OCUDU RX = ZMQ_REQ connect tcp://127.0.0.1:2001 (UL samples in)
+#
+# UE side (OAI oai_zmqdevif) must use:
+#   --zmq.[0].rx_channels tcp://127.0.0.1:2000
+#   --zmq.[0].tx_channels tcp://127.0.0.1:2001
+
+gnb_id: 411
+ran_node_name: gnb01
+
+cu_cp:
+  # Bring-up/sweep: release the UE quickly (no 5GC -> no PDU session) so that one run
+  # exercises many PRACH/RAR/Msg3/Msg5/RRC cycles.
+  request_pdu_session_timeout: 1
+  inactivity_timer: 1
+  amf:
+    # Bring-up without a 5GC: the CU-CP activates the cells without waiting for an AMF
+    # (lib/cu_cp/cu_cp_impl.cpp:366, amfs_are_connected()). RRC setup works, NAS/PDU session does not.
+    # Set to false (and start Open5GS) once the air interface is verified.
+    no_core: true
+    addrs: 127.0.0.1
+    port: 38412
+    bind_addrs: 0.0.0.0
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+ru_sdr:
+  device_driver: zmq
+  # comma separated, parsed by apps/units/flexible_o_du/split_8/helpers/ru_sdr_config_translator.cpp
+  device_args: tx_port=tcp://127.0.0.1:2000,rx_port=tcp://127.0.0.1:2001
+  # Must match the UE sampling rate:
+  #   OAI: -r 51 --numerology 1 -E  -> 23.04 Msps (3/4 sampling)
+  #   without -E -> 30.72 Msps (then change this to 30.72)
+  srate: 23.04
+  # The ZMQ radio only accepts gains <= 0 dB.
+  tx_gain: 0
+  rx_gain: 0
+  expert_cfg:
+    # 0.0 = run as fast as the peer feeds samples (faster than real time, good for CI).
+    # 0.9 = roughly real time.
+    low_phy_dl_throttling: 0.0
+
+cell_cfg:
+  dl_arfcn: 632628        # 3489.42 MHz
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 30
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  nof_antennas_dl: 1
+  nof_antennas_ul: 1
+  pusch:
+    # Keep the dedicated baseline aligned with the common DCI 0_0 mask.
+    dmrs_additional_position: 2
+
+log:
+  filename: /tmp/gnb_zmq.log
+  all_level: info
+
+pcap:
+  mac_enable: true
+  mac_filename: /tmp/gnb_zmq_mac.pcap
+  ngap_enable: false
+  ngap_filename: /tmp/gnb_zmq_ngap.pcap
