@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 .DEFAULT_GOAL := check
 .NOTPARALLEL:
-.PHONY: check prepare build run unit clean
+.PHONY: check prepare build run core-up core-down test-core unit clean
 DURATION ?= 10
 JOBS ?= 6
 export JOBS DURATION
@@ -17,6 +17,12 @@ build:
 	bash src/scripts/build.sh
 run:
 	$(RUN) src/link.py
+core-up:
+	bash src/scripts/5gc.sh up
+core-down:
+	bash src/scripts/5gc.sh down
+test-core:
+	$(RUN) src/link.py --core
 unit:
 	$(RUN) -m unittest discover -s src/tests -v
 clean:

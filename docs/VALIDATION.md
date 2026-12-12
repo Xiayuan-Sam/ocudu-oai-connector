@@ -1,6 +1,6 @@
-# Stage 1: ZeroMQ link, band n78
+# Validation record: ZeroMQ link, band n78, local 5GC
 
-This record covers the first milestone only: the OAI nrUE attaches to the OCUDU cell in band n78 through the ZeroMQ radio, with both snapshots used unpatched. Nothing beyond `RRC_CONNECTED` is in scope — there is no core network yet.
+Two milestones are recorded here. First the OAI nrUE attaches to the OCUDU cell in band n78 through the ZeroMQ radio with both snapshots used unpatched. Then the same link attaches to a local Open5GS, which adds NAS registration, the PDU session and the GTP-U user plane.
 
 ## Environment
 
@@ -31,12 +31,31 @@ Uplink transport blocks seen on the shared channel: 11, 201 and 544 bytes, all w
 
 The measured run is in [validation/attach-n78.json](validation/attach-n78.json).
 
+## 5GC end-to-end
+
+The `core` profile layers [gnb_zmq_with_core.yml](../src/configs/gnb_zmq_with_core.yml) on top of the same cell configuration and attaches to the all-in-one Open5GS 2.8.0 container that ships with the OCUDU snapshot (`src/scripts/5gc.sh`). The container default subscriber matches `ue_zmq.conf`, so no manual provisioning is involved.
+
+| Check | Result | Evidence |
+|---|---|---|
+| NG setup | passed | gNB `"NG Setup Procedure" finished successfully` |
+| Registration and NAS security | passed | UE `Received Registration Accept with result 3GPP`, NIA2 integrity, NEA0 ciphering |
+| PDU session setup | passed | gNB `"PDU Session Resource Setup Procedure" finished successfully` |
+| UE address and tunnel | passed | UE `Received PDU Session Establishment Accept, UE IPv4: 10.45.1.2`, `oaitun_ue1` configured |
+| DRB and GTP-U | passed | DRB1 PDCP PDUs plus NG-U `TX PDU`/`RX SDU` with QFI=1 |
+| User-plane reachability | passed | `ping -I oaitun_ue1 -c 3 10.45.0.1`: 3/3, 0 % loss, 14.4-18.1 ms |
+
+The measured run is in [validation/core-e2e.json](validation/core-e2e.json).
+
+The two profiles stay separate on purpose: the base config keeps `no_core: true` and the 1 s timers used to cycle RRC quickly, while the overlay enables the AMF and raises `request_pdu_session_timeout` to 5 s and `inactivity_timer` to 60 s. Mixing them would either break the RRC cycling or release the UE before the session exists, so `src/tests/test_project.py` checks that the base config stays core-free, that NG-U binds to the address used towards the AMF, and that PLMN, TAC, SST, DNN and the soft SIM subscriber agree with the overlay.
+
 ## Reproduction
 
 ```bash
 make check
 make build JOBS=14
-make run DURATION=12
+make run DURATION=12                 # no-core profile
+bash src/scripts/5gc.sh up           # needs Docker
+make test-core DURATION=20           # with the local 5GC
 ```
 
 A single run prints its log directory and a per-check verdict:
@@ -49,4 +68,4 @@ PASS
 
 ## Scope
 
-The ZMQ radio replaces the RF front end, so this proves the sample plumbing, the cell configuration, the PRACH/RAR/Msg3 exchange and RRC setup between the two stacks. It says nothing about real RF behaviour, and because there is no AMF the UE never authenticates, never gets a PDU session and never carries user-plane traffic. Multi-cell, multi-UE and other bands are follow-up work.
+The ZMQ radio replaces the RF front end, so this proves the sample plumbing, the cell configuration, the PRACH/RAR/Msg3 exchange, RRC setup and, with the core profile, registration, PDU session setup and GTP-U transport between the two stacks. It says nothing about real RF behaviour: the 5GC runs on the same host as both radio ends, and no over-the-air path is involved. Other bands, multi-cell, multi-UE and the physical-layer channel simulations are follow-up work.

@@ -1,0 +1,64 @@
+{
+  "variant": "core-e2e",
+  "date": "2026-12-12",
+  "core": {
+    "name": "Open5GS",
+    "version": "2.8.0",
+    "deployment": "single container open5gs_5gc, SBI over 127.0.0.0/8, UPF on ogstun",
+    "plmn": "00101",
+    "tac": 7,
+    "snssai": {"sst": 1},
+    "dnn": "internet",
+    "amf": "10.53.1.2:38412/sctp",
+    "upf": "10.53.1.2:2152/udp",
+    "ue_pool": "10.45.0.0/24",
+    "subscriber": {
+      "imsi": "001010123456780",
+      "key": "00112233445566778899aabbccddeeff",
+      "opc": "63bfa50ee6523365ff14c1f45f88737d",
+      "amf": "8000",
+      "ipv4": "10.45.1.2"
+    }
+  },
+  "gnb": {
+    "overlay": "src/configs/gnb_zmq_with_core.yml",
+    "bind_addrs": "10.53.1.1",
+    "n3": "10.53.1.1:2152",
+    "request_pdu_session_timeout_s": 5,
+    "inactivity_timer_s": 60
+  },
+  "ue": {
+    "config": "src/configs/ue_zmq.conf",
+    "ipv4": "10.45.1.2",
+    "tunnel": "oaitun_ue1",
+    "security": {"integrity": "NIA2", "ciphering": "NEA0"}
+  },
+  "checks": {
+    "rrc_setup": true,
+    "ng_setup": true,
+    "registration_accept": true,
+    "pdu_session_setup_ngap": true,
+    "pdu_session_accept": true,
+    "ue_tunnel_configured": true
+  },
+  "counters": {
+    "pusch_crc_ok": 32,
+    "drb1_ul_pdcp_pdu": 10,
+    "ngu_gtpu_ul_pdu": 11,
+    "ngu_gtpu_dl_pdu": 1
+  },
+  "data_path": {
+    "command": "ping -I oaitun_ue1 -c 3 10.45.0.1",
+    "transmitted": 3,
+    "received": 3,
+    "loss_percent": 0,
+    "rtt_ms": {"min": 14.4, "avg": 16.0, "max": 18.1},
+    "note": "separate run on the same container; the counters above come from the short make test-core capture"
+  },
+  "reproduce": [
+    "bash src/scripts/5gc.sh up",
+    "make build-test",
+    "make test-core DURATION=20"
+  ],
+  "verdict": "PASS"
+}

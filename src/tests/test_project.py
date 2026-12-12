@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
-"""Check the snapshot verification and staging workflow with a minimal local repository."""
+"""Check the snapshot workflow and the agreement between cell, core overlay and soft SIM."""
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import prepare
@@ -49,3 +52,58 @@ class ProjectTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoreProfileTests(unittest.TestCase):
+    """The 5GC overlay, the gNB cell and the soft SIM must describe one network."""
+
+    root = Path(__file__).resolve().parents[1]
+    base = yaml.safe_load((root / "configs/gnb_zmq_n78_20mhz.yml").read_text())
+    core = yaml.safe_load((root / "configs/gnb_zmq_with_core.yml").read_text())
+    ue = (root / "configs/ue_zmq.conf").read_text()
+    subscriber = root.parent / "repo_ocudu/ocudu-main/docker/open5gs/open5gs.env"
+
+    def uicc(self, field):
+        return re.search(rf'{field}\s*=\s*"([^"]+)"', self.ue).group(1)
+
+    def test_base_profile_stays_core_free(self):
+        # The PHY sweeps rely on the fast no-core timers, so the base config
+        # must keep running without an AMF. Only the overlay enables the core.
+        self.assertTrue(self.base["cu_cp"]["amf"]["no_core"])
+        self.assertFalse(self.core["cu_cp"]["amf"]["no_core"])
+
+    def test_overlay_gives_the_core_time_to_answer(self):
+        self.assertGreater(self.core["cu_cp"]["request_pdu_session_timeout"],
+                           self.base["cu_cp"]["request_pdu_session_timeout"])
+        self.assertGreater(self.core["cu_cp"]["inactivity_timer"],
+                           self.base["cu_cp"]["inactivity_timer"])
+
+    def test_tracking_area_matches_the_cell(self):
+        area = self.core["cu_cp"]["amf"]["supported_tracking_areas"][0]
+        self.assertEqual(area["tac"], self.base["cell_cfg"]["tac"])
+        self.assertEqual(area["plmn_list"][0]["plmn"], self.base["cell_cfg"]["plmn"])
+
+    def test_ngu_binds_to_the_signalling_address(self):
+        # A 127.0.0.1 NG-U address is unreachable for a containerised UPF.
+        self.assertEqual(self.core["cu_up"]["ngu"]["socket"][0]["bind_addr"],
+                         self.core["cu_cp"]["amf"]["bind_addrs"])
+        self.assertNotEqual(self.core["cu_cp"]["amf"]["bind_addrs"], "127.0.0.1")
+
+    def test_soft_sim_matches_the_plmn_and_slice(self):
+        area = self.core["cu_cp"]["amf"]["supported_tracking_areas"][0]
+        plmn = area["plmn_list"][0]["plmn"]
+        sst = area["plmn_list"][0]["tai_slice_support_list"][0]["sst"]
+        imsi = self.uicc("imsi")
+        self.assertTrue(imsi.startswith(plmn), f"IMSI {imsi} is outside PLMN {plmn}")
+        self.assertIn(f"nssai_sst = {sst}", self.ue)
+        self.assertIn('dnn = "internet"', self.ue)
+
+    @unittest.skipUnless((root.parent / "repo_ocudu/ocudu-main/docker/open5gs/open5gs.env").exists(),
+                         "OCUDU source snapshot not unpacked")
+    def test_subscriber_matches_the_soft_sim(self):
+        imsi, key, _op_type, opc, amf, _qci, _ip = \
+            re.search(r"^SUBSCRIBER_DB=(\S+)$", self.subscriber.read_text(), re.MULTILINE).group(1).split(",")
+        self.assertEqual(self.uicc("imsi"), imsi)
+        self.assertEqual(self.uicc("key").lower(), key.lower())
+        self.assertEqual(self.uicc("opc").lower(), opc.lower())
+        self.assertEqual(self.uicc("amf").lower(), amf.lower())

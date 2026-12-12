@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+#
+# Overlay that enables a local 5GC (Open5GS) on top of gnb_zmq_n78_20mhz.yml.
+# Usage:
+#   ./src/scripts/run_gnb.sh -c src/configs/gnb_zmq_with_core.yml
+#   gnb -c gnb_zmq_n78_20mhz.yml -c gnb_zmq_with_core.yml
+#
+# Topology assumed by the defaults below:
+#   host  10.53.1.1  (bridge "open5gsnet")
+#   core  10.53.1.2  (open5gs_5gc container: AMF 38412/sctp, UPF 2152/udp)
+#   UE    10.45.1.2  (oaitun_ue1, subscriber 001010123456780)
+#
+# Do not inherit the no-core bring-up timers from the base config: with a real
+# core the PDU session must be allowed to complete and to stay up.
+
+cu_cp:
+  # Base config uses 1 s to cycle RRC quickly; the SMF/UPF need more.
+  request_pdu_session_timeout: 5
+  # Base config uses 1 s; that releases the UE right after the session is up.
+  inactivity_timer: 60
+  amf:
+    no_core: false
+    # AMF SCTP endpoint (Open5GS container).
+    addrs: 10.53.1.2
+    port: 38412
+    # Local SCTP bind address. It must be reachable from the core container and
+    # it is also what the CU-UP derives the NG-U (N3) bind address from, so it
+    # cannot be 127.0.0.1 when the core runs in a Docker network.
+    bind_addrs: 10.53.1.1
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+cu_up:
+  # Explicit NG-U (N3) endpoint. ext_addr is the address advertised to the UPF
+  # in NGAP; keep it equal to bind_addr for the single-host setup.
+  ngu:
+    socket:
+      - bind_addr: 10.53.1.1
+        ext_addr: 10.53.1.1
+
+pcap:
+  ngap_enable: true
+  ngap_filename: /tmp/gnb_zmq_ngap.pcap
