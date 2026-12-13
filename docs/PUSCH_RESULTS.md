@@ -4,48 +4,48 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `pusch_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.3ms, iperf3 UL 15.19 / DL 36.17 Mbps |
-| `pusch_tp_n78_qam64` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_qam256` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_qam64lowse` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_dmrs_pos0` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_dmrs_pos1` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_dmrs_pos3` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n78_rb_4_12` | `transform_precoding` | n78 20M/30k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_tp_n3_15k_fdd` | `transform_precoding` | n3 20M/15k 1T1R | **INCOMPLETE** | Msg3 PUSCH was not decoded (crc=KO) |
-| `pusch_mcs_qam64_qpsk` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.1ms, iperf3 UL 5.22 / DL 42.98 Mbps |
-| `pusch_mcs_qam64_16qam` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.1ms, iperf3 UL 8.78 / DL 38.27 Mbps |
-| `pusch_mcs_qam64_64qam_max28` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.9ms, iperf3 UL 15.61 / DL 44.03 Mbps |
-| `pusch_mcs_qam256_high` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 15.30 / DL 42.46 Mbps |
-| `pusch_mcs_qam64lowse` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.4ms, iperf3 UL 7.26 / DL 41.94 Mbps |
-| `pusch_dmrs_add_pos_0` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 18.07 / DL 46.65 Mbps |
-| `pusch_dmrs_add_pos_1` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.3ms, iperf3 UL 15.86 / DL 40.88 Mbps |
-| `pusch_dmrs_add_pos_3` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.7ms, iperf3 UL 13.60 / DL 36.69 Mbps |
-| `pusch_dmrs_pos3_add_pos_1` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 14.20 / DL 36.17 Mbps |
-| `pusch_fdra_narrow_1_4rb` | `fdra` | n78 20M/30k 1T1R | **INCOMPLETE** | the UE did not receive Registration Accept |
-| `pusch_fdra_bounded_10_20rb` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.5ms, iperf3 UL 8.86 / DL 46.64 Mbps |
-| `pusch_fdra_upper_20_45` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 10.49 / DL 41.92 Mbps |
-| `pusch_fdra_mid_8_30` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.8ms, iperf3 UL 9.44 / DL 39.83 Mbps |
-| `pusch_fdra_pucch_dist_4` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.2ms, iperf3 UL 14.15 / DL 42.98 Mbps |
-| `pusch_tdra_min_k2_1` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.4ms, iperf3 UL 16.35 / DL 41.92 Mbps |
-| `pusch_tdra_min_k2_2` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.7ms, iperf3 UL 16.46 / DL 43.51 Mbps |
-| `pusch_tdra_min_k2_2_15k_fdd` | `tdra` | n3 20M/15k 1T1R | **FAIL** | nrUE aborted: In nr_ue_pusch_scheduler() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c:2864 Slot  |
-| `pusch_tdra_periodic_srs_short` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.5ms, iperf3 UL 14.95 / DL 40.89 Mbps |
-| `pusch_tdra_rep_2_forced` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 15.40 / DL 42.45 Mbps |
-| `pusch_tdra_rep_4_forced` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.68 / DL 41.41 Mbps |
-| `pusch_tdra_ul_heavy_tdd` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.7ms, iperf3 UL 30.33 / DL 22.54 Mbps |
-| `pusch_uci_beta_offsets_high` | `uci_on_pusch` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 14.59 / DL 42.97 Mbps |
-| `pusch_harq_rv_0_only` | `harq` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.4ms, iperf3 UL 16.91 / DL 40.37 Mbps |
-| `pusch_harq_rv_0321` | `harq` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.2ms, iperf3 UL 15.31 / DL 38.79 Mbps |
-| `pusch_mimo_2t2r_ul_rank2` | `mimo` | n78 20M/30k 2T2R | **PASS** | ping 3/3 20.0ms, iperf3 UL 17.12 / DL 26.74 Mbps |
-| `pusch_cg_type1` | `configured_grant` | n78 20M/30k 1T1R | **FAIL** | nrUE aborted: In configure_dedicated_BWP_ul() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/config_ue.c:1869 config |
-| `pusch_cg_type2` | `configured_grant` | n78 20M/30k 1T1R | **FAIL** | nrUE aborted: In configure_dedicated_BWP_ul() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/config_ue.c:1869 config |
-| `pusch_pw_ctrl_cl_phr_alpha07` | `power_control` | n78 20M/30k 1T1R | **PASS** | ping 3/3 13.2ms, iperf3 UL 16.52 / DL 45.07 Mbps |
-| `pusch_ul_freq_shift_7p5khz_n3` | `rf_carrier` | n3 20M/15k 1T1R | **PASS** | ping 3/3 13.8ms, iperf3 UL 30.74 / DL 52.94 Mbps |
-| `pusch_ul_dc_offset_outside` | `rf_carrier` | n78 20M/30k 1T1R | **PASS** | ping 3/3 25.6ms, iperf3 UL 15.25 / DL 38.78 Mbps |
-| `pusch_ul_dc_offset_sc12` | `rf_carrier` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.0ms, iperf3 UL 17.12 / DL 44.55 Mbps |
+| `pusch_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 25.2ms, iperf3 UL 15.56 / DL 36.17 Mbps |
+| `pusch_tp_n78_qam64` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.3ms, iperf3 UL 14.24 / DL 36.69 Mbps |
+| `pusch_tp_n78_qam256` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.2ms, iperf3 UL 16.34 / DL 37.73 Mbps |
+| `pusch_tp_n78_qam64lowse` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.3ms, iperf3 UL 14.93 / DL 36.16 Mbps |
+| `pusch_tp_n78_dmrs_pos0` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.8ms, iperf3 UL 16.14 / DL 35.11 Mbps |
+| `pusch_tp_n78_dmrs_pos1` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 14.86 / DL 29.87 Mbps |
+| `pusch_tp_n78_dmrs_pos3` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.7ms, iperf3 UL 12.68 / DL 36.16 Mbps |
+| `pusch_tp_n78_rb_4_12` | `transform_precoding` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 5.59 / DL 37.75 Mbps |
+| `pusch_tp_n3_15k_fdd` | `transform_precoding` | n3 20M/15k 1T1R | **PASS** | ping 3/3 11.5ms, iperf3 UL 33.57 / DL 49.80 Mbps |
+| `pusch_mcs_qam64_qpsk` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 5.00 / DL 39.31 Mbps |
+| `pusch_mcs_qam64_16qam` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.4ms, iperf3 UL 7.82 / DL 38.26 Mbps |
+| `pusch_mcs_qam64_64qam_max28` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.7ms, iperf3 UL 15.87 / DL 38.27 Mbps |
+| `pusch_mcs_qam256_high` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.50 / DL 40.35 Mbps |
+| `pusch_mcs_qam64lowse` | `mcs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.0ms, iperf3 UL 7.64 / DL 39.31 Mbps |
+| `pusch_dmrs_add_pos_0` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.0ms, iperf3 UL 16.66 / DL 37.74 Mbps |
+| `pusch_dmrs_add_pos_1` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.7ms, iperf3 UL 15.16 / DL 38.26 Mbps |
+| `pusch_dmrs_add_pos_3` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.1ms, iperf3 UL 13.20 / DL 45.07 Mbps |
+| `pusch_dmrs_pos3_add_pos_1` | `dmrs` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.9ms, iperf3 UL 15.01 / DL 36.16 Mbps |
+| `pusch_fdra_narrow_1_4rb` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.5ms, iperf3 UL 1.91 / DL 37.21 Mbps |
+| `pusch_fdra_bounded_10_20rb` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.1ms, iperf3 UL 8.73 / DL 43.51 Mbps |
+| `pusch_fdra_upper_20_45` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.3ms, iperf3 UL 9.48 / DL 38.26 Mbps |
+| `pusch_fdra_mid_8_30` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 8.83 / DL 38.79 Mbps |
+| `pusch_fdra_pucch_dist_4` | `fdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.0ms, iperf3 UL 15.74 / DL 40.36 Mbps |
+| `pusch_tdra_min_k2_1` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.1ms, iperf3 UL 14.23 / DL 37.74 Mbps |
+| `pusch_tdra_min_k2_2` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.5ms, iperf3 UL 14.02 / DL 36.17 Mbps |
+| `pusch_tdra_min_k2_2_15k_fdd` | `tdra` | n3 20M/15k 1T1R | **PASS** | ping 3/3 23.8ms, iperf3 UL 32.66 / DL 49.79 Mbps |
+| `pusch_tdra_periodic_srs_short` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 14.48 / DL 41.41 Mbps |
+| `pusch_tdra_rep_2_forced` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.1ms, iperf3 UL 14.51 / DL 43.49 Mbps |
+| `pusch_tdra_rep_4_forced` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.3ms, iperf3 UL 16.39 / DL 39.32 Mbps |
+| `pusch_tdra_ul_heavy_tdd` | `tdra` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 31.08 / DL 23.06 Mbps |
+| `pusch_uci_beta_offsets_high` | `uci_on_pusch` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.3ms, iperf3 UL 15.88 / DL 44.54 Mbps |
+| `pusch_harq_rv_0_only` | `harq` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 15.32 / DL 41.41 Mbps |
+| `pusch_harq_rv_0321` | `harq` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.2ms, iperf3 UL 16.15 / DL 40.88 Mbps |
+| `pusch_mimo_2t2r_ul_rank2` | `mimo` | n78 20M/30k 2T2R | **PASS** | ping 3/3 27.9ms, iperf3 UL 17.30 / DL 55.55 Mbps |
+| `pusch_cg_type1` | `configured_grant` | n78 20M/30k 1T1R | **PASS** | ping 3/3 6.8ms, iperf3 UL 12.62 / DL 42.99 Mbps |
+| `pusch_cg_type2` | `configured_grant` | n78 20M/30k 1T1R | **PASS** | ping 3/3 8.2ms, iperf3 UL 11.67 / DL 39.83 Mbps |
+| `pusch_pw_ctrl_cl_phr_alpha07` | `power_control` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.7ms, iperf3 UL 16.02 / DL 42.46 Mbps |
+| `pusch_ul_freq_shift_7p5khz_n3` | `rf_carrier` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 31.93 / DL 50.84 Mbps |
+| `pusch_ul_dc_offset_outside` | `rf_carrier` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 14.94 / DL 44.02 Mbps |
+| `pusch_ul_dc_offset_sc12` | `rf_carrier` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 16.04 / DL 37.73 Mbps |
 
-Totals: FAIL 3, INCOMPLETE 9, PASS 28
+Totals: PASS 40
 
 ## 3GPP PUSCH Cases OCUDU Cannot Run (13)
 

@@ -211,6 +211,9 @@ def complete(cell, target):
     cell.setdefault("prb", int(target["prb"]))
     cell.setdefault("offset_to_point_a", 0)
     cell.setdefault("k_ssb", 0)
+    min_k2 = (target.get("pusch") or {}).get("min_k2")
+    if min_k2 is not None and int(min_k2) < 3:
+        cell["rx2tx"] = max(2, int(min_k2))
     return cell
 
 
@@ -230,7 +233,7 @@ def ue_args(cell):
         step = max(1, scs // 15)
         ssb = (12 * offset + k_ssb) // step
     ul_freq_hz = cell.get("ul_freq_hz", cell["dl_freq_hz"])
-    return {
+    out = {
         "numerology": numerology(scs),
         "prb": cell["prb"],
         "band": band,
@@ -240,3 +243,6 @@ def ue_args(cell):
         "ue_tx": cell["rx_antennas"],
         "ue_rx": cell["tx_antennas"],
     }
+    if "rx2tx" in cell:
+        out["rx2tx"] = cell["rx2tx"]
+    return out

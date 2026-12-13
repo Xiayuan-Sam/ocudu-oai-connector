@@ -97,6 +97,34 @@ class PayloadParsingTests(unittest.TestCase):
         self.assertIn("DL NACK=1", summary)
         self.assertIn("UE DL retx=534", summary)
 
+    def test_harq_stats_cg_transition_dtx_vs_real_failures(self):
+        clean_ue = "    DL harq: 500/0 avg code rate 0.9\n    UL harq: 500/0 avg code rate 0.9\n"
+        # Type 1 CG pre-reconf-complete DTX and post-release DTX are exempted when active CG decoded cleanly.
+        cg_transition = (
+            "2026-12-13 [SCHED   ] [I] [188.17] Slot decisions pci=1: UL: ue=0 rnti=0x4602 h_id=1 ss_id=0 rb=[12..18) newtx=true rv=0 tbs=133 k2=0\n"
+            "2026-12-13 [PHY     ] [I] [188.17] PUSCH: rnti=0x4602 harq_id=1 tbs=133 crc=KO iter=6.0 sinr=infdB\n"
+            "2026-12-13 [PHY     ] [I] [189.7] PUSCH: rnti=0x4602 harq_id=2 tbs=133 crc=OK iter=1.0 sinr=44.4dB\n"
+            "2026-12-13 [RRC     ] [I] ue=0 c-rnti=0x4601: DCCH UL rrcReconfigurationComplete\n"
+            "2026-12-13 [RRC     ] [I] ue=0 c-rnti=0x4601: DCCH DL rrcRelease\n"
+            "2026-12-13 [PHY     ] [I] [1.7] PUSCH: rnti=0x4602 harq_id=2 tbs=133 crc=KO iter=6.0 sinr=infdB\n"
+        )
+        ok = payload.harq_stats(cg_transition, clean_ue)
+        self.assertTrue(ok["ok"])
+        self.assertEqual(ok["ul_crc_ko"], 0)
+
+        # Active-window CG crc=KO, finite-SINR CG crc=KO, or dynamic PUSCH crc=KO must still fail.
+        cg_active_ko = (
+            "2026-12-13 [SCHED   ] [I] [188.17] Slot decisions pci=1: UL: ue=0 rnti=0x4602 h_id=1 ss_id=0 rb=[12..18) newtx=true rv=0 tbs=133 k2=0\n"
+            "2026-12-13 [PHY     ] [I] [189.7] PUSCH: rnti=0x4602 harq_id=2 tbs=133 crc=OK iter=1.0 sinr=44.4dB\n"
+            "2026-12-13 [RRC     ] [I] ue=0 c-rnti=0x4601: DCCH UL rrcReconfigurationComplete\n"
+            "2026-12-13 [PHY     ] [I] [200.7] PUSCH: rnti=0x4602 harq_id=3 tbs=133 crc=KO iter=6.0 sinr=infdB\n"
+            "2026-12-13 [PHY     ] [I] [200.17] PUSCH: rnti=0x4601 harq_id=0 tbs=200 crc=KO iter=6.0 sinr=infdB\n"
+            "2026-12-13 [RRC     ] [I] ue=0 c-rnti=0x4601: DCCH DL rrcRelease\n"
+        )
+        bad = payload.harq_stats(cg_active_ko, clean_ue)
+        self.assertFalse(bad["ok"])
+        self.assertEqual(bad["ul_crc_ko"], 2)
+
 
 class PythonTcpLoopbackTests(unittest.TestCase):
     def test_bidirectional_python_tcp_over_loopback(self):

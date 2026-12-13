@@ -1,0 +1,830 @@
+Subject: Support UL Configured Grant Type 1 and Type 2 (CS-RNTI) in NR UE MAC
+
+Implement 3GPP TS 38.214 §6.1.2.3 / TS 38.321 §5.8.2 uplink Configured Grant
+Type 1 and Type 2 support in OAI NR UE MAC:
+
+1. Parse PhysicalCellGroupConfig.cs-RNTI in config_ue.c and store mac->cs_rnti.
+2. Replace the AssertFatal on BWP-UplinkDedicated.configuredGrantConfig with
+   HANDLE_SETUPRELEASE_DIRECT + nr_ue_init_configured_grant(), supporting both
+   Type 1 (rrc-ConfiguredUplinkGrant: timeDomainOffset, timeDomainAllocation,
+   18-bit RIV frequencyDomainAllocation, antennaPort, mcsAndTBS, DMRS config)
+   and Type 2 (CS-RNTI DCI format 0_1 activation / release).
+3. Monitor TYPE_CS_RNTI_ on UE-specific search spaces in
+   nr_ue_dci_configuration.c when cs-RNTI and configuredGrantConfig are active,
+   hashing search space candidates with C-RNTI per TS 38.213 §10.1.
+4. Recognize TYPE_CS_RNTI_ in get_rnti_type(), nr_extract_dci_info(), and
+   nr_ue_process_dci_ul_01(): NDI=0 activates (or releases) Type 2 CG and
+   triggers the 0-byte Configured Grant Confirmation MAC CE (LCID 0x37);
+   NDI=1 schedules CG HARQ retransmissions using CG MCS table without toggling
+   new_data_indicator.
+5. Schedule periodic CG PUSCH occasions in nr_ue_ul_scheduler() with CS-RNTI,
+   TS 38.321 §5.4.1 HARQ process ID, dynamic-grant override, TDD symbol check,
+   and CG-UCI-OnPUSCH beta offsets when UCI is multiplexed onto CG PUSCH.
+
+--- a/openair2/LAYER2/NR_MAC_UE/config_ue.c
++++ b/openair2/LAYER2/NR_MAC_UE/config_ue.c
+@@ -1866,7 +1866,14 @@
+         setup_srsconfig(bwp, ul_dedicated->srs_Config->choice.setup, bwp->srs_Config);
+       }
+     }
+-    AssertFatal(!ul_dedicated->configuredGrantConfig, "configuredGrantConfig not supported\n");
++    if (ul_dedicated->configuredGrantConfig) {
++      HANDLE_SETUPRELEASE_DIRECT(bwp->configuredGrantConfig,
++                                 ul_dedicated->configuredGrantConfig,
++                                 NR_ConfiguredGrantConfig_t,
++                                 asn_DEF_NR_ConfiguredGrantConfig);
++      if (bwp == mac->current_UL_BWP || bwp_id == 0)
++        nr_ue_init_configured_grant(mac, bwp);
++    }
+   }
+ }
+ 
+@@ -2388,6 +2395,12 @@
+   mac->pdsch_HARQ_ACK_Codebook = phyConfig->pdsch_HARQ_ACK_Codebook;
+   mac->harq_ACK_SpatialBundlingPUCCH = phyConfig->harq_ACK_SpatialBundlingPUCCH ? true : false;
+   mac->harq_ACK_SpatialBundlingPUSCH = phyConfig->harq_ACK_SpatialBundlingPUSCH ? true : false;
++  if (phyConfig->cs_RNTI) {
++    if (phyConfig->cs_RNTI->present == NR_SetupRelease_RNTI_Value_PR_setup)
++      mac->cs_rnti = (uint16_t)phyConfig->cs_RNTI->choice.setup;
++    else if (phyConfig->cs_RNTI->present == NR_SetupRelease_RNTI_Value_PR_release)
++      mac->cs_rnti = 0;
++  }
+   AssertFatal(!phyConfig->ext1 || !phyConfig->ext1->mcs_C_RNTI, "Handling of mcs-C-RNTI not implemented\n");
+   NR_P_Max_t *p_NR_FR1 = phyConfig->p_NR_FR1;
+   NR_P_Max_t *p_UE_FR1 = phyConfig->ext1 ? phyConfig->ext1->p_UE_FR1 : NULL;
+@@ -3032,6 +3045,8 @@
+ void release_ul_BWP(NR_UE_MAC_INST_t *mac, int index)
+ {
+   NR_UE_UL_BWP_t *bwp = mac->ul_BWPs.array[index];
++  if (bwp == mac->current_UL_BWP)
++    memset(&mac->cg, 0, sizeof(mac->cg));
+   asn_sequence_del(&mac->ul_BWPs, index, 0);
+ 
+   free(bwp->cyclicprefix);
+--- a/openair2/LAYER2/NR_MAC_UE/mac_defs.h
++++ b/openair2/LAYER2/NR_MAC_UE/mac_defs.h
+@@ -774,6 +774,30 @@
+   uint16_t ue_id;
+ } nr_ue_paging_cfg_t;
+ 
++typedef struct {
++  bool active;
++  bool is_type2;
++  bool has_first_tx_gate;
++  bool pending_confirmation;
++  uint32_t periodicity_slots;
++  uint32_t time_domain_offset;
++  uint32_t first_tx_abs_slot;
++  uint8_t nrof_harq_processes;
++  uint16_t rb_start;
++  uint16_t rb_size;
++  uint8_t mcs_index;
++  uint8_t mcs_table;
++  uint8_t nr_of_layers;
++  uint8_t tpmi;
++  uint8_t num_dmrs_cdm_grps_no_data;
++  uint16_t dmrs_ports;
++  uint8_t scid;
++  uint16_t ul_dmrs_symb_pos;
++  uint8_t dmrs_config_type;
++  uint8_t transform_precoding;
++  NR_tda_info_t tda_info;
++} nr_ue_cg_state_t;
++
+ /*!\brief Top level UE MAC structure */
+ typedef struct NR_UE_MAC_INST_s {
+   module_id_t ue_id;
+@@ -818,6 +842,10 @@
+   /* Random Access */
+   /// CRNTI
+   uint16_t crnti;
++  /// CS-RNTI for Configured Grant (TS 38.331 PhysicalCellGroupConfig)
++  uint16_t cs_rnti;
++  /// Configured Grant Type 1 / Type 2 runtime state
++  nr_ue_cg_state_t cg;
+   /// RA configuration
+   RA_config_t ra;
+   /// SSB index from MIB decoding
+--- a/openair2/LAYER2/NR_MAC_UE/mac_proto.h
++++ b/openair2/LAYER2/NR_MAC_UE/mac_proto.h
+@@ -166,6 +166,7 @@
+ 
+ typedef struct {
+   uint8_t phr_len;
++  uint8_t cg_confirm_len;
+   uint sdu_length_total;
+   NR_SINGLE_ENTRY_PHR_MAC_CE phr;
+   type_bsr_t bsr;
+@@ -347,6 +348,14 @@
+                         int ss_type,
+                         const nr_dci_format_t dci_format);
+ 
++void nr_ue_init_configured_grant(NR_UE_MAC_INST_t *mac, NR_UE_UL_BWP_t *bwp);
++
++int nr_ue_activate_configured_grant_type2(NR_UE_MAC_INST_t *mac,
++                                          frame_t frame_tx,
++                                          int slot_tx,
++                                          const NR_tda_info_t *tda_info,
++                                          dci_pdu_rel15_t *dci);
++
+ int nr_rrc_mac_config_req_sl_preconfig(module_id_t module_id,
+                                        NR_SL_PreconfigurationNR_r16_t *sl_preconfiguration,
+                                        uint8_t sync_source);
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
+@@ -264,6 +264,9 @@
+       rel15->SubcarrierSpacing = current_DL_BWP->scs;
+       break;
+     case TYPE_CS_RNTI_:
++      sps = current_DL_BWP->cyclicprefix ? 12 : 14;
++      rel15->rnti = mac->cs_rnti;
++      rel15->SubcarrierSpacing = current_DL_BWP->scs;
+       break;
+     case TYPE_TC_RNTI_:
+       // we use the initial DL BWP
+@@ -297,7 +300,7 @@
+   rel15->coreset.StartSymbolBitmap = nr_pdcch_monitoring_symbols_mask(monitoringSymbols, sps);
+   uint32_t Y = 0;
+   if (ss->searchSpaceType->present == NR_SearchSpace__searchSpaceType_PR_ue_Specific)
+-    Y = get_Y(ss, slot, rel15->rnti);
++    Y = get_Y(ss, slot, rnti_type == TYPE_CS_RNTI_ ? mac->crnti : rel15->rnti);
+   fill_dci_search_candidates(ss, rel15, Y);
+   // not scheduling DCI reception if there are no candidates
+   if (rel15->number_of_candidates == 0) {
+@@ -600,6 +603,14 @@
+         config_dci_pdu(mac, dl_config, TYPE_C_RNTI_, slot, mac->search_space_zero);
+     }
+   } else if (mac->state == UE_CONNECTED) {
++    if (mac->cs_rnti != 0 && mac->current_UL_BWP && mac->current_UL_BWP->configuredGrantConfig) {
++      for (int i = 0; i < pdcch_config->list_SS.count; i++) {
++        NR_SearchSpace_t *ss = pdcch_config->list_SS.array[i];
++        if (ss->searchSpaceType && ss->searchSpaceType->present == NR_SearchSpace__searchSpaceType_PR_ue_Specific
++            && is_ss_monitor_occasion(frame, slot, slots_per_frame, ss))
++          config_dci_pdu(mac, dl_config, TYPE_CS_RNTI_, slot, ss);
++      }
++    }
+     /*
+       In RRC Connected state, the UE monitors for fallback DCI with C-RNTI in common and UE-specific SS.
+       First the UE check all UE specific SS. If no fallback DCI is configured, it configures one of following
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_procedures.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_procedures.c
+@@ -135,6 +135,8 @@
+     rnti_type = TYPE_TC_RNTI_;
+   } else if (rnti == mac->crnti) {
+     rnti_type = TYPE_C_RNTI_;
++  } else if (mac->cs_rnti != 0 && rnti == mac->cs_rnti) {
++    rnti_type = TYPE_CS_RNTI_;
+   } else if (rnti == 0xFFFE) {
+     rnti_type = TYPE_P_RNTI_;
+   } else if (rnti == 0xFFFF) {
+@@ -634,11 +636,23 @@
+   frame_t frame_tx;
+   int slot_tx;
+   const int coreset_type = dci_ind->coreset_type == NFAPI_NR_CSET_CONFIG_PDCCH_CONFIG; // 0 for coreset0, 1 otherwise;
++  const nr_rnti_type_t rnti_type = get_rnti_type(mac, dci_ind->rnti);
++
++  if (rnti_type == TYPE_CS_RNTI_ && dci->ndi == 0
++      && dci->harq_pid.val == 0 && dci->rv == 0 && dci->mcs == 31
++      && dci->frequency_domain_assignment.nbits > 0
++      && dci->frequency_domain_assignment.val == ((1U << dci->frequency_domain_assignment.nbits) - 1U)) {
++    LOG_I(NR_MAC, "[UE %d] [%d.%d] Configured Grant Type 2 released via CS-RNTI DCI\n", mac->ue_id, frame, slot);
++    mac->cg.active = false;
++    mac->cg.has_first_tx_gate = false;
++    mac->cg.pending_confirmation = true;
++    return 0;
++  }
+ 
+   NR_tda_info_t tda_info = get_ul_tda_info(mac->current_UL_BWP,
+                                            coreset_type,
+                                            dci_ind->ss_type,
+-                                           get_rnti_type(mac, dci_ind->rnti),
++                                           rnti_type,
+                                            dci->time_domain_assignment.val);
+ 
+   if (!tda_info.valid_tda || tda_info.nrOfSymbols == 0)
+@@ -659,6 +673,9 @@
+     return -1;
+   }
+ 
++  if (rnti_type == TYPE_CS_RNTI_ && dci->ndi == 0)
++    return nr_ue_activate_configured_grant_type2(mac, frame_tx, slot_tx, &tda_info, dci);
++
+   fapi_nr_ul_config_request_pdu_t *pdu = lockGet_ul_config(mac, frame_tx, slot_tx, FAPI_NR_UL_CONFIG_TYPE_PUSCH);
+   if (!pdu)
+     return -1;
+@@ -3931,6 +3948,7 @@
+         return NR_DCI_NONE;
+       break;
+     case TYPE_C_RNTI_ :
++    case TYPE_CS_RNTI_ :
+       // Identifier for DCI formats
+       EXTRACT_DCI_ITEM(format_indicator, 1);
+       if (format_indicator == 1) {
+@@ -3993,7 +4011,7 @@
+       format = nr_extract_dci_00_10(mac, pos, rnti_type, dci_pdu, slot, ss_type);
+       break;
+     case  NFAPI_NR_FORMAT_0_1_AND_1_1 :
+-      if (rnti_type == TYPE_C_RNTI_) {
++      if (rnti_type == TYPE_C_RNTI_ || rnti_type == TYPE_CS_RNTI_) {
+         // Identifier for DCI formats
+         int format_indicator = 0;
+         EXTRACT_DCI_ITEM(format_indicator, 1);
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c
+@@ -140,6 +140,9 @@
+     memset(mac->dl_config_request, 0, sizeof(*mac->dl_config_request));
+   if (mac->ul_config_request)
+     clear_ul_config_request(mac);
++  mac->cg.active = false;
++  mac->cg.has_first_tx_gate = false;
++  mac->cg.pending_confirmation = false;
+   // clear any PUSCH resources for semi-persistent CSI reporting
+   // TODO we don't have semi-persistent CSI reporting
+   // maintain N_TA
+@@ -155,6 +158,9 @@
+     memset(mac->dl_config_request, 0, sizeof(*mac->dl_config_request));
+   if (mac->ul_config_request)
+     clear_ul_config_request(mac);
++  mac->cg.active = false;
++  mac->cg.has_first_tx_gate = false;
++  mac->cg.pending_confirmation = false;
+ 
+   // Need to receive SIB19 again after loosing UL SYNC
+   mac->state = UE_RECEIVING_SIB;
+@@ -330,15 +336,28 @@
+ }
+ 
+ static void fill_pusch_uci_struct(const NR_PUSCH_Config_t *pusch_Config,
++                                  const NR_ConfiguredGrantConfig_t *cg_cfg,
+                                   const nfapi_nr_ue_csi_payload_t *csi_payload,
+                                   nfapi_nr_ue_pusch_pdu_t *pusch_config_pdu)
+ {
+   pusch_config_pdu->pusch_uci.csi_payload = *csi_payload;
+-  AssertFatal(pusch_Config && pusch_Config->uci_OnPUSCH, "UCI on PUSCH need to be configured\n");
+-  NR_UCI_OnPUSCH_t *onPusch = pusch_Config->uci_OnPUSCH->choice.setup;
+-  AssertFatal(onPusch && onPusch->betaOffsets && onPusch->betaOffsets->present == NR_UCI_OnPUSCH__betaOffsets_PR_semiStatic,
+-              "Only semistatic beta offset is supported\n");
+-  NR_BetaOffsets_t *beta_offsets = onPusch->betaOffsets->choice.semiStatic;
++  NR_BetaOffsets_t *beta_offsets = NULL;
++  long alpha_scaling = 0;
++  if (cg_cfg && cg_cfg->uci_OnPUSCH
++      && cg_cfg->uci_OnPUSCH->present == NR_SetupRelease_CG_UCI_OnPUSCH_PR_setup
++      && cg_cfg->uci_OnPUSCH->choice.setup
++      && cg_cfg->uci_OnPUSCH->choice.setup->present == NR_CG_UCI_OnPUSCH_PR_semiStatic) {
++    beta_offsets = cg_cfg->uci_OnPUSCH->choice.setup->choice.semiStatic;
++    if (pusch_Config && pusch_Config->uci_OnPUSCH && pusch_Config->uci_OnPUSCH->choice.setup)
++      alpha_scaling = pusch_Config->uci_OnPUSCH->choice.setup->scaling;
++  } else {
++    AssertFatal(pusch_Config && pusch_Config->uci_OnPUSCH, "UCI on PUSCH need to be configured\n");
++    NR_UCI_OnPUSCH_t *onPusch = pusch_Config->uci_OnPUSCH->choice.setup;
++    AssertFatal(onPusch && onPusch->betaOffsets && onPusch->betaOffsets->present == NR_UCI_OnPUSCH__betaOffsets_PR_semiStatic,
++                "Only semistatic beta offset is supported\n");
++    beta_offsets = onPusch->betaOffsets->choice.semiStatic;
++    alpha_scaling = onPusch->scaling;
++  }
+ 
+   pusch_config_pdu->pusch_uci.beta_offset_csi1 = pusch_config_pdu->pusch_uci.csi_payload.p1_bits < 12
+                                                      ? *beta_offsets->betaOffsetCSI_Part1_Index1
+@@ -346,7 +365,7 @@
+   pusch_config_pdu->pusch_uci.beta_offset_csi2 = pusch_config_pdu->pusch_uci.csi_payload.p2_bits < 12
+                                                      ? *beta_offsets->betaOffsetCSI_Part2_Index1
+                                                      : *beta_offsets->betaOffsetCSI_Part2_Index2;
+-  pusch_config_pdu->pusch_uci.alpha_scaling = onPusch->scaling;
++  pusch_config_pdu->pusch_uci.alpha_scaling = alpha_scaling;
+ }
+ 
+ // Configuration of Msg3 PDU according to clauses:
+@@ -570,7 +589,7 @@
+     pusch_config_pdu->ulsch_indicator = dci->ulsch_indicator;
+     if (dci->csi_request.nbits > 0 && dci->csi_request.val > 0) {
+       AssertFatal(csi_report, "CSI report needs to be present in case of CSI request\n");
+-      fill_pusch_uci_struct(pusch_Config, csi_report, pusch_config_pdu);
++      fill_pusch_uci_struct(pusch_Config, NULL, csi_report, pusch_config_pdu);
+     } else {
+       pusch_config_pdu->pusch_uci.csi_payload.p1_bits = 0;
+       pusch_config_pdu->pusch_uci.csi_payload.p2_bits = 0;
+@@ -705,14 +724,23 @@
+     pusch_config_pdu->mcs_index = dci->mcs;
+ 
+     /* MCS TABLE */
+-    long *mcs_table_config = pusch_Config ? (tp_enabled ? pusch_Config->mcs_TableTransformPrecoder : pusch_Config->mcs_Table) : NULL;
++    long *mcs_table_config = NULL;
++    if (rnti_type == TYPE_CS_RNTI_ && current_UL_BWP->configuredGrantConfig) {
++      mcs_table_config = tp_enabled ? current_UL_BWP->configuredGrantConfig->mcs_TableTransformPrecoder
++                                    : current_UL_BWP->configuredGrantConfig->mcs_Table;
++    } else if (pusch_Config) {
++      mcs_table_config = tp_enabled ? pusch_Config->mcs_TableTransformPrecoder : pusch_Config->mcs_Table;
++    }
+     pusch_config_pdu->mcs_table = get_pusch_mcs_table(mcs_table_config, tp_enabled, dci_format, rnti_type, ss_type, false);
+ 
+     /* NDI */
+     const int pid = dci->harq_pid.val;
+     NR_UE_UL_HARQ_INFO_t *harq = &mac->ul_harq_info[pid];
+     pusch_config_pdu->pusch_data.new_data_indicator = false;
+-    if (dci->ndi != harq->last_ndi) {
++    if (rnti_type == TYPE_CS_RNTI_) {
++      // TS 38.321 §5.4.1: CS-RNTI DCI with NDI=1 schedules a retransmission of the CG HARQ process
++      harq->round++;
++    } else if (dci->ndi != harq->last_ndi) {
+       pusch_config_pdu->pusch_data.new_data_indicator = true;
+       // if new data reset harq structure
+       memset(harq, 0, sizeof(*harq));
+@@ -1429,6 +1457,9 @@
+     memset(mac->dl_config_request, 0, sizeof(*mac->dl_config_request));
+   if (mac->ul_config_request)
+     clear_ul_config_request(mac);
++  mac->cg.active = false;
++  mac->cg.has_first_tx_gate = false;
++  mac->cg.pending_confirmation = false;
+   // clear any PUSCH resources for semi-persistent CSI reporting
+   // TODO we don't have semi-persistent CSI reporting
+ }
+@@ -1856,22 +1887,36 @@
+ 
+   // HARQ is then multiplexed on PUSCH in both scenarios
+   bool mux_done = false;
++  const bool is_cg_pusch = (mac->cs_rnti != 0 && pusch_pdu->rnti == mac->cs_rnti);
++  const NR_ConfiguredGrantConfig_t *cg_cfg = is_cg_pusch ? mac->current_UL_BWP->configuredGrantConfig : NULL;
+   if (pucch->n_harq > 0) {
+     NR_PUSCH_Config_t *pusch_Config = mac->current_UL_BWP->pusch_Config;
+-    if (pusch_Config && pusch_Config->uci_OnPUSCH) {
++    NR_BetaOffsets_t *beta_offsets = NULL;
++    long alpha_scaling = 0;
++    if (cg_cfg && cg_cfg->uci_OnPUSCH
++        && cg_cfg->uci_OnPUSCH->present == NR_SetupRelease_CG_UCI_OnPUSCH_PR_setup
++        && cg_cfg->uci_OnPUSCH->choice.setup
++        && cg_cfg->uci_OnPUSCH->choice.setup->present == NR_CG_UCI_OnPUSCH_PR_semiStatic) {
++      beta_offsets = cg_cfg->uci_OnPUSCH->choice.setup->choice.semiStatic;
++      if (pusch_Config && pusch_Config->uci_OnPUSCH && pusch_Config->uci_OnPUSCH->choice.setup)
++        alpha_scaling = pusch_Config->uci_OnPUSCH->choice.setup->scaling;
++    } else if (pusch_Config && pusch_Config->uci_OnPUSCH) {
+       NR_UCI_OnPUSCH_t *onPusch = pusch_Config->uci_OnPUSCH->choice.setup;
+       AssertFatal(onPusch &&
+                   onPusch->betaOffsets &&
+                   onPusch->betaOffsets->present == NR_UCI_OnPUSCH__betaOffsets_PR_semiStatic,
+                   "Only semistatic beta offset is supported\n");
+-      NR_BetaOffsets_t *beta_offsets = onPusch->betaOffsets->choice.semiStatic;
++      beta_offsets = onPusch->betaOffsets->choice.semiStatic;
++      alpha_scaling = onPusch->scaling;
++    }
++    if (beta_offsets) {
+       pusch_pdu->pusch_uci.harq_ack_bit_length = pucch->n_harq;
+       pusch_pdu->pusch_uci.harq_payload = pucch->ack_payload;
+       pusch_pdu->pusch_uci.beta_offset_harq_ack = pucch->n_harq > 2 ?
+                                                   (pucch->n_harq < 12 ? *beta_offsets->betaOffsetACK_Index2 :
+                                                   *beta_offsets->betaOffsetACK_Index3) :
+                                                   *beta_offsets->betaOffsetACK_Index1;
+-      pusch_pdu->pusch_uci.alpha_scaling = onPusch->scaling;
++      pusch_pdu->pusch_uci.alpha_scaling = alpha_scaling;
+       mux_done = true;
+     } else {
+       LOG_E(NR_MAC, "UCI on PUSCH need to be configured to schedule UCI on PUSCH\n");
+@@ -1885,7 +1930,7 @@
+     NR_PUSCH_Config_t *pusch_Config = mac->current_UL_BWP->pusch_Config;
+     NR_PUCCH_Resource_t *csi_pucch = NULL;
+     nr_get_csi_measurements(mac, frame_tx, slot_tx, &csi_payload, &csi_pucch);
+-    fill_pusch_uci_struct(pusch_Config, &csi_payload, pusch_pdu);
++    fill_pusch_uci_struct(pusch_Config, cg_cfg, &csi_payload, pusch_pdu);
+     mux_done = true;
+   }
+ 
+@@ -2081,6 +2126,12 @@
+   *mac_ce_p = (NR_UE_MAC_CE_INFO){.pdu_end = ulsch_buffer + buflen, .cur_ptr = ulsch_buffer};
+   memset(mac_ce_p->lcids_data_status, 1, NR_MAX_NUM_LCID);
+ 
++  // Configured Grant Confirmation MAC CE (TS 38.321 §6.1.3.7, 0-byte payload + 1-byte subheader)
++  if (mac->cg.pending_confirmation && buflen >= sizeof(NR_MAC_SUBHEADER_FIXED)) {
++    mac_ce_p->cg_confirm_len = sizeof(NR_MAC_SUBHEADER_FIXED);
++  }
++  const uint32_t avail_len = buflen - mac_ce_p->cg_confirm_len;
++
+   // Compute BSR Length if Regular or Periodic BSR is triggered
+   // If we decide here to send BSR long, we may decide later to use BSR short
+   // if there remains less than 1 LCGROUP with data after Tx
+@@ -2096,26 +2147,26 @@
+     // as transmitting only a BSR is not allowed if UE has data to transmit
+     int size_for_long = num_lcg_id_with_data + sizeof(NR_BSR_LONG) + sizeof(NR_MAC_SUBHEADER_SHORT);
+     int size_for_short = sizeof(NR_BSR_SHORT) + sizeof(NR_MAC_SUBHEADER_FIXED);
+-    if (num_lcg_id_with_data > 1 && buflen >= size_for_long)
++    if (num_lcg_id_with_data > 1 && avail_len >= size_for_long)
+       bsr_len = size_for_long;
+     // Deliberate deviation from TS 38.321 5.4.5: with more than one LCG a regular/periodic
+     // BSR should be Long, but if the grant can't hold it we report a Short BSR
+     // (highest priority LCG) instead of nothing
+-    else if (buflen >= size_for_short
++    else if (avail_len >= size_for_short
+              && (num_lcg_id_with_data > 0 || (mac->scheduling_info.BSR_reporting_active & NR_BSR_TRIGGER_PERIODIC)))
+       bsr_len = size_for_short;
+   }
+   nr_phr_info_t *phr_info = &mac->scheduling_info.phr_info;
+   if (phr_info->is_configured && phr_info->phr_reporting > 0) {
+     int needed = sizeof(NR_MAC_SUBHEADER_FIXED) + sizeof(NR_SINGLE_ENTRY_PHR_MAC_CE);
+-    if (buflen >= bsr_len + needed) {
++    if (avail_len >= bsr_len + needed) {
+       if (mac->scheduling_info.phr_info.phr_reporting) {
+         mac_ce_p->phr_len = needed;
+         nr_ue_fill_phr(mac, &mac_ce_p->phr, P_CMAX, tx_power, frame, slot);
+       }
+     }
+   }
+-  mac_ce_p->end_for_tailer = mac_ce_p->pdu_end - bsr_len - mac_ce_p->phr_len;
++  mac_ce_p->end_for_tailer = mac_ce_p->pdu_end - bsr_len - mac_ce_p->phr_len - mac_ce_p->cg_confirm_len;
+ }
+ 
+ /*
+@@ -2164,7 +2215,7 @@
+      -  else report Short BSR.
+      -  else if the number of padding bits is equal to or larger than the size of the Long BSR plus its subheader, report Long BSR.
+   */
+-  uint32_t padding_len = mac_ce_p->pdu_end - mac_ce_p->cur_ptr - mac_ce_p->phr_len;
++  uint32_t padding_len = mac_ce_p->pdu_end - mac_ce_p->cur_ptr - mac_ce_p->phr_len - mac_ce_p->cg_confirm_len;
+   AssertFatal(padding_len >= 0, "Error in buffer size compute");
+   mac_ce_p->bsr.type_bsr = b_none;
+   int short_bsr_sz = sizeof(NR_BSR_SHORT) + sizeof(NR_MAC_SUBHEADER_FIXED);
+@@ -2264,6 +2315,14 @@
+     }
+   }
+ 
++  if (mac_ce_p->cg_confirm_len > 0) {
++    *(NR_MAC_SUBHEADER_FIXED *)mac_ce_p->cur_ptr =
++        (NR_MAC_SUBHEADER_FIXED){.R = 0, .LCID = UL_SCH_LCID_CONFIGURED_GRANT_CONFIRMATION};
++    mac_ce_p->cur_ptr += sizeof(NR_MAC_SUBHEADER_FIXED);
++    mac->cg.pending_confirmation = false;
++    LOG_I(NR_MAC, "[UE %d] [%d.%d] Sent Configured Grant Confirmation MAC CE\n", mac->ue_id, frame, slot);
++  }
++
+   int size = nr_write_ce_ulsch_pdu(mac_ce_p->cur_ptr, mac_ce_p->phr_len ? &mac_ce_p->phr : NULL, &mac_ce_p->bsr, mac_ce_p->pdu_end);
+   LOG_D(NR_MAC, "Added %d bytes of BSR\n", size);
+   mac_ce_p->cur_ptr += size;
+@@ -2643,6 +2702,363 @@
+   return true; // success if we got at least one sdu
+ }
+ 
++static uint32_t cg_periodicity_to_slots(long periodicity)
++{
++  static const uint32_t sym14_slots[] = {
++      1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 64, 80, 128, 160, 256, 320, 512, 640, 1024, 1280, 2560, 5120};
++  if (periodicity >= NR_ConfiguredGrantConfig__periodicity_sym1x14
++      && periodicity <= NR_ConfiguredGrantConfig__periodicity_sym5120x14) {
++    return sym14_slots[periodicity - NR_ConfiguredGrantConfig__periodicity_sym1x14];
++  }
++  if (periodicity >= NR_ConfiguredGrantConfig__periodicity_sym1x12
++      && periodicity <= NR_ConfiguredGrantConfig__periodicity_sym2560x12) {
++    return sym14_slots[periodicity - NR_ConfiguredGrantConfig__periodicity_sym1x12];
++  }
++  LOG_W(NR_MAC, "Unsupported ConfiguredGrantConfig periodicity enum %ld\n", periodicity);
++  return 0;
++}
++
++void nr_ue_init_configured_grant(NR_UE_MAC_INST_t *mac, NR_UE_UL_BWP_t *bwp)
++{
++  memset(&mac->cg, 0, sizeof(mac->cg));
++  if (!bwp || !bwp->configuredGrantConfig)
++    return;
++
++  const NR_ConfiguredGrantConfig_t *cfg = bwp->configuredGrantConfig;
++  const uint32_t period = cg_periodicity_to_slots(cfg->periodicity);
++  if (period == 0 || cfg->nrofHARQ_Processes <= 0)
++    return;
++
++  mac->cg.periodicity_slots = period;
++  mac->cg.nrof_harq_processes = (uint8_t)cfg->nrofHARQ_Processes;
++  mac->cg.dmrs_config_type = cfg->cg_DMRS_Configuration.dmrs_Type ? pusch_dmrs_type2 : pusch_dmrs_type1;
++  mac->cg.transform_precoding =
++      cfg->transformPrecoder ? (uint8_t)*cfg->transformPrecoder : NR_ConfiguredGrantConfig__transformPrecoder_disabled;
++  const bool tp_enabled = (mac->cg.transform_precoding == NR_ConfiguredGrantConfig__transformPrecoder_enabled);
++  long *mcs_tbl = tp_enabled ? cfg->mcs_TableTransformPrecoder : cfg->mcs_Table;
++  mac->cg.mcs_table = get_pusch_mcs_table(
++      mcs_tbl, tp_enabled, NR_UL_DCI_FORMAT_0_1, TYPE_CS_RNTI_, NR_SearchSpace__searchSpaceType_PR_ue_Specific, true);
++
++  if (cfg->rrc_ConfiguredUplinkGrant) {
++    // Configured Grant Type 1 (TS 38.214 §6.1.2.3, TS 38.321 §5.8.2)
++    const struct NR_ConfiguredGrantConfig__rrc_ConfiguredUplinkGrant *g = cfg->rrc_ConfiguredUplinkGrant;
++    mac->cg.is_type2 = false;
++    mac->cg.time_domain_offset = (uint32_t)g->timeDomainOffset;
++    mac->cg.tda_info = get_ul_tda_info(bwp, 0, NR_SearchSpace__searchSpaceType_PR_common, TYPE_CS_RNTI_, g->timeDomainAllocation);
++    if (!mac->cg.tda_info.valid_tda || mac->cg.tda_info.nrOfSymbols == 0) {
++      LOG_W(NR_MAC, "[UE %d] Invalid Type 1 CG timeDomainAllocation %ld\n", mac->ue_id, g->timeDomainAllocation);
++      return;
++    }
++
++    uint32_t riv = 0;
++    const BIT_STRING_t *fda = &g->frequencyDomainAllocation;
++    for (size_t i = 0; i < fda->size; i++)
++      riv = (riv << 8) | fda->buf[i];
++    riv >>= fda->bits_unused;
++
++    mac->cg.rb_size = NRRIV2BW(riv, bwp->BWPSize);
++    mac->cg.rb_start = NRRIV2PRBOFFSET(riv, bwp->BWPSize);
++    if (mac->cg.rb_size == 0 || mac->cg.rb_start + mac->cg.rb_size > bwp->BWPSize) {
++      LOG_W(NR_MAC,
++            "[UE %d] Invalid Type 1 CG RIV %u (rb_start=%u rb_size=%u bwp_size=%d)\n",
++            mac->ue_id,
++            riv,
++            mac->cg.rb_start,
++            mac->cg.rb_size,
++            bwp->BWPSize);
++      return;
++    }
++
++    mac->cg.mcs_index = (uint8_t)g->mcsAndTBS;
++    mac->cg.nr_of_layers = 1;
++    mac->cg.tpmi = 0;
++    mac->cg.scid = g->dmrs_SeqInitialization ? (uint8_t)*g->dmrs_SeqInitialization : 0;
++
++    int n_front_load_symb = cfg->cg_DMRS_Configuration.maxLength ? 2 : 1;
++    if (decode_dci_antenna_ports_val(mac->cg.nr_of_layers,
++                                     cfg->cg_DMRS_Configuration.dmrs_Type,
++                                     mac->cg.transform_precoding,
++                                     (uint8_t)g->antennaPort,
++                                     &mac->cg.num_dmrs_cdm_grps_no_data,
++                                     &mac->cg.dmrs_ports,
++                                     &n_front_load_symb)
++        < 0) {
++      mac->cg.num_dmrs_cdm_grps_no_data = 2;
++      mac->cg.dmrs_ports = 1;
++    }
++
++    const pusch_dmrs_AdditionalPosition_t add_pos = get_pusch_dmrs_pos(cfg->cg_DMRS_Configuration.dmrs_AdditionalPosition);
++    mac->cg.ul_dmrs_symb_pos = get_l_prime(mac->cg.tda_info.nrOfSymbols,
++                                           mac->cg.tda_info.mapping_type,
++                                           add_pos,
++                                           n_front_load_symb,
++                                           mac->cg.tda_info.startSymbolIndex,
++                                           mac->dmrs_TypeA_Position);
++    mac->cg.active = true;
++    LOG_I(NR_MAC,
++          "[UE %d] Configured Grant Type 1 active: period=%u offset=%u rb=[%u,%u) sym=[%u,%u) mcs=%u harq=%u\n",
++          mac->ue_id,
++          mac->cg.periodicity_slots,
++          mac->cg.time_domain_offset,
++          mac->cg.rb_start,
++          mac->cg.rb_start + mac->cg.rb_size,
++          mac->cg.tda_info.startSymbolIndex,
++          mac->cg.tda_info.startSymbolIndex + mac->cg.tda_info.nrOfSymbols,
++          mac->cg.mcs_index,
++          mac->cg.nrof_harq_processes);
++  } else {
++    // Configured Grant Type 2: activated later via CS-RNTI DCI format 0_1
++    mac->cg.is_type2 = true;
++    mac->cg.active = false;
++    LOG_I(NR_MAC,
++          "[UE %d] Configured Grant Type 2 configured: period=%u harq=%u (waiting for CS-RNTI activation)\n",
++          mac->ue_id,
++          mac->cg.periodicity_slots,
++          mac->cg.nrof_harq_processes);
++  }
++}
++
++int nr_ue_activate_configured_grant_type2(NR_UE_MAC_INST_t *mac,
++                                          frame_t frame_tx,
++                                          int slot_tx,
++                                          const NR_tda_info_t *tda_info,
++                                          dci_pdu_rel15_t *dci)
++{
++  NR_UE_UL_BWP_t *bwp = mac->current_UL_BWP;
++  if (!bwp || !bwp->configuredGrantConfig || mac->cg.periodicity_slots == 0) {
++    LOG_W(NR_MAC, "[UE %d] CS-RNTI activation DCI received without ConfiguredGrantConfig\n", mac->ue_id);
++    return -1;
++  }
++
++  const NR_ConfiguredGrantConfig_t *cfg = bwp->configuredGrantConfig;
++  nfapi_nr_ue_pusch_pdu_t tmp_pdu = {0};
++  tmp_pdu.bwp_size = bwp->BWPSize;
++  tmp_pdu.nrOfLayers = 1;
++  tmp_pdu.Tpmi = 0;
++  tmp_pdu.transform_precoding = mac->cg.transform_precoding;
++
++  if (nr_ue_process_dci_freq_dom_resource_assignment(&tmp_pdu, NULL, NULL, bwp->BWPSize, 0, 0, dci->frequency_domain_assignment)
++      < 0) {
++    LOG_E(NR_MAC, "[UE %d] Invalid FDRA in CG Type 2 activation DCI\n", mac->ue_id);
++    return -1;
++  }
++
++  if (bwp->pusch_Config && bwp->pusch_Config->txConfig)
++    ul_layers_config(mac, &tmp_pdu, dci);
++
++  int n_front_load_symb = cfg->cg_DMRS_Configuration.maxLength ? 2 : 1;
++  if (decode_dci_antenna_ports_val(tmp_pdu.nrOfLayers,
++                                   cfg->cg_DMRS_Configuration.dmrs_Type,
++                                   mac->cg.transform_precoding,
++                                   (uint8_t)dci->antenna_ports.val,
++                                   &mac->cg.num_dmrs_cdm_grps_no_data,
++                                   &mac->cg.dmrs_ports,
++                                   &n_front_load_symb)
++      < 0) {
++    mac->cg.num_dmrs_cdm_grps_no_data = 2;
++    mac->cg.dmrs_ports = 1;
++  }
++
++  const pusch_dmrs_AdditionalPosition_t add_pos = get_pusch_dmrs_pos(cfg->cg_DMRS_Configuration.dmrs_AdditionalPosition);
++  mac->cg.rb_start = tmp_pdu.rb_start;
++  mac->cg.rb_size = tmp_pdu.rb_size;
++  mac->cg.nr_of_layers = tmp_pdu.nrOfLayers;
++  mac->cg.tpmi = tmp_pdu.Tpmi;
++  mac->cg.mcs_index = dci->mcs;
++  mac->cg.scid = dci->dmrs_sequence_initialization.val;
++  mac->cg.tda_info = *tda_info;
++  mac->cg.ul_dmrs_symb_pos = get_l_prime(tda_info->nrOfSymbols,
++                                         tda_info->mapping_type,
++                                         add_pos,
++                                         n_front_load_symb,
++                                         tda_info->startSymbolIndex,
++                                         mac->dmrs_TypeA_Position);
++
++  const uint32_t slots_per_frame = mac->frame_structure.numb_slots_frame;
++  const uint32_t abs_slot = (uint32_t)frame_tx * slots_per_frame + (uint32_t)slot_tx;
++  mac->cg.first_tx_abs_slot = abs_slot;
++  mac->cg.time_domain_offset = abs_slot % mac->cg.periodicity_slots;
++  mac->cg.has_first_tx_gate = true;
++  mac->cg.active = true;
++  mac->cg.pending_confirmation = true;
++
++  LOG_I(NR_MAC,
++        "[UE %d] Configured Grant Type 2 activated (first TX %d.%d): period=%u offset=%u rb=[%u,%u) sym=[%u,%u) mcs=%u\n",
++        mac->ue_id,
++        frame_tx,
++        slot_tx,
++        mac->cg.periodicity_slots,
++        mac->cg.time_domain_offset,
++        mac->cg.rb_start,
++        mac->cg.rb_start + mac->cg.rb_size,
++        mac->cg.tda_info.startSymbolIndex,
++        mac->cg.tda_info.startSymbolIndex + mac->cg.tda_info.nrOfSymbols,
++        mac->cg.mcs_index);
++  return 0;
++}
++
++static void nr_ue_configured_grant_scheduling(NR_UE_MAC_INST_t *mac, frame_t frame_tx, slot_t slot_tx)
++{
++  nr_ue_cg_state_t *cg = &mac->cg;
++  NR_UE_UL_BWP_t *bwp = mac->current_UL_BWP;
++  if (!cg->active || !bwp || !bwp->configuredGrantConfig || mac->cs_rnti == 0 || cg->periodicity_slots == 0)
++    return;
++  if (!nr_timer_is_active(&mac->time_alignment_timer) && !get_softmodem_params()->phy_test)
++    return;
++
++  if (mac->frame_structure.frame_type == TDD) {
++    const slot_t s = get_slot_idx_in_period(slot_tx, &mac->frame_structure);
++    const tdd_bitmap_t *sc = &mac->frame_structure.period_cfg.tdd_slot_bitmap[s];
++    if (sc->slot_type == TDD_NR_DOWNLINK_SLOT)
++      return;
++    if (sc->slot_type == TDD_NR_MIXED_SLOT
++        && cg->tda_info.startSymbolIndex < NR_SYMBOLS_PER_SLOT - sc->num_ul_symbols)
++      return;
++  }
++
++  const uint32_t slots_per_frame = mac->frame_structure.numb_slots_frame;
++  const uint32_t max_slots = 1024U * slots_per_frame;
++  const uint32_t abs_slot = (uint32_t)frame_tx * slots_per_frame + (uint32_t)slot_tx;
++
++  if (cg->has_first_tx_gate) {
++    int diff = (int)abs_slot - (int)cg->first_tx_abs_slot;
++    if (diff < -(int)(max_slots / 2))
++      diff += (int)max_slots;
++    else if (diff > (int)(max_slots / 2))
++      diff -= (int)max_slots;
++    if (diff < 0)
++      return;
++    cg->has_first_tx_gate = false;
++  }
++
++  const uint32_t offset_mod = cg->time_domain_offset % cg->periodicity_slots;
++  if (((abs_slot + cg->periodicity_slots - offset_mod) % cg->periodicity_slots) != 0)
++    return;
++
++  // Dynamic UL grant overrides Configured Grant in the same slot (TS 38.321 §5.4.1)
++  fapi_nr_ul_config_request_pdu_t *it = lockGet_ul_iterator(mac, frame_tx, slot_tx);
++  if (it) {
++    bool has_pusch = false;
++    while (it->pdu_type != FAPI_NR_END) {
++      if (it->pdu_type == FAPI_NR_UL_CONFIG_TYPE_PUSCH) {
++        has_pusch = true;
++        break;
++      }
++      it++;
++    }
++    release_ul_config(it, false);
++    if (has_pusch)
++      return;
++  }
++
++  fapi_nr_ul_config_request_pdu_t *ul_pdu = lockGet_ul_config(mac, frame_tx, slot_tx, FAPI_NR_UL_CONFIG_TYPE_PUSCH);
++  if (!ul_pdu)
++    return;
++
++  nfapi_nr_ue_pusch_pdu_t *p = &ul_pdu->pusch_config_pdu;
++  memset(p, 0, sizeof(*p));
++  p->pdu_bit_map = PUSCH_PDU_BITMAP_PUSCH_DATA;
++  p->rnti = mac->cs_rnti;
++  p->handle = 0;
++  p->bwp_size = bwp->BWPSize;
++  p->bwp_start = bwp->BWPStart;
++  p->subcarrier_spacing = bwp->scs;
++  p->cyclic_prefix = bwp->cyclicprefix ? 1 : 0;
++  p->ulsch_indicator = 1;
++  p->rb_start = cg->rb_start;
++  p->rb_size = cg->rb_size;
++  p->resource_alloc = 1;
++  p->start_symbol_index = cg->tda_info.startSymbolIndex;
++  p->nr_of_symbols = cg->tda_info.nrOfSymbols;
++  p->mcs_index = cg->mcs_index;
++  p->mcs_table = cg->mcs_table;
++  p->transform_precoding = cg->transform_precoding;
++  p->dmrs_config_type = cg->dmrs_config_type;
++  p->dmrs_ports = cg->dmrs_ports;
++  p->num_dmrs_cdm_grps_no_data = cg->num_dmrs_cdm_grps_no_data;
++  p->ul_dmrs_symb_pos = cg->ul_dmrs_symb_pos;
++  p->nrOfLayers = cg->nr_of_layers;
++  p->Tpmi = cg->tpmi;
++  p->scid = cg->scid;
++  p->data_scrambling_id = mac->physCellId;
++  p->ul_dmrs_scrambling_id = mac->physCellId;
++
++  const NR_DMRS_UplinkConfig_t *dmrs_cfg = &bwp->configuredGrantConfig->cg_DMRS_Configuration;
++  const bool tp_enabled = (p->transform_precoding == NR_ConfiguredGrantConfig__transformPrecoder_enabled);
++  if (tp_enabled) {
++    uint32_t n_rs_id = (dmrs_cfg->transformPrecodingEnabled && dmrs_cfg->transformPrecodingEnabled->nPUSCH_Identity)
++                           ? *dmrs_cfg->transformPrecodingEnabled->nPUSCH_Identity
++                           : mac->physCellId;
++    p->dfts_ofdm.low_papr_group_number = n_rs_id % 30;
++    p->dfts_ofdm.low_papr_sequence_number = 0;
++  } else if (dmrs_cfg->transformPrecodingDisabled) {
++    if (p->scid == 0 && dmrs_cfg->transformPrecodingDisabled->scramblingID0)
++      p->ul_dmrs_scrambling_id = *dmrs_cfg->transformPrecodingDisabled->scramblingID0;
++    if (p->scid == 1 && dmrs_cfg->transformPrecodingDisabled->scramblingID1)
++      p->ul_dmrs_scrambling_id = *dmrs_cfg->transformPrecodingDisabled->scramblingID1;
++  }
++
++  p->qam_mod_order = nr_get_Qm_ul(p->mcs_index, p->mcs_table);
++  const uint16_t R = nr_get_code_rate_ul(p->mcs_index, p->mcs_table);
++  if (p->qam_mod_order == 0 || R == 0) {
++    remove_ul_config_last_item(ul_pdu);
++    release_ul_config(ul_pdu, false);
++    return;
++  }
++
++  const int number_dmrs_symbols = count_bits64_with_mask(p->ul_dmrs_symb_pos, p->start_symbol_index, p->nr_of_symbols);
++  const int nb_dmrs_re_per_rb = ((p->dmrs_config_type == pusch_dmrs_type1) ? 6 : 4) * p->num_dmrs_cdm_grps_no_data;
++  const int N_PRB_oh = mac->sc_info.xOverhead_PUSCH ? 6 * (1 + *mac->sc_info.xOverhead_PUSCH) : 0;
++
++  p->target_code_rate = R;
++  p->pusch_data.tb_size = nr_compute_tbs(p->qam_mod_order,
++                                         R,
++                                         p->rb_size,
++                                         p->nr_of_symbols,
++                                         nb_dmrs_re_per_rb * number_dmrs_symbols,
++                                         N_PRB_oh,
++                                         0,
++                                         p->nrOfLayers)
++                          >> 3;
++
++  // TS 38.321 §5.4.1 HARQ Process ID for Configured Grant
++  const uint32_t current_symbol = abs_slot * 14U + p->start_symbol_index;
++  const uint32_t periodicity_sym = cg->periodicity_slots * 14U;
++  const uint8_t harq_pid = (uint8_t)((current_symbol / periodicity_sym) % cg->nrof_harq_processes);
++
++  p->pusch_data.harq_process_id = harq_pid;
++  p->pusch_data.new_data_indicator = true;
++  p->pusch_data.rv_index = 0;
++  p->pusch_data.num_cb = 0;
++
++  NR_UE_UL_HARQ_INFO_t *harq = &mac->ul_harq_info[harq_pid];
++  memset(harq, 0, sizeof(*harq));
++  harq->TBS = p->pusch_data.tb_size;
++  harq->R = R;
++
++  if (mac->sc_info.rateMatching_PUSCH) {
++    long maxMIMO_Layers = mac->sc_info.maxMIMO_Layers_PUSCH ? *mac->sc_info.maxMIMO_Layers_PUSCH : 1;
++    p->tbslbrm = nr_compute_tbslbrm(p->mcs_table, mac->sc_info.ul_bw_tbslbrm, maxMIMO_Layers);
++  }
++
++  p->tx_power = get_pusch_tx_power_ue(mac,
++                                      p->rb_size,
++                                      p->rb_start,
++                                      p->nr_of_symbols,
++                                      nb_dmrs_re_per_rb * number_dmrs_symbols,
++                                      0,
++                                      p->qam_mod_order,
++                                      p->target_code_rate,
++                                      p->pusch_uci.beta_offset_csi1,
++                                      p->pusch_data.tb_size << 3,
++                                      0,
++                                      false,
++                                      tp_enabled);
++  p->ldpcBaseGraph = get_BG(p->pusch_data.tb_size << 3, p->target_code_rate);
++  nr_timer_start(&mac->scheduling_info.retxBSR_Timer);
++  release_ul_config(ul_pdu, false);
++}
++
+ void nr_ue_ul_scheduler(NR_UE_MAC_INST_t *mac, nr_uplink_indication_t *ul_info)
+ {
+   int cc_id = ul_info->cc_id;
+@@ -2663,6 +3079,7 @@
+   if (mac->state == UE_CONNECTED) {
+     nr_ue_periodic_srs_scheduling(mac, frame_tx, slot_tx);
+     nr_update_rlc_buffers_status(mac, frame_tx, slot_tx);
++    nr_ue_configured_grant_scheduling(mac, frame_tx, slot_tx);
+   }
+ 
+   // Schedule ULSCH only if the current frame and slot match those in ul_config_req

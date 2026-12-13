@@ -322,6 +322,23 @@ class MatrixRuntimeTests(unittest.TestCase):
             self.assertFalse(res_harq["checks"]["0 HARQ failures"])
             self.assertIn("HARQ failures detected", res_harq["reason"])
 
+    def test_min_k2_derives_ue_rx2tx_capability(self):
+        base = derive.parse_cells(StartupOutputTests.SUMMARY, "")[0]
+        target = {"common_scs": 15, "prb": 52, "pusch": {"min_k2": 2}}
+        args = derive.ue_args(derive.complete(dict(base), target))
+        self.assertEqual(args["rx2tx"], 2)
+        cmd = matrix.ue_command(args, False, {"ue_tx": [41000], "gnb_tx": [41001]})
+        self.assertEqual(cmd[cmd.index("--ue-capability-rx2tx") + 1], "2")
+
+        # min_k2=1 clamps to 2 so OAI UE PRACH TX pipeline remains intact; >=3 keeps default 3.
+        target["pusch"]["min_k2"] = 1
+        self.assertEqual(derive.ue_args(derive.complete(dict(base), target))["rx2tx"], 2)
+        target["pusch"]["min_k2"] = 4
+        args_default = derive.ue_args(derive.complete(dict(base), target))
+        self.assertNotIn("rx2tx", args_default)
+        cmd_default = matrix.ue_command(args_default, False, {"ue_tx": [41000], "gnb_tx": [41001]})
+        self.assertEqual(cmd_default[cmd_default.index("--ue-capability-rx2tx") + 1], "3")
+
 
 class LinkTests(unittest.TestCase):
     def test_healthy_requires_running_before_stop_and_clean_exit(self):

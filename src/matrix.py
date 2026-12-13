@@ -113,7 +113,7 @@ def ue_command(args, three_quarter, ports):
            "-r", str(args["prb"]), "--numerology", str(args["numerology"]),
            "--band", str(args["band"]), "-C", str(args["dl_freq_hz"]),
            "--ssb", str(args["ssb"]),
-           "--ue-fo-compensation", "--ue-capability-rx2tx", "3",
+           "--ue-fo-compensation", "--ue-capability-rx2tx", str(args.get("rx2tx", 3)),
            "--device.name", "oai_zmqdevif",
            "--zmq.[0].tx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["ue_tx"]),
            "--zmq.[0].rx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["gnb_tx"]),
