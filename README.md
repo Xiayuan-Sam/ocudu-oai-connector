@@ -44,19 +44,20 @@ The two snapshots are pinned to these upstream commits:
 The commits are provenance, the digests are the lock: exporting either commit and hashing its
 tree reproduces the digest in [versions.yaml](versions.yaml), so any archive of that commit is
 accepted while a newer commit of the same branch is not. Extract the two snapshots into the
-paths above, preserving symlinks. The directories are treated as read-only inputs: their content digest is checked against the lock file on every build, and `build/` gets disposable copies. See [docs/SOURCES.md](docs/SOURCES.md).
+paths above, preserving symlinks. The directories are treated as read-only inputs: their content digest is checked against the lock file on every build, and `build/` gets disposable copies with any patches from [src/patch/](src/patch/README.md) applied. See [docs/SOURCES.md](docs/SOURCES.md).
 
-Required: Linux, Bash, GNU Make, Git, flock, CMake, Ninja, a C/C++ toolchain, Python 3.10+ and the native build dependencies of both sides (ZeroMQ, mbedTLS, libconfig, and an asn1c that satisfies OAI). This machine uses `/opt/asn1c/bin/asn1c`; set `MBEDTLS_DIR` for a non-system mbedTLS. `python3 -m pip install -r requirements.txt`.
+Required: Linux, Bash, GNU Make, Git, `flock`, `patch`, CMake, Ninja, a C/C++ toolchain, Python 3.10+ and the native build dependencies of both sides (ZeroMQ, mbedTLS, libconfig, and an asn1c that satisfies OAI). This machine uses `/opt/asn1c/bin/asn1c`; set `MBEDTLS_DIR` for a non-system mbedTLS. `python3 -m pip install -r requirements.txt`.
 
 ## Quick start
 
 ```bash
-make check                 # verify both snapshots and the staging workflow
-make build JOBS=14         # stage the sources and build the gNB + nrUE
+make check                 # verify both snapshots and dry-run patches
+make unit                  # run offline unit tests (no build required)
+make build JOBS=14         # stage, patch, and build gNB, ocu/odu, and nrUE
 make run DURATION=10       # one link, then a PASS/INCOMPLETE verdict
 ```
 
-`make run` allocates two free loopback ports, starts the gNB, starts the UE with the mirrored ports, waits `DURATION` seconds, stops both and checks the logs:
+`make run` allocates two free loopback ports, starts the gNB, waits for the cell to activate, starts the UE with the mirrored ports, waits `DURATION` seconds, stops both and checks the logs:
 
 ```
 ok   RRC setup (gNB)
@@ -64,7 +65,7 @@ ok   RRC connected (UE)
 PASS
 ```
 
-`make unit` runs the offline tests. `make clean` removes `build/`.
+`make clean` removes `build/`.
 
 The ZMQ wiring is checked without OAI by `src/scripts/ue_zmq_stub.py`: it binds the UL socket, answers the gNB's sample requests and can dump or inject samples, which is the quickest way to tell a radio problem from a UE problem.
 
@@ -76,8 +77,8 @@ n78 at 10/20/100 MHz, 1T1R, 2T2R, 4T4R and 4T2R — plus the CU/DU split. Config
 cannot run here, including the XnAP example and the picocom front-haul cell, are listed as
 skipped with the reason. The upstream files are only loaded:
 the radio sections are replaced by the ZMQ radio in `results/matrix/<case>/gnb.yml`, and the
-UE command line is derived from the cell the gNB announces, so no configuration is edited and
-no case is tuned until it passes.
+UE command line (including the FDD UL/DL carrier offset `--CO`) is derived from the cell the
+gNB announces, so no upstream configuration is edited.
 
 ```bash
 make matrix DURATION=12                            # all runnable cases plus the skip ledger
@@ -90,10 +91,9 @@ The verdict is `PASS` (gNB RRC setup and UE `RRC_CONNECTED`), `INCOMPLETE` (both
 the link stopped at a named step), `FAIL` (a process refused to start or died) or `SKIP` (no
 cell, or an overlay this harness cannot exercise). `make matrix` exits non-zero when a case is
 `FAIL` or `INCOMPLETE`. Every case keeps `gnb.yml`, `gnb.log`, `ue.log` and `verdict.json`, and
-the run writes `results/matrix/matrix.md`. The measured run and the analysis of every failure
-are in [docs/CONFIG_MATRIX.md](docs/CONFIG_MATRIX.md).
+the run writes `results/matrix/matrix.md`.
 
-Note that `make build` also builds `ocu` and `odu` for the split case.
+Current measured status: **8 PASS** (all n78 10/20/100 MHz 1T1R/2T2R/4T4R cells, n28 10 MHz 2T2R FDD, n3 20 MHz 1T1R FDD including `ss2_type: common`, and `cu_du_split`), **1 FAIL** (`n78_100mhz_4x2_ofh`, asymmetric 4T2R where OAI has no 4R2T UE capability file), and **29 SKIP**. See [docs/CONFIG_MATRIX.md](docs/CONFIG_MATRIX.md) for the full table and analysis, and [src/patch/README.md](src/patch/README.md) for the OAI patch list.
 
 ## 5GC end-to-end
 
@@ -127,7 +127,7 @@ PASS
 | Subscriber | IMSI `001010123456780`, DNN `internet`, SST 1, UE IPv4 `10.45.1.2` |
 | UE | `oaitun_ue1`, needs `cap_net_admin` |
 
-`make test-core` fails with `AMF not reachable` while the container is down. The UE creates `oaitun_ue1` in the host network namespace, which needs:
+`make test-core` fails with `AMF not reachable` while the container is down. The UE creates `oaitun_ue1` in the host network namespace, which needs (re-apply after any `make build` that relinks `nr-uesoftmodem`):
 
 ```bash
 sudo setcap cap_net_admin,cap_net_raw+ep build/oai/nr-uesoftmodem
@@ -139,7 +139,7 @@ Two host details are easy to trip over. The docker CLI copies the proxy settings
 
 ## Limits
 
-- Band n78, 20 MHz, 30 kHz, one cell, one UE, one antenna. UE flags are fixed in `run_ue.sh`.
+- `make run`, `make test-core`, and `run_ue.sh` target a single fixed baseline (band n78, 20 MHz, 30 kHz, 1T1R). Other bands (n3, n28), bandwidths, MIMO (up to 4T4R), and the CU/DU split are exercised by `make matrix` without a 5GC, one UE per cell.
 - The no-core profile keeps `no_core: true` and 1 s timers to cycle RRC quickly; the core profile raises them, so the two are kept apart instead of sharing one file.
 - The 5GC runs on the same host as both radio ends, so the link validates the protocol stack rather than RF behaviour or a physically separate packet core.
 
