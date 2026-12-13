@@ -405,11 +405,12 @@ RUNNABLE_CASES = [
         "description": "Rel-16 2-step RACH (MsgA/MsgB) broadcast in SIB1 on n78 TDD Format B4 (RSRP thres -120 dBm)",
         "cell_cfg": _cell(_BASE_N78, {
             "prach": {
+                "nof_cb_preambles_per_ssb": 48,
                 "two_step": {
                     "cb_preambles_per_ssb_per_shared_ro": 16,
                     "msgA_rsrp_thres_dbm": -120,
-                    "msgB_response_window_slots": 20,
-                    "td_offset": 2,
+                    "msgB_response_window_slots": 40,
+                    "td_offset": 9,
                     "pusch_td_res_index": 0,
                     "mcs": 0,
                     "nof_prbs_per_msgA_po": 4,
@@ -427,11 +428,12 @@ RUNNABLE_CASES = [
         "cell_cfg": _cell(_BASE_N3, {
             "prach": {
                 "prach_config_index": 16,
+                "nof_cb_preambles_per_ssb": 48,
                 "two_step": {
                     "cb_preambles_per_ssb_per_shared_ro": 16,
                     "msgA_rsrp_thres_dbm": -120,
-                    "msgB_response_window_slots": 10,
-                    "td_offset": 2,
+                    "msgB_response_window_slots": 20,
+                    "td_offset": 6,
                     "pusch_td_res_index": 0,
                     "mcs": 0,
                     "nof_prbs_per_msgA_po": 4,

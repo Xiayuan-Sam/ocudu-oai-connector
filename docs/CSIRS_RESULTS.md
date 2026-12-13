@@ -4,45 +4,45 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `csirs_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.8ms, iperf3 UL 16.34 / DL 38.79 Mbps |
-| `csirs_disabled` | `baseline` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (DL NACK=33, UE DL retx=33) |
-| `csirs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.6ms, iperf3 UL 15.94 / DL 41.92 Mbps |
-| `csirs_period_40ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.5ms, iperf3 UL 16.56 / DL 43.51 Mbps |
-| `csirs_period_80ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.9ms, iperf3 UL 17.14 / DL 41.93 Mbps |
-| `csirs_period_10ms_fdd_10mhz` | `periodicity` | n3 10M/15k 1T1R | **PASS** | ping 3/3 14.5ms, iperf3 UL 30.62 / DL 30.92 Mbps |
-| `csirs_period_20ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 22.0ms, iperf3 UL 34.48 / DL 56.10 Mbps |
-| `csirs_period_80ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.8ms, iperf3 UL 20.16 / DL 56.08 Mbps |
-| `csirs_period_10ms_2port_tdd` | `periodicity` | n78 20M/30k 2T2R | **PASS** | ping 3/3 25.1ms, iperf3 UL 16.31 / DL 53.98 Mbps |
-| `csirs_aperiodic_1port_tdd` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.5ms, iperf3 UL 15.63 / DL 41.93 Mbps |
-| `csirs_aperiodic_1port_fdd` | `aperiodic_report` | n3 20M/15k 1T1R | **PASS** | ping 3/3 12.9ms, iperf3 UL 37.48 / DL 48.75 Mbps |
-| `csirs_aperiodic_2port_mimo` | `aperiodic_report` | n78 20M/30k 2T2R | **PASS** | ping 3/3 19.9ms, iperf3 UL 16.52 / DL 54.49 Mbps |
-| `csirs_aperiodic_4port_mimo` | `aperiodic_report` | n78 20M/30k 4T4R | **PASS** | ping 3/3 41.6ms, iperf3 UL 12.30 / DL 22.01 Mbps |
-| `csirs_aperiodic_cqi_table2` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.7ms, iperf3 UL 16.27 / DL 40.87 Mbps |
-| `csirs_2port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 2T2R | **PASS** | ping 3/3 28.8ms, iperf3 UL 16.82 / DL 41.93 Mbps |
-| `csirs_2port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 2T2R | **PASS** | ping 3/3 23.7ms, iperf3 UL 25.97 / DL 34.60 Mbps |
-| `csirs_4port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 38.2ms, iperf3 UL 12.04 / DL 25.16 Mbps |
-| `csirs_4port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 4T4R | **PASS** | ping 3/3 27.1ms, iperf3 UL 19.67 / DL 23.59 Mbps |
-| `csirs_4port_type2_codebook` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 34.7ms, iperf3 UL 11.84 / DL 25.16 Mbps |
-| `csirs_4port_max_rank_2` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 38.9ms, iperf3 UL 11.84 / DL 23.06 Mbps |
-| `csirs_cqi_table2_qam256` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 15.89 / DL 44.56 Mbps |
-| `csirs_cqi_table3_qam64lowse` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.7ms, iperf3 UL 17.16 / DL 43.51 Mbps |
-| `csirs_cqi_table2_2port_mimo` | `cqi_table` | n78 20M/30k 2T2R | **PASS** | ping 3/3 24.4ms, iperf3 UL 16.91 / DL 51.37 Mbps |
-| `csirs_trs_syms_6_10_zp_sym9` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 13.1ms, iperf3 UL 15.20 / DL 34.60 Mbps |
-| `csirs_meas_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.5ms, iperf3 UL 15.03 / DL 39.83 Mbps |
-| `csirs_meas_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.4ms, iperf3 UL 15.48 / DL 42.45 Mbps |
-| `csirs_tracking_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.6ms, iperf3 UL 15.92 / DL 40.89 Mbps |
-| `csirs_zp_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 26.4ms, iperf3 UL 15.49 / DL 38.25 Mbps |
-| `csirs_meas_offset_5_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.6ms, iperf3 UL 33.78 / DL 56.60 Mbps |
-| `csirs_tracking_offset_15_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 36.09 / DL 57.67 Mbps |
-| `csirs_zp_offset_4_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.2ms, iperf3 UL 33.37 / DL 51.37 Mbps |
-| `csirs_pwr_offset_neg8` | `power_offset` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (discards=3, DL NACK=356, UE DL retx=600) |
-| `csirs_pwr_offset_6` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.4ms, iperf3 UL 15.15 / DL 44.02 Mbps |
-| `csirs_pwr_offset_15` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.7ms, iperf3 UL 15.61 / DL 39.32 Mbps |
-| `csirs_pci_5_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.1ms, iperf3 UL 15.25 / DL 40.88 Mbps |
-| `csirs_pci_11_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 15.53 / DL 40.35 Mbps |
-| `csirs_2port_pci_5` | `freq_comb_and_scram` | n78 20M/30k 2T2R | **PASS** | ping 3/3 32.8ms, iperf3 UL 17.18 / DL 57.13 Mbps |
+| `csirs_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.0ms, iperf3 UL 16.04 / DL 39.32 Mbps |
+| `csirs_disabled` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.3ms, iperf3 UL 17.11 / DL 6.81 Mbps |
+| `csirs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.2ms, iperf3 UL 15.37 / DL 41.92 Mbps |
+| `csirs_period_40ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.2ms, iperf3 UL 16.39 / DL 43.50 Mbps |
+| `csirs_period_80ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.6ms, iperf3 UL 16.91 / DL 42.46 Mbps |
+| `csirs_period_10ms_fdd_10mhz` | `periodicity` | n3 10M/15k 1T1R | **PASS** | ping 3/3 12.5ms, iperf3 UL 24.93 / DL 37.75 Mbps |
+| `csirs_period_20ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.2ms, iperf3 UL 35.87 / DL 48.74 Mbps |
+| `csirs_period_80ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 19.6ms, iperf3 UL 15.99 / DL 55.56 Mbps |
+| `csirs_period_10ms_2port_tdd` | `periodicity` | n78 20M/30k 2T2R | **PASS** | ping 3/3 30.7ms, iperf3 UL 16.56 / DL 56.08 Mbps |
+| `csirs_aperiodic_1port_tdd` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 15.70 / DL 40.35 Mbps |
+| `csirs_aperiodic_1port_fdd` | `aperiodic_report` | n3 20M/15k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 36.26 / DL 48.74 Mbps |
+| `csirs_aperiodic_2port_mimo` | `aperiodic_report` | n78 20M/30k 2T2R | **PASS** | ping 3/3 28.4ms, iperf3 UL 16.41 / DL 40.89 Mbps |
+| `csirs_aperiodic_4port_mimo` | `aperiodic_report` | n78 20M/30k 4T4R | **PASS** | ping 3/3 36.0ms, iperf3 UL 11.84 / DL 26.20 Mbps |
+| `csirs_aperiodic_cqi_table2` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.1ms, iperf3 UL 15.55 / DL 39.31 Mbps |
+| `csirs_2port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 2T2R | **PASS** | ping 3/3 29.5ms, iperf3 UL 17.09 / DL 52.41 Mbps |
+| `csirs_2port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 2T2R | **PASS** | ping 3/3 29.5ms, iperf3 UL 31.11 / DL 35.63 Mbps |
+| `csirs_4port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 40.7ms, iperf3 UL 11.66 / DL 25.16 Mbps |
+| `csirs_4port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 4T4R | **PASS** | ping 3/3 37.6ms, iperf3 UL 18.86 / DL 23.06 Mbps |
+| `csirs_4port_type2_codebook` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 44.5ms, iperf3 UL 12.17 / DL 25.68 Mbps |
+| `csirs_4port_max_rank_2` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 41.7ms, iperf3 UL 11.51 / DL 23.07 Mbps |
+| `csirs_cqi_table2_qam256` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.7ms, iperf3 UL 15.28 / DL 45.61 Mbps |
+| `csirs_cqi_table3_qam64lowse` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.6ms, iperf3 UL 14.88 / DL 43.50 Mbps |
+| `csirs_cqi_table2_2port_mimo` | `cqi_table` | n78 20M/30k 2T2R | **PASS** | ping 3/3 24.3ms, iperf3 UL 17.02 / DL 52.95 Mbps |
+| `csirs_trs_syms_6_10_zp_sym9` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.8ms, iperf3 UL 16.32 / DL 37.21 Mbps |
+| `csirs_meas_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 15.18 / DL 41.92 Mbps |
+| `csirs_meas_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.1ms, iperf3 UL 15.50 / DL 42.98 Mbps |
+| `csirs_tracking_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.0ms, iperf3 UL 15.25 / DL 37.22 Mbps |
+| `csirs_zp_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 12.9ms, iperf3 UL 15.82 / DL 41.42 Mbps |
+| `csirs_meas_offset_5_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.0ms, iperf3 UL 33.88 / DL 53.98 Mbps |
+| `csirs_tracking_offset_15_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 13.6ms, iperf3 UL 37.56 / DL 54.52 Mbps |
+| `csirs_zp_offset_4_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 37.76 / DL 58.69 Mbps |
+| `csirs_pwr_offset_neg8` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.3ms, iperf3 UL 15.09 / DL 36.16 Mbps |
+| `csirs_pwr_offset_6` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.1ms, iperf3 UL 15.12 / DL 38.79 Mbps |
+| `csirs_pwr_offset_15` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.6ms, iperf3 UL 14.85 / DL 40.37 Mbps |
+| `csirs_pci_5_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 15.95 / DL 35.63 Mbps |
+| `csirs_pci_11_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 13.5ms, iperf3 UL 16.09 / DL 38.78 Mbps |
+| `csirs_2port_pci_5` | `freq_comb_and_scram` | n78 20M/30k 2T2R | **PASS** | ping 3/3 27.4ms, iperf3 UL 16.37 / DL 44.03 Mbps |
 
-Totals: INCOMPLETE 2, PASS 35
+Totals: PASS 37
 
 ## 3GPP CSI-RS Cases OCUDU Cannot Run (14)
 

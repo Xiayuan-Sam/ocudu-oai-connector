@@ -91,11 +91,11 @@ def cells_of(config):
     return [merge(base, item) for item in overrides]
 
 
-def zmq_radio(srate, tx_ports, rx_ports, throttling=0.0):
+def zmq_radio(srate, tx_ports, rx_ports, throttling=0.0, tx_gain_backoff=None):
     """Build the `ru_sdr` section that replaces the hardware radio."""
     args = [f"tx_port{i}=tcp://127.0.0.1:{port}" for i, port in enumerate(tx_ports)]
     args += [f"rx_port{i}=tcp://127.0.0.1:{port}" for i, port in enumerate(rx_ports)]
-    return {
+    radio = {
         "device_driver": "zmq",
         "device_args": ",".join(args),
         "srate": srate,
@@ -104,6 +104,26 @@ def zmq_radio(srate, tx_ports, rx_ports, throttling=0.0):
         "rx_gain": 0,
         "expert_cfg": {"low_phy_dl_throttling": throttling},
     }
+    if tx_gain_backoff is not None:
+        radio["amplitude_control"] = {"tx_gain_backoff": float(tx_gain_backoff)}
+    return radio
+
+
+def _zmq_tx_gain_backoff(config):
+    """Return increased baseband backoff when CSI-RS/PDSCH EPRE boost > 0 dB.
+
+    OCUDU's default 12 dB PAPR backoff assumes 0 dB PDSCH relative to SSS.
+    When `pwr_ctrl_offset + pwr_ctrl_offset_ss > 0`, PDSCH amplitude exceeds
+    0 dB and clips in OAI's 16-bit ZMQ receiver unless baseband backoff is
+    increased by the same dB margin.
+    """
+    max_boost = 0.0
+    for cell in cells_of(config):
+        csi = cell.get("csi") or {}
+        offset = float(csi.get("pwr_ctrl_offset", 0))
+        offset_ss = float(csi.get("pwr_ctrl_offset_ss", 0))
+        max_boost = max(max_boost, offset + offset_ss, offset_ss)
+    return 12.0 + max_boost if max_boost > 0.0 else None
 
 
 def apply_core_overlay(config, overlay):
@@ -126,7 +146,7 @@ def runnable_config(config, srate, tx_ports, rx_ports, log_dir, log_name="gnb.lo
         # Cycle RRC quickly: one run then exercises many PRACH/RRC rounds.
         cu_cp["request_pdu_session_timeout"] = 1
         cu_cp["inactivity_timer"] = 1
-    out["ru_sdr"] = zmq_radio(srate, tx_ports, rx_ports)
+    out["ru_sdr"] = zmq_radio(srate, tx_ports, rx_ports, tx_gain_backoff=_zmq_tx_gain_backoff(out))
     out["log"] = {"filename": f"{log_dir}/{log_name}", "all_level": "info"}
     out["pcap"] = {
         "mac_enable": False, "mac_filename": f"{log_dir}/mac.pcap",

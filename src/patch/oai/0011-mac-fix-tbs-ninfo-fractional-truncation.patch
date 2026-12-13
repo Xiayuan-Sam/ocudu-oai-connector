@@ -1,0 +1,79 @@
+NR MAC: preserve fractional N_info in TBS determination (TS 38.214 5.1.3.2)
+
+nr_compute_tbs() truncated N_info = N_RE * R * Q_m * v / 2^tb_scaling to an
+integer via right-shift before checking N_info <= 3824 and rounding in Step 4.
+When N_info falls in (3824, 3825) — e.g. 41 PRBs, 12 symbols, 3 DMRS symbols
+(N_RE=5166), MCS 5 (Qm=2, R=379/1024) giving N_info = 3824.05078125 — integer
+truncation yields 3824 <= 3824 (Step 3, TBS=3824 bits, BG2) instead of Step 4
+(TBS=3840 bits, BG1), causing deterministic LDPC CRC failures against any
+spec-compliant gNB.
+
+Compute N_info in exact dyadic double precision (R is always a multiple of 5
+and the denominator 2048 << tb_scaling is a power of two) and follow Steps 3-4
+of TS 38.214 Section 5.1.3.2 without premature truncation.
+
+--- a/openair2/LAYER2/NR_MAC_COMMON/nr_compute_tbs_common.c
++++ b/openair2/LAYER2/NR_MAC_COMMON/nr_compute_tbs_common.c
+@@ -21,14 +21,15 @@
+ 
+ /* TS 38.214 5.1.3.2 steps 2-4: quantise the intermediate number of information
+    bits Ninfo and pick the transport block size. */
+-static uint32_t nr_tbs_from_ninfo(uint32_t Ninfo, uint16_t R)
++static uint32_t nr_tbs_from_ninfo(double Ninfo, uint16_t R)
+ {
+   uint32_t nr_tbs = 0;
+   uint32_t Np_info, C, n;
+-  if (Ninfo <= NR_MAX_PDSCH_TBS) {
+-    int val = floor_log2_u32(Ninfo);
++  if (Ninfo <= (double)NR_MAX_PDSCH_TBS) {
++    uint32_t ninfo_floor = (uint32_t)Ninfo;
++    int val = ninfo_floor > 0 ? floor_log2_u32(ninfo_floor) : 0;
+     n = max(3, val - 6);
+-    Np_info = max(24, (Ninfo >> n) << n);
++    Np_info = max(24U, (ninfo_floor >> n) << n);
+     for (int i = 0; i < INDEX_MAX_TBS_TABLE; i++) {
+       if (Tbstable_nr[i] >= Np_info){
+         nr_tbs = Tbstable_nr[i];
+@@ -36,8 +37,9 @@
+       }
+     }
+   } else {
+-    n = log2(Ninfo - 24) - 5;
+-    Np_info = max(3840, (ROUNDIDIV((Ninfo - 24), (1 << n))) << n);
++    n = (uint32_t)floor(log2(Ninfo - 24.0)) - 5U;
++    uint32_t step = 1U << n;
++    Np_info = max(3840U, step * (uint32_t)llround((Ninfo - 24.0) / (double)step));
+ 
+     if (R <= 2560) {
+       C = CEILIDIV((Np_info + 24), 3816);
+@@ -85,11 +87,11 @@
+   // Intermediate number of information bits
+   // Rx1024 is tabulated as 10 times the actual code rate
+   const uint32_t R_5 = R / 5; // R can be fractional so we can't divide by 10
+-  // So we ned to right shift by 11 (10 for x1024 and 1 additional as above)
+-  const uint32_t Ninfo = ((nb_re * R_5 * Qm * Nl) >> 11) >> tb_scaling;
++  // Preserve fractional N_info per TS 38.214 5.1.3.2 (2048 << tb_scaling is exact in double)
++  const double Ninfo = (double)((uint64_t)nb_re * R_5 * Qm * Nl) / (double)(2048ULL << tb_scaling);
+   const uint32_t nr_tbs = nr_tbs_from_ninfo(Ninfo, R);
+ 
+-  LOG_D(NR_MAC, "Ninfo %u nbp_re %d nb_re %d Qm %d, R %d, tbs %d bits\n", Ninfo, nbp_re, nb_re, Qm, R, nr_tbs);
++  LOG_D(NR_MAC, "Ninfo %.3f nbp_re %d nb_re %d Qm %d, R %d, tbs %d bits\n", Ninfo, nbp_re, nb_re, Qm, R, nr_tbs);
+   return nr_tbs;
+ }
+ 
+@@ -114,12 +116,12 @@
+   // Intermediate number of information bits
+   // Rx1024 is tabulated as 10 times the actual code rate
+   const uint32_t R_5 = R/5; // R can be fractional so we can't divide by 10
+-  // So we ned to right shift by 11 (10 for x1024 and 1 additional as above)
+-  const uint32_t Ninfo = ((nb_re * R_5 * Qm * Nl)>>11);
++  // Preserve fractional N_info per TS 38.214 8.1.3.2
++  const double Ninfo = (double)((uint64_t)nb_re * R_5 * Qm * Nl) / 2048.0;
+ 
+   const uint32_t nr_tbs = nr_tbs_from_ninfo(Ninfo, R);
+ 
+-  LOG_D(NR_MAC, "In %s: Ninfo %u nb_re %d Qm %d, R %d, tbs %d bits\n", __FUNCTION__, Ninfo, nb_re, Qm, R, nr_tbs);
++  LOG_D(NR_MAC, "In %s: Ninfo %.3f nb_re %d Qm %d, R %d, tbs %d bits\n", __FUNCTION__, Ninfo, nb_re, Qm, R, nr_tbs);
+ 
+   return nr_tbs;
+ 

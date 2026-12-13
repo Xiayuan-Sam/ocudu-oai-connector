@@ -162,6 +162,14 @@ class GeneratedConfigTests(unittest.TestCase):
         self.assertIn("tx_port1=tcp://127.0.0.1:2001", radio["device_args"])
         self.assertIn("rx_port0=tcp://127.0.0.1:2002", radio["device_args"])
 
+    def test_zmq_tx_gain_backoff_scales_with_positive_pdsch_boost(self):
+        base = {"cell_cfg": {"band": 78, "csi": {"pwr_ctrl_offset": -8}}}
+        cfg_neg = derive.runnable_config(base, 30.72, [2000], [2001], Path("/tmp/case"))
+        self.assertNotIn("amplitude_control", cfg_neg["ru_sdr"])
+        boost = {"cell_cfg": {"band": 78, "csi": {"pwr_ctrl_offset": 15, "pwr_ctrl_offset_ss": 0}}}
+        cfg_pos = derive.runnable_config(boost, 30.72, [2000], [2001], Path("/tmp/case"))
+        self.assertEqual(cfg_pos["ru_sdr"]["amplitude_control"]["tx_gain_backoff"], 27.0)
+
     def test_overlay_merge_follows_the_last_file(self):
         merged = derive.merge({"cell_cfg": {"band": 78, "pci": 1}},
                               {"cell_cfg": {"pci": 10}})
