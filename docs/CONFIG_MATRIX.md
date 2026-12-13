@@ -43,9 +43,9 @@ python3 src/matrix.py --list
    Open Fronthaul examples carry keys such as `clock: gpsdo` that the ZMQ radio rejects, and
    the ZMQ radio is injected with one port per antenna.
 5. **Start the gNB, then read what it announces.** The gNB prints its own view of the cell —
-   bandwidth, antenna count, centre frequency, PRB count, SCS, `offsetToPointA` and `k_SSB` —
+   bandwidth, antenna count, DL/UL centre frequencies, PRB count, SCS, `offsetToPointA` and `k_SSB` —
    and the UE command line is derived from that output:
-   `-r <PRB> --numerology <mu> --band <n> -C <dl_freq> --ssb <(12*offsetToPointA + k_SSB) / (scs/15)>`
+   `-r <PRB> --numerology <mu> --band <n> -C <dl_freq> [--CO <ul_freq - dl_freq>] --ssb <(12*offsetToPointA + k_SSB) / (scs/15)>`
    plus `--ue-nb-ant-tx/--ue-nb-ant-rx` and the matching `uecap_ports<N>.xml` above 1T1R.
 6. **Judge by what both sides report.** PASS needs the gNB's RRC setup and the UE's
    `NR_RRC_CONNECTED`. Anything else keeps the milestone reached, so a failure says where the
@@ -66,12 +66,12 @@ The machine-readable record is [validation/config-matrix.json](validation/config
 | `n78_20mhz_2x2_ofh` | `gnb_ru_rpqn4800e_tdd_n78_20mhz_2x2.yml` | n78 20 MHz / 30 kHz / 2T2R / 30.72 Msps | PASS | - |
 | `n78_100mhz_4x2_ofh` | `gnb_ru_ran550_tdd_n78_100mhz_4x2.yml` | n78 100 MHz / 30 kHz / 4T2R / 122.88 Msps | FAIL | nrUE aborts in `verify_ue_cap()`: SRS antenna ports (4) > `nb_antennas_tx` (2) |
 | `n78_100mhz_4x4_capacity` | `cell_cfg_mid_band_capacity_layer.yml` | n78 100 MHz / 30 kHz / 4T4R / 122.88 Msps | PASS | - |
-| `n28_10mhz_2x2_coverage` | `cell_cfg_low_band_coverage_layer.yml` | n28 10 MHz / 15 kHz / 2T2R / 15.36 Msps | INCOMPLETE | Msg3 PUSCH was not decoded (crc=KO) |
-| `n3_20mhz_fdd_n310` | `gnb_rf_n310_fdd_n3_20mhz.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | INCOMPLETE | Msg3 PUSCH was not decoded (crc=KO) |
-| `n3_20mhz_fdd_b210` | `gnb_rf_b210_fdd_srsUE.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | INCOMPLETE | Msg3 PUSCH was not decoded (crc=KO) |
+| `n28_10mhz_2x2_coverage` | `cell_cfg_low_band_coverage_layer.yml` | n28 10 MHz / 15 kHz / 2T2R / 15.36 Msps | PASS | - |
+| `n3_20mhz_fdd_n310` | `gnb_rf_n310_fdd_n3_20mhz.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | PASS | - |
+| `n3_20mhz_fdd_b210` | `gnb_rf_b210_fdd_srsUE.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | PASS | requires OAI CSS patch (`src/patch/oai/0001-ue-monitor-common-ss-alongside-dedicated-css.patch`) |
 | `cu_du_split` | `cu.yml`, `du_rf_b200_tdd_n78_20mhz.yml` | n78 20 MHz / 30 kHz / 1T1R / 30.72 Msps | PASS | F1 setup, RRC setup on the CU, UE connected through the DU |
 
-Totals: PASS 5, INCOMPLETE 3, FAIL 1, SKIP 29.
+Totals: PASS 8, FAIL 1, SKIP 29.
 
 ## What the failures mean
 
@@ -79,11 +79,32 @@ Totals: PASS 5, INCOMPLETE 3, FAIL 1, SKIP 29.
   (4 downlink, 2 uplink), while the nrUE must present the same antenna split. OAI ships
   `uecap_ports1/2/4.xml`, i.e. 1T1R, 2T2R and 4T4R; there is no 4R2T capability file, and
   both directions abort or are rejected when the counts are asymmetric.
-- **`n28` and `n3` (FDD, 15 kHz)** — the downlink works end to end: SSB, SIB1, PRACH, RAR.
-  The uplink Msg3 is never decoded (`PUSCH crc=KO`, `sinr` around -7 dB against +45 dB in the
-  TDD cases). Adding `cell_cfg.pusch.dmrs_additional_position: 2` — the alignment the n78 cell
-  needs — did not change it. This is an interop gap between the two stacks on the FDD uplink,
-  not a configuration error, so all three cases stop at the same milestone.
+- **`n28` and `n3` (FDD, 15 kHz)** — previously failed at Msg3 (`PUSCH crc=KO`, `sinr` around -7 dB
+  against +45 dB in TDD). Two separate causes were resolved:
+
+  1. **Missing FDD UL carrier offset (`--CO`)**: OAI `nr-uesoftmodem` precomputes its UL OFDM
+     phase-compensation table (`symbol_rotation[1]`) once at startup from
+     `ul_CarrierFreq = dl_CarrierFreq + --CO` and does not recompute it from SIB1. On TDD
+     (`ul_freq == dl_freq`), the default `--CO 0` matches OCUDU; on FDD (`n3`: -95 MHz,
+     `n28`: -55 MHz), leaving `--CO 0` leaves a large symbol-to-symbol phase error across the
+     14 PUSCH symbols while single-symbol non-coherent PRACH still detects. Parsing `ul_freq`
+     in `src/derive.py` and passing `--CO <ul_freq - dl_freq>` in `src/matrix.py` raises Msg3
+     SINR to +42 dB (`crc=OK`) and brings `n28_10mhz_2x2_coverage` and `n3_20mhz_fdd_n310` to
+     `PASS` without touching either stack.
+
+     Transform precoding was also ruled out as a cause: none of the cell files enable
+     `cell_cfg.pusch.enable_transform_precoding` (default `false`), so both sides run CP-OFDM
+     for Msg3; enabling it makes Msg3 SINR drop to -60.9 dB because OAI's `config_ue.c` ignores
+     `rach-ConfigCommon.msg3-transformPrecoder` in SIB1.
+  2. **OAI UE stopped monitoring `ra-SearchSpace` when `ss2_type: common` (`n3_20mhz_fdd_b210`)**:
+     after Msg3 and Msg4 (`NR_RRCSetup`), `gnb_rf_b210_fdd_srsUE.yml` configures SearchSpace #2
+     as `common` on CORESET #1. In `openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c`, OAI
+     set `configured_fallback_dci = true` whenever any SearchSpace in `list_SS` was `common`,
+     skipping `ra-SearchSpace` (SS #1 on CORESET #0) where OCUDU schedules the Msg5
+     `RRCSetupComplete` UL grant (`ss_id=1 format=0_0`). Patching OAI via
+     `src/patch/oai/0001-ue-monitor-common-ss-alongside-dedicated-css.patch` (applied only to
+     `build/oai-src/` during staging) keeps monitoring the SIB1 CSS unless that exact
+     `searchSpaceId` is already configured from `list_SS`, bringing `n3_20mhz_fdd_b210` to `PASS`.
 - **`gnb_ru_picocom_scb_tdd_n78_20mhz`** and **`xnap`** are in the skip ledger rather than the
   table: the first does not pass the OCUDU cell validator (`prach_frequency_start=0` puts the
   PRACH occasions and their guard band on top of the PUCCH resources), the second binds

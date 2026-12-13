@@ -133,7 +133,8 @@ def dump(config, path):
 
 _SUMMARY = re.compile(
     r"Cell pci=(?P<pci>\d+), bw=(?P<bandwidth_mhz>\d+) MHz, (?P<tx_antennas>\d+)T(?P<rx_antennas>\d+)R, "
-    r"dl_arfcn=(?P<arfcn>\d+) \(n(?P<band>\d+)\), dl_freq=(?P<dl_freq_mhz>[\d.]+) MHz")
+    r"dl_arfcn=(?P<arfcn>\d+) \(n(?P<band>\d+)\), dl_freq=(?P<dl_freq_mhz>[\d.]+) MHz"
+    r"(?:,\s*dl_ssb_arfcn=\d+,\s*ul_freq=(?P<ul_freq_mhz>[\d.]+) MHz)?")
 _DERIVED = re.compile(
     r"SSB derived parameters for cell: \d+, band: (?P<band>\d+), dl_arfcn:(?P<arfcn>\d+), "
     r"nof_crbs: (?P<prb>\d+) scs:(?P<scs_khz>\d+)kHz")
@@ -180,6 +181,11 @@ def parse_cells(summary_text, derived_text=""):
                 cell[key] = int(cell[key])
         cell["dl_freq_hz"] = (int(round(float(cell["dl_freq_mhz"]) * 1e6))
                               if "dl_freq_mhz" in cell else arfcn_to_hz(cell["arfcn"]))
+        if cell.get("ul_freq_mhz") is not None:
+            cell["ul_freq_hz"] = int(round(float(cell["ul_freq_mhz"]) * 1e6))
+        else:
+            cell.pop("ul_freq_mhz", None)
+            cell["ul_freq_hz"] = cell["dl_freq_hz"]
         cells.append(cell)
     return cells
 
@@ -204,11 +210,13 @@ def ue_args(cell):
     # on FR1; the UE takes the SSB start in subcarriers of the common grid.
     step = max(1, scs // 15)
     ssb = (12 * cell.get("offset_to_point_a", 0) + cell.get("k_ssb", 0)) // step
+    ul_freq_hz = cell.get("ul_freq_hz", cell["dl_freq_hz"])
     return {
         "numerology": numerology(scs),
         "prb": cell["prb"],
         "band": cell["band"],
         "dl_freq_hz": cell["dl_freq_hz"],
+        "ul_offset_hz": ul_freq_hz - cell["dl_freq_hz"],
         "ssb": ssb,
         "ue_tx": cell["rx_antennas"],
         "ue_rx": cell["tx_antennas"],

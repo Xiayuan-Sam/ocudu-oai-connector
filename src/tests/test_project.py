@@ -48,6 +48,30 @@ class ProjectTests(unittest.TestCase):
         prepare.assemble("oai", self.entry)
         self.assertFalse((self.root / "stage").exists())
 
+    def test_patches_apply_to_stage_without_touching_snapshot(self):
+        patch_dir = self.root / "src/patch/oai"
+        patch_dir.mkdir(parents=True)
+        (patch_dir / "0001-update.patch").write_text(
+            "--- a/original\n+++ b/original\n@@ -1 +1 @@\n-one\n+two\n"
+        )
+        # Dry-run in check mode succeeds and does not touch the snapshot.
+        prepare.assemble("oai", self.entry)
+        self.assertEqual((self.upstream / "original").read_text(), "one\n")
+        # Full staging applies the patch to the disposable copy only.
+        prepare.assemble("oai", self.entry, self.root / "stage")
+        self.assertEqual((self.root / "stage/original").read_text(), "two\n")
+        self.assertEqual((self.upstream / "original").read_text(), "one\n")
+        self.assertEqual(prepare.digest(self.upstream), self.entry["sha256"])
+
+    def test_broken_patch_is_rejected(self):
+        patch_dir = self.root / "src/patch/oai"
+        patch_dir.mkdir(parents=True)
+        (patch_dir / "0001-bad.patch").write_text(
+            "--- a/original\n+++ b/original\n@@ -1 +1 @@\n-nonexistent\n+two\n"
+        )
+        with self.assertRaisesRegex(ValueError, "failed to apply patch"):
+            prepare.assemble("oai", self.entry)
+
     def test_install_preserves_timestamps_for_unchanged_files(self):
         target = self.root / "build/oai-src"
         prepare.assemble("oai", self.entry, self.root / "stage1")
@@ -116,6 +140,21 @@ class CoreProfileTests(unittest.TestCase):
         self.assertEqual(self.uicc("key").lower(), key.lower())
         self.assertEqual(self.uicc("opc").lower(), opc.lower())
         self.assertEqual(self.uicc("amf").lower(), amf.lower())
+
+
+class PatchListTests(unittest.TestCase):
+    """Every patch under src/patch/ must be accounted for in src/patch/README.md."""
+
+    patch_root = Path(__file__).resolve().parents[1] / "patch"
+
+    def test_patch_list_matches_files_on_disk(self):
+        readme = (self.patch_root / "README.md").read_text()
+        on_disk = {
+            path.relative_to(self.patch_root).as_posix()
+            for path in self.patch_root.rglob("*.patch")
+        }
+        listed = set(re.findall(r"\(((?:oai|ocudu)/[^)\s]+\.patch)\)", readme))
+        self.assertEqual(listed, on_disk)
 
 
 if __name__ == "__main__":

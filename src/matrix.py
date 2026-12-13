@@ -113,6 +113,8 @@ def ue_command(args, three_quarter, ports):
            "--zmq.[0].tx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["ue_tx"]),
            "--zmq.[0].rx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["gnb_tx"]),
            "--RUs.[0].nb_tx", str(ue_tx), "--RUs.[0].nb_rx", str(ue_rx)]
+    if args.get("ul_offset_hz"):
+        cmd += ["--CO", str(args["ul_offset_hz"])]
     if three_quarter:
         cmd.append("-E")
     if max(ue_tx, ue_rx) > 1:

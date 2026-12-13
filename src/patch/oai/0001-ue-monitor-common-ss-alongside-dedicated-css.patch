@@ -1,0 +1,65 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE MAC: keep monitoring SIB1 common SS when RRCSetup configures a common SS
+
+In RRC_CONNECTED state, nr_ue_dci_configuration() previously skipped
+monitoring the SIB1 common search space (ra-SearchSpace / otherSI /
+paging / SS#0) whenever any SearchSpace in pdcch-Config.list_SS had
+searchSpaceType == common (e.g. OCUDU's ss2_type: common on CORESET#1).
+
+Per 3GPP TS 38.213 §10.1, the UE must monitor all configured search
+spaces, including Type1-PDCCH CSS (ra-SearchSpace) on CORESET#0 where
+the gNB schedules fallback DCI 0_0/1_0 (such as the Msg5 RRCSetupComplete
+UL grant). Only skip the selected SIB1 CSS if that exact searchSpaceId
+was already configured from list_SS in the current slot.
+---
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
+@@ -613,30 +613,35 @@
+       and in a given slot more than one SS become active. For the moment, we assume such configuration wouldn't happen
+       and hence don't handle it for the sake of implementation simplicity.
+     */
+-    bool configured_fallback_dci = false;
+     for (int i = 0; i < pdcch_config->list_SS.count; i++) {
+       NR_SearchSpace_t *ss = pdcch_config->list_SS.array[i];
+       if (is_ss_monitor_occasion(frame, slot, slots_per_frame, ss)) {
+         config_dci_pdu(mac, dl_config, TYPE_C_RNTI_, slot, ss);
+-        configured_fallback_dci |= (ss->searchSpaceType->present == NR_SearchSpace__searchSpaceType_PR_common);
+       }
+     }
+     const NR_SearchSpace_t *css = NULL;
+-    if (!configured_fallback_dci) {
+ #define CSS_VALID_CUR_SLOT(CSS) \
+   ((CSS > -1) && is_ss_monitor_occasion(frame, slot, slots_per_frame, get_common_search_space(mac, CSS)))
+-      if (CSS_VALID_CUR_SLOT(pdcch_config->ra_SS_id))
+-        css = get_common_search_space(mac, pdcch_config->ra_SS_id);
+-      else if (CSS_VALID_CUR_SLOT(pdcch_config->otherSI_SS_id))
+-        css = get_common_search_space(mac, pdcch_config->otherSI_SS_id);
+-      else if (CSS_VALID_CUR_SLOT(pdcch_config->paging_SS_id))
+-        css = get_common_search_space(mac, pdcch_config->paging_SS_id);
++    if (CSS_VALID_CUR_SLOT(pdcch_config->ra_SS_id))
++      css = get_common_search_space(mac, pdcch_config->ra_SS_id);
++    else if (CSS_VALID_CUR_SLOT(pdcch_config->otherSI_SS_id))
++      css = get_common_search_space(mac, pdcch_config->otherSI_SS_id);
++    else if (CSS_VALID_CUR_SLOT(pdcch_config->paging_SS_id))
++      css = get_common_search_space(mac, pdcch_config->paging_SS_id);
+ #undef CSS_VALID_CUR_SLOT
+-      else
+-        css = mac->search_space_zero;
+-      AssertFatal(css, "Atleast one CSS should be present in connected state\n");
+-      config_dci_pdu(mac, dl_config, TYPE_C_RNTI_, slot, css);
++    else
++      css = mac->search_space_zero;
++    AssertFatal(css, "Atleast one CSS should be present in connected state\n");
++    bool css_already_configured = false;
++    for (int i = 0; i < pdcch_config->list_SS.count; i++) {
++      NR_SearchSpace_t *ss = pdcch_config->list_SS.array[i];
++      if (ss->searchSpaceId == css->searchSpaceId && is_ss_monitor_occasion(frame, slot, slots_per_frame, ss)) {
++        css_already_configured = true;
++        break;
++      }
+     }
++    if (!css_already_configured)
++      config_dci_pdu(mac, dl_config, TYPE_C_RNTI_, slot, css);
+   } else if (mac->state == UE_IDLE) {
+     /* UE_IDLE (RRC-triggered camped idle) monitors pagingSearchSpace per TS 38.213 §10.1 and TS 38.304 §7.1. */
+     if (pdcch_config->paging_SS_id > -1) {

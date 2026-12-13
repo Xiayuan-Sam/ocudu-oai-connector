@@ -6,7 +6,7 @@ The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP
 OAI nrUE (ZMQ device)  <-- DL/UL IQ over TCP loopback -->  OCUDU gNB (ZMQ radio)
 ```
 
-Both sides run unpatched upstream code: the connector only adds the build options, the configuration pair and the scripts that start, stop and check the link.
+Both upstream snapshots stay untouched on disk: the connector keeps any required fixes as patches under [src/patch/](src/patch/README.md) applied only to the disposable build copies, alongside the build options, configuration files, and scripts that start, stop and check the link.
 
 ## Layout
 
@@ -17,7 +17,8 @@ src/
   configs/gnb_zmq_n78_20mhz.yml           # cell: n78, 20 MHz, 30 kHz, PCI 1, 1T1R, no_core
   configs/gnb_zmq_with_core.yml           # overlay: AMF, NG-U and the timers a core needs
   configs/ue_zmq.conf                     # nrUE config incl. the soft SIM subscriber
-  scripts/prepare.py                      # verify snapshots, stage build sources
+  patch/                                  # upstream patches applied to staged copies (see patch/README.md)
+  scripts/prepare.py                      # verify snapshots, stage & patch build sources
   scripts/build.sh                        # build gNB and nrUE with the ZMQ radio
   scripts/5gc.sh                          # build, start, inspect and remove Open5GS
   scripts/run_gnb.sh, run_ue.sh           # start one side by hand

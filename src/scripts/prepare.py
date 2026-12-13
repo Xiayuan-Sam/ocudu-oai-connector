@@ -6,6 +6,7 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 
 import yaml
@@ -32,6 +33,27 @@ def digest(tree):
     return h.hexdigest()
 
 
+def patches_for(name):
+    """Return sorted patch files for an upstream tree (ocudu or oai)."""
+    folder = ROOT / "src/patch" / name
+    return sorted(folder.glob("*.patch")) if folder.is_dir() else []
+
+
+def apply_patches(name, tree, dry_run=False):
+    """Apply all patches for `name` onto `tree` (or dry-run against the read-only snapshot)."""
+    for patch_file in patches_for(name):
+        cmd = ["patch", "--batch", "--forward", "--no-backup-if-mismatch",
+               "-r", os.devnull, "-p1", "-d", str(tree), "-i", str(patch_file)]
+        if dry_run:
+            cmd.append("--dry-run")
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout).strip()
+            raise ValueError(f"{name}: failed to apply patch {patch_file.name}: {detail}")
+        verb = "checked" if dry_run else "applied"
+        print(f"{name}: {verb} {patch_file.name}", flush=True)
+
+
 def assemble(name, entry, dest=None):
     source = ROOT / entry["path"]
     if not source.is_dir() or not source.resolve().is_relative_to((ROOT / ("repo_" + name)).resolve()):
@@ -41,6 +63,9 @@ def assemble(name, entry, dest=None):
         raise ValueError(f"{name}: source hash mismatch ({actual}). Review the upstream changes before updating versions.yaml.")
     if dest is not None:
         shutil.copytree(source, dest, symlinks=True)
+        apply_patches(name, dest, dry_run=False)
+    else:
+        apply_patches(name, source, dry_run=True)
     print(f"{name}: {actual[:12]} verified", flush=True)
 
 

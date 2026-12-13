@@ -114,6 +114,11 @@ class StartupOutputTests(unittest.TestCase):
         self.assertEqual(args["numerology"], 0)
         self.assertEqual(args["prb"], 106)
         self.assertEqual(args["dl_freq_hz"], 1843200000)
+        self.assertEqual(args["ul_offset_hz"], -95000000)
+
+    def test_tdd_cell_ul_offset_is_zero(self):
+        cell = derive.parse_cells(self.SUMMARY, self.DERIVED)[0]
+        self.assertEqual(derive.ue_args(cell)["ul_offset_hz"], 0)
 
     def test_arfcn_conversion(self):
         self.assertEqual(derive.arfcn_to_hz(632628), 3489420000)
@@ -184,14 +189,18 @@ class MatrixRuntimeTests(unittest.TestCase):
 
     def test_ue_command_respects_three_quarter_and_mimo(self):
         ports = {"ue_tx": [3001, 3002], "gnb_tx": [4001, 4002]}
-        args = {**self.DERIVED, "ue_tx": 2, "ue_rx": 2}
+        args = {**self.DERIVED, "ue_tx": 2, "ue_rx": 2, "ul_offset_hz": -55000000}
         cmd_full = matrix.ue_command(args, False, ports)
         self.assertNotIn("-E", cmd_full)
         self.assertIn("--ue-nb-ant-tx", cmd_full)
         self.assertIn("uecap_ports2.xml", " ".join(cmd_full))
-        cmd_tq = matrix.ue_command(self.DERIVED, True, {"ue_tx": [3001], "gnb_tx": [4001]})
+        self.assertIn("--CO", cmd_full)
+        self.assertEqual(cmd_full[cmd_full.index("--CO") + 1], "-55000000")
+        cmd_tq = matrix.ue_command({**self.DERIVED, "ul_offset_hz": 0}, True,
+                                   {"ue_tx": [3001], "gnb_tx": [4001]})
         self.assertIn("-E", cmd_tq)
         self.assertNotIn("--ue-nb-ant-tx", cmd_tq)
+        self.assertNotIn("--CO", cmd_tq)
 
     def test_report_includes_case_names_and_does_not_truncate_stdout(self):
         verdicts = [
