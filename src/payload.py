@@ -26,6 +26,11 @@ _PING_RTT_RE = re.compile(
 _UE_DL_HARQ_RE = re.compile(r"DL harq:\s*(\d+(?:/\d+)+)")
 _UE_UL_HARQ_RE = re.compile(r"UL harq:\s*(\d+(?:/\d+)+)")
 _PUSCH_KO_RE = re.compile(r"PUSCH:.*\bcrc=KO\b")
+_PUSCH_LINE_RE = re.compile(r"PUSCH:\s*rnti=(0x[0-9a-f]+)\b.*\bcrc=(OK|KO)\b.*\bsinr=([^\s]+)dB")
+_CG_SCHED_RNTI_RE = re.compile(r"\[SCHED\s*\].*?\bUL:.*\brnti=(0x[0-9a-f]+)\b.*\bss_id=0\b.*\bk2=0\b")
+_RRC_RECONF_COMPLETE_RE = re.compile(r"DCCH UL rrcReconfigurationComplete")
+_RRC_RELEASE_RE = re.compile(r'DCCH DL rrcRelease|proc="UE Delete": Procedure started')
+_DTX_SINRS = frozenset({"inf", "-inf", "nan", "-nan"})
 _HARQ_DISCARD_RE = re.compile(r"Discarding (?:UL|DL) HARQ process TB")
 _PHY_NACK_RE = re.compile(r"\[PHY\s*\].*?\back=[01]*0")
 
@@ -353,9 +358,52 @@ def _last_harq_rounds(pattern, text):
     return [int(val) for val in matches[-1].group(1).split("/")]
 
 
+def _count_ul_crc_ko(gnb_text):
+    """Count UL PUSCH crc=KO failures, exempting Configured Grant DTX during RRC transition.
+
+    For Configured Grant (CS-RNTI, ss_id=0 k2=0), gNB schedules periodic UL occasions
+    asynchronously with RRCReconfiguration (Type 1) and RRCRelease/UE Delete (Type 1 & 2).
+    Pure DTX (non-finite SINR) on a CG RNTI strictly before the first decoded CG PUSCH
+    (and before rrcReconfigurationComplete) or after RRCRelease/UE Delete is normal 3GPP
+    transition behavior, provided CG PUSCHs actually decoded during the active session.
+    Dynamic PUSCH crc=KO and any active-window or finite-SINR CG crc=KO are always counted.
+    """
+    cg_rntis = set(_CG_SCHED_RNTI_RE.findall(gnb_text))
+    if not cg_rntis:
+        return len(_PUSCH_KO_RE.findall(gnb_text))
+
+    lines = gnb_text.splitlines()
+    first_cg_ok = {}
+    reconf_complete_idx = -1
+    release_idx = None
+    for idx, line in enumerate(lines):
+        if _RRC_RECONF_COMPLETE_RE.search(line):
+            reconf_complete_idx = idx
+        if release_idx is None and _RRC_RELEASE_RE.search(line):
+            release_idx = idx
+        m = _PUSCH_LINE_RE.search(line)
+        if m and m.group(1) in cg_rntis and m.group(2) == "OK" and m.group(1) not in first_cg_ok:
+            first_cg_ok[m.group(1)] = idx
+
+    ko = 0
+    for idx, line in enumerate(lines):
+        if not _PUSCH_KO_RE.search(line):
+            continue
+        m = _PUSCH_LINE_RE.search(line)
+        if m:
+            rnti, _, sinr = m.group(1), m.group(2), m.group(3).lower()
+            if rnti in first_cg_ok and sinr in _DTX_SINRS:
+                before_active = idx < first_cg_ok[rnti] and (reconf_complete_idx < 0 or idx < reconf_complete_idx)
+                after_release = release_idx is not None and idx > release_idx
+                if before_active or after_release:
+                    continue
+        ko += 1
+    return ko
+
+
 def harq_stats(gnb_text, ue_text):
     """Count UL/DL HARQ failures and retransmissions across gNB/DU and UE logs."""
-    ul_crc_ko = len(_PUSCH_KO_RE.findall(gnb_text))
+    ul_crc_ko = _count_ul_crc_ko(gnb_text)
     discards = len(_HARQ_DISCARD_RE.findall(gnb_text))
     dl_nacks = len(_PHY_NACK_RE.findall(gnb_text))
     ue_dl_rounds = _last_harq_rounds(_UE_DL_HARQ_RE, ue_text)

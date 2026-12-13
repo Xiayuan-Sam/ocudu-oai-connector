@@ -1,0 +1,38 @@
+Subject: Lower UL MCS when max_rb_size caps PUSCH effective code rate
+
+In compute_newtx_required_mcs_and_prbs(), when high UL SINR selects a high
+MCS (e.g. MCS 28 on 64QAM) and max_rb_size is narrow (e.g. [1..4] RBs), the
+pessimistic contains_dc=true assumption pushes the effective code rate above
+0.95 for every PRB count up to nof_rb_lims.stop(). The function then returned
+std::nullopt without ever stepping down the MCS, permanently starving the UE
+of UL grants even though compute_ul_mcs_tbs() already supports stepping down
+MCS to meet the 0.95 code-rate cap.
+
+When the PRB expansion loop exceeds nof_rb_lims.stop(), clamp nof_prbs to the
+upper limit (aligned for transform precoding if enabled) and call
+compute_ul_mcs_tbs() to find the highest valid MCS that fits within the RB cap.
+
+--- a/lib/scheduler/ue_scheduling/grant_params_selector.cpp
++++ b/lib/scheduler/ue_scheduling/grant_params_selector.cpp
+@@ -171,8 +171,19 @@
+     ++nof_prbs;
+   }
+   if (nof_prbs > nof_rb_lims.stop()) {
+-    // No valid MCS-PRB allocation.
+-    return std::nullopt;
++    // Cannot fit the target MCS within the RB upper limit; step down MCS at the max allowed PRBs.
++    nof_prbs = nof_rb_lims.stop();
++    if (pusch_cfg.use_transform_precoder) {
++      nof_prbs = transform_precoding::get_nof_prbs_lower_bound(nof_prbs).value_or(0);
++    }
++    if (nof_prbs == 0) {
++      return std::nullopt;
++    }
++    const auto mcs_tbs = compute_ul_mcs_tbs(pusch_cfg, ue_cc.cfg(), mcs, nof_prbs, contains_dc);
++    if (not mcs_tbs.has_value()) {
++      return std::nullopt;
++    }
++    mcs = mcs_tbs->mcs;
+   }
+ 
+   if (mcs == 5U and nof_prbs == 1U and nof_prbs < nof_rb_lims.stop()) {
