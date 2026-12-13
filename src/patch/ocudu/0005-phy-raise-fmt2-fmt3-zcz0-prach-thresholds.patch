@@ -1,0 +1,32 @@
+PRACH detector: raise 1-port ZCZ=0 thresholds for long Format 2 and Format 3
+
+On 1-port ZMQ loopback with Format 2 (kHz1_25, ZCZ=0, threshold 0.036F) and
+Format 3 (kHz5, ZCZ=0, threshold 0.040F), adjacent-RB UL PUSCH/PUCCH spectral
+leakage on empty PRACH occasions produces normalized detection metrics around
+1.0-1.7 (RSSI -72 to -91 dB), triggering false-alarm PRACH detections and
+phantom Msg3 PUSCH CRC=KO bursts while real PRACH peaks exceed 700-74000.
+
+Doubling these two 1-port ZCZ=0 thresholds (0.036F -> 0.072F for Format 2,
+0.040F -> 0.080F for Format 3, matching 0003 for FR2 Format B4 ZCZ=0) eliminates
+the adjacent-channel false alarms with >35 dB margin for genuine preambles.
+
+--- a/lib/phy/upper/channel_processors/prach/prach_detector_generic_thresholds.cpp
++++ b/lib/phy/upper/channel_processors/prach/prach_detector_generic_thresholds.cpp
+@@ -243,7 +243,7 @@
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::one, /* ZCZ */ 13}, {0.035F, /* combine symbols */ true, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::one, /* ZCZ */ 14}, {0.022F, /* combine symbols */ true, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::one, /* ZCZ */ 15}, {0.015F, /* combine symbols */ true, 5}, th_flag::orange},
+-    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 0}, {0.036F, /* combine symbols */ false, 5}, th_flag::orange},
++    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 0}, {0.072F, /* combine symbols */ false, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 1}, {0.304F, /* combine symbols */ false, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 2}, {0.273F, /* combine symbols */ false, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 3}, {0.241F, /* combine symbols */ false, 5}, th_flag::orange},
+@@ -291,7 +291,7 @@
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 13}, {0.018F, /* combine symbols */ false, 5}, th_flag::green},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 14}, {0.018F, /* combine symbols */ false, 5}, th_flag::red},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz1_25, prach_format_type::two, /* ZCZ */ 15}, {0.018F, /* combine symbols */ false, 5}, th_flag::red},
+-    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz5, prach_format_type::three, /* ZCZ */ 0}, {0.040F, /* combine symbols */ true, 5}, th_flag::green},
++    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz5, prach_format_type::three, /* ZCZ */ 0}, {0.080F, /* combine symbols */ true, 5}, th_flag::green},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz5, prach_format_type::three, /* ZCZ */ 1}, {1.010F, /* combine symbols */ true, 5}, th_flag::red},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz5, prach_format_type::three, /* ZCZ */ 2}, {0.543F, /* combine symbols */ true, 5}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz5, prach_format_type::three, /* ZCZ */ 3}, {0.436F, /* combine symbols */ true, 5}, th_flag::orange},

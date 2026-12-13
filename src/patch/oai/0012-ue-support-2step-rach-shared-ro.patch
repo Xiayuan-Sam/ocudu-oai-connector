@@ -1,0 +1,382 @@
+NR UE: support Rel-16 2-step RACH with shared ROs, MsgA scrambling and MsgB
+
+Complete OAI UE 2-step RACH support per TS 38.211 6.3.1.1, TS 38.212 7.3.1.2.1,
+TS 38.213 8.1A/8.2A, TS 38.321 5.1.4a/6.2.3a and TS 38.331:
+- nfapi/open-nFAPI/nfapi/public_inc/fapi_nr_ue_interface.h &
+  openair1/PHY/NR_UE_TRANSPORT/nr_ulsch_ue.c: carry is_msgA / msgA_rapid on
+  nfapi_nr_ue_pusch_pdu_t and scramble MsgA PUSCH with
+  c_init = n_RNTI * 2^16 + n_RAPID * 2^10 + n_ID per TS 38.211 6.3.1.1.
+- nr_ra_procedures.c: support shared 2-step/4-step RACH occasions when
+  msgA-CB-PreamblesPerSSB-PerSharedRO-r16 is configured (selecting MsgA CB
+  preambles immediately after the 4-step CB preambles per SSB).
+- nr_ue_scheduler.c: support msgA-PUSCH-TimeDomainAllocation-r16 (1-indexed
+  into pusch-TimeDomainAllocationList) alongside startSymbolAndLengthMsgA-PO,
+  use mac->dmrs_TypeA_Position for MsgA DMRS, handle omitted
+  msgA-TransformPrecoder-r16 (fall back to msg3-transformPrecoder / disabled),
+  set is_msgA/msgA_rapid, and compute FDM occasion offset when nrofMsgA-PO-FDM > 1.
+- nr_ue_dci_configuration.c: monitor only DCI 1_0 while in nrRA_WAIT_MSGB.
+- nr_ue_procedures.c: parse MsgB-RNTI DCI 1_0 using RA-RNTI layout (no format
+  indicator bit) instead of TC-RNTI layout; treat MsgB-RNTI PDSCH as new data
+  without DCI-based HARQ-ACK; in nr_ue_validate_successrar(), apply the 12-bit
+  TA from successRAR (not byte 1 of pduP), schedule the 1-bit common PUCCH
+  HARQ-ACK per TS 38.213 8.2A, and consume padding when S=0.
+
+--- a/nfapi/open-nFAPI/nfapi/public_inc/fapi_nr_ue_interface.h
++++ b/nfapi/open-nFAPI/nfapi/public_inc/fapi_nr_ue_interface.h
+@@ -331,6 +331,8 @@
+   uint8_t  mcs_table;
+   uint8_t  transform_precoding;
+   uint16_t data_scrambling_id;
++  bool     is_msgA;
++  uint8_t  msgA_rapid;
+   uint8_t  nrOfLayers;
+   uint8_t  Tpmi;
+   //DMRS
+--- a/openair1/PHY/NR_UE_TRANSPORT/nr_ulsch_ue.c
++++ b/openair1/PHY/NR_UE_TRANSPORT/nr_ulsch_ue.c
+@@ -1042,13 +1042,21 @@
+   uint32_t scrambled_output[scrambled_output_len_u32];
+   memset(scrambled_output, 0, sizeof(scrambled_output));
+ 
+-  nr_pusch_codeword_scrambling(pusch_codeword,
+-                               available_bits,
+-                               pusch_pdu->data_scrambling_id,
+-                               pusch_pdu->pusch_uci.harq_ack_bit_length,
+-                               rnti,
+-                               uci_mapping_template,
+-                               scrambled_output);
++  if (pusch_pdu->is_msgA) {
++    // TS 38.211 6.3.1.1: MsgA PUSCH c_init = n_RNTI * 2^16 + n_RAPID * 2^10 + n_ID
++    uint32_t c_init = ((uint32_t)rnti << 16) + ((uint32_t)pusch_pdu->msgA_rapid << 10) + pusch_pdu->data_scrambling_id;
++    uint32_t *seq = gold_cache(c_init, scrambled_output_len_u32);
++    for (uint32_t i_32 = 0; i_32 < scrambled_output_len_u32; i_32++)
++      scrambled_output[i_32] = ((uint32_t *)pusch_codeword)[i_32] ^ seq[i_32];
++  } else {
++    nr_pusch_codeword_scrambling(pusch_codeword,
++                                 available_bits,
++                                 pusch_pdu->data_scrambling_id,
++                                 pusch_pdu->pusch_uci.harq_ack_bit_length,
++                                 rnti,
++                                 uci_mapping_template,
++                                 scrambled_output);
++  }
+   if (UE->phy_sim_test_buf) {
+     memcpy(UE->phy_sim_test_buf, scrambled_output, (available_bits + 7) / 8);
+   }
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c
+@@ -216,7 +216,25 @@
+     // The field is mandatory present if the 2-step random access type occasions are shared with 4-step random access type,
+     // otherwise the field is not present
+     bool sharedROs = twostep->msgA_CB_PreamblesPerSSB_PerSharedRO_r16 != NULL;
+-    AssertFatal(sharedROs == false, "Shared ROs between 2- and 4-step RA not supported\n");
++    if (sharedROs) {
++      int total_preambles =
++          (nr_rach_ConfigCommon && nr_rach_ConfigCommon->totalNumberOfRA_Preambles)
++              ? *nr_rach_ConfigCommon->totalNumberOfRA_Preambles
++              : 64;
++      int cb4_per_ssb = ra->ssb_ro_config.preambles_per_ssb;
++      int msga_cb = *twostep->msgA_CB_PreamblesPerSSB_PerSharedRO_r16;
++      AssertFatal(msga_cb > 0, "Invalid msgA_CB_PreamblesPerSSB_PerSharedRO_r16 %d\n", msga_cb);
++      int rand_preamb = rand_r(&seed) % msga_cb;
++      if (ra->ssb_ro_config.ssb_per_ro < 1) {
++        ra->ra_PreambleIndex = cb4_per_ssb + rand_preamb;
++      } else {
++        int ssb_per_ro = (int)ra->ssb_ro_config.ssb_per_ro;
++        int preambles_per_ssb_total = total_preambles / ssb_per_ro;
++        int ssb_pr_idx = mac->ssb_list.nb_ssb_per_index[mac->mib_ssb] % ssb_per_ro;
++        ra->ra_PreambleIndex = (ssb_pr_idx * preambles_per_ssb_total) + cb4_per_ssb + rand_preamb;
++      }
++      return;
++    }
+     if (twostep->msgA_TotalNumberOfRA_Preambles_r16)
+       nb_of_preambles = *twostep->msgA_TotalNumberOfRA_Preambles_r16;
+   }
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c
+@@ -378,6 +378,8 @@
+   // Common configuration
+   pusch_config_pdu->dmrs_config_type = pusch_dmrs_type1;
+   pusch_config_pdu->pdu_bit_map = PUSCH_PDU_BITMAP_PUSCH_DATA;
++  pusch_config_pdu->is_msgA = false;
++  pusch_config_pdu->msgA_rapid = 0;
+   pusch_config_pdu->nrOfLayers = 1;
+   pusch_config_pdu->Tpmi = 0;
+   pusch_config_pdu->rnti = rnti;
+@@ -390,14 +392,30 @@
+               "logic error: Is not possible to have both msgA_pusch_resource and rar_grant\n");
+ 
+   if (mac->ra.ra_state < nrRA_SUCCEEDED && mac->ra.ra_type == RA_2_STEP) {
+-    NR_MsgA_PUSCH_Resource_r16_t *msgA_PUSCH_Resource =
+-        current_UL_BWP->msgA_ConfigCommon_r16->msgA_PUSCH_Config_r16->msgA_PUSCH_ResourceGroupA_r16;
+-    int mapping_type = *msgA_PUSCH_Resource->mappingTypeMsgA_PUSCH_r16;
++    NR_MsgA_PUSCH_Config_r16_t *msgA_pusch_cfg_pre = current_UL_BWP->msgA_ConfigCommon_r16->msgA_PUSCH_Config_r16;
++    NR_MsgA_PUSCH_Resource_r16_t *msgA_PUSCH_Resource = msgA_pusch_cfg_pre->msgA_PUSCH_ResourceGroupA_r16;
++    pusch_config_pdu->is_msgA = true;
++    pusch_config_pdu->msgA_rapid = mac->ra.ra_PreambleIndex;
++    int mapping_type = NR_PUSCH_TimeDomainResourceAllocation__mappingType_typeA;
+     int S = 0;
+     int L = 0;
+-    SLIV2SL(*msgA_PUSCH_Resource->startSymbolAndLengthMsgA_PO_r16, &S, &L);
++    if (msgA_PUSCH_Resource->startSymbolAndLengthMsgA_PO_r16) {
++      if (msgA_PUSCH_Resource->mappingTypeMsgA_PUSCH_r16)
++        mapping_type = *msgA_PUSCH_Resource->mappingTypeMsgA_PUSCH_r16;
++      SLIV2SL(*msgA_PUSCH_Resource->startSymbolAndLengthMsgA_PO_r16, &S, &L);
++    } else if (msgA_PUSCH_Resource->msgA_PUSCH_TimeDomainAllocation_r16) {
++      int td_idx = *msgA_PUSCH_Resource->msgA_PUSCH_TimeDomainAllocation_r16 - 1;
++      NR_tda_info_t td =
++          get_ul_tda_info(current_UL_BWP, 0, NR_SearchSpace__searchSpaceType_PR_common, TYPE_RA_RNTI_, td_idx);
++      AssertFatal(td.valid_tda && td.nrOfSymbols > 0, "Invalid msgA_PUSCH_TimeDomainAllocation_r16 %d\n", td_idx + 1);
++      S = td.startSymbolIndex;
++      L = td.nrOfSymbols;
++      mapping_type = td.mapping_type;
++    } else {
++      AssertFatal(false, "MsgA PUSCH resource missing both SLIV and TimeDomainAllocation\n");
++    }
+     tda_info->k2 = msgA_PUSCH_Resource->msgA_PUSCH_TimeDomainOffset_r16;
+-    l_prime_mask = get_l_prime(L, mapping_type, add_pos, dmrslength, S, 0);
++    l_prime_mask = get_l_prime(L, mapping_type, add_pos, dmrslength, S, mac->dmrs_TypeA_Position);
+     LOG_I(NR_MAC, "MSGA PUSCH start_sym:%d NR Symb:%d mappingtype:%d, DMRS_MASK:%x\n", S, L, mapping_type, l_prime_mask);
+ 
+     LOG_D(NR_MAC,
+@@ -411,10 +429,34 @@
+         msgA_PUSCH_Resource->msgA_IntraSlotFrequencyHopping_r16 ? *msgA_PUSCH_Resource->msgA_IntraSlotFrequencyHopping_r16 : 0;
+     pusch_config_pdu->pusch_data.new_data_indicator = 1; // new data
+     pusch_config_pdu->num_dmrs_cdm_grps_no_data = 2;
+-    pusch_config_pdu->transform_precoding =
+-        *mac->current_UL_BWP->msgA_ConfigCommon_r16->msgA_PUSCH_Config_r16->msgA_TransformPrecoder_r16;
++    if (msgA_pusch_cfg_pre->msgA_TransformPrecoder_r16) {
++      pusch_config_pdu->transform_precoding = *msgA_pusch_cfg_pre->msgA_TransformPrecoder_r16;
++    } else {
++      pusch_config_pdu->transform_precoding =
++          (current_UL_BWP->rach_ConfigCommon && current_UL_BWP->rach_ConfigCommon->msg3_transformPrecoder)
++              ? NR_PUSCH_Config__transformPrecoder_enabled
++              : NR_PUSCH_Config__transformPrecoder_disabled;
++    }
+     pusch_config_pdu->rb_bitmap[0] = 0;
+-    pusch_config_pdu->rb_start = msgA_PUSCH_Resource->frequencyStartMsgA_PUSCH_r16; // rb_start depends on the RO
++    int po_fdm = 1 << msgA_PUSCH_Resource->nrofMsgA_PO_FDM_r16;
++    int po_idx = 0;
++    if (po_fdm > 1) {
++      NR_RACH_ConfigCommonTwoStepRA_r16_t *twostep = &current_UL_BWP->msgA_ConfigCommon_r16->rach_ConfigCommonTwoStepRA_r16;
++      if (twostep->msgA_CB_PreamblesPerSSB_PerSharedRO_r16) {
++        int total_preambles = (current_UL_BWP->rach_ConfigCommon && current_UL_BWP->rach_ConfigCommon->totalNumberOfRA_Preambles)
++                                  ? *current_UL_BWP->rach_ConfigCommon->totalNumberOfRA_Preambles
++                                  : 64;
++        int ssb_per_ro = mac->ra.ssb_ro_config.ssb_per_ro >= 1 ? (int)mac->ra.ssb_ro_config.ssb_per_ro : 1;
++        int preambles_per_ssb = total_preambles / ssb_per_ro;
++        int msga_local_id = (mac->ra.ra_PreambleIndex % preambles_per_ssb) - mac->ra.ssb_ro_config.preambles_per_ssb;
++        int preambles_per_po = *twostep->msgA_CB_PreamblesPerSSB_PerSharedRO_r16 / po_fdm;
++        if (msga_local_id >= 0 && preambles_per_po > 0)
++          po_idx = (msga_local_id / preambles_per_po) % po_fdm;
++      }
++    }
++    int guard_band = msgA_PUSCH_Resource->guardBandMsgA_PUSCH_r16;
++    pusch_config_pdu->rb_start =
++        msgA_PUSCH_Resource->frequencyStartMsgA_PUSCH_r16 + po_idx * (msgA_PUSCH_Resource->nrofPRBs_PerMsgA_PO_r16 + guard_band);
+     pusch_config_pdu->bwp_size = sc_info->initial_ul_BWPSize;
+     pusch_config_pdu->bwp_start = sc_info->initial_ul_BWPStart;
+     pusch_config_pdu->subcarrier_spacing = scs;
+@@ -1715,8 +1757,9 @@
+ 
+         // Config Msg3/MsgA-PUSCH PDU
+         NR_tda_info_t tda_info = {0};
+-        AssertFatal(msgA_PUSCH_Resource->startSymbolAndLengthMsgA_PO_r16,
+-                    "Only SLIV based on startSymbolAndLengthMsgA_PO_r16 implemented\n");
++        AssertFatal(msgA_PUSCH_Resource->startSymbolAndLengthMsgA_PO_r16
++                        || msgA_PUSCH_Resource->msgA_PUSCH_TimeDomainAllocation_r16,
++                    "MsgA PUSCH requires startSymbolAndLengthMsgA_PO_r16 or msgA_PUSCH_TimeDomainAllocation_r16\n");
+ 
+         int ret = nr_config_pusch_pdu(mac,
+                                       &tda_info,
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_dci_configuration.c
+@@ -143,7 +143,7 @@
+     rel15->coreset.pdcch_dmrs_scrambling_id = mac->physCellId;
+   }
+ 
+-  int temp_num_dci_options = (mac->ra.ra_state == nrRA_WAIT_RAR || rnti_type == TYPE_SI_RNTI_) ? 1 : 2;
++  int temp_num_dci_options = (mac->ra.ra_state == nrRA_WAIT_RAR || mac->ra.ra_state == nrRA_WAIT_MSGB || rnti_type == TYPE_SI_RNTI_) ? 1 : 2;
+   int dci_format[2] = {0};
+   if (ss->searchSpaceType->present == NR_SearchSpace__searchSpaceType_PR_ue_Specific) {
+     if (ss->searchSpaceType->choice.ue_Specific->dci_Formats ==
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ue_procedures.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ue_procedures.c
+@@ -987,6 +987,13 @@
+         // Discard the DCI
+         return -1;
+       }
++    } else if (rnti_type == TYPE_MSGB_RNTI_) {
++      if (nr_timer_is_active(&mac->ra.response_window_timer)) {
++        dl_conf_req->pdu_type = FAPI_NR_DL_CONFIG_TYPE_DLSCH;
++      } else {
++        // Discard the DCI
++        return -1;
++      }
+     } else if (rnti_type == TYPE_P_RNTI_) {
+       dl_conf_req->pdu_type = FAPI_NR_DL_CONFIG_TYPE_P_DLSCH;
+     } else {
+@@ -1124,9 +1131,10 @@
+   int nb_rb_oh = mac->sc_info.xOverhead_PDSCH ? nb_rb_oh = 6 * (1 + *mac->sc_info.xOverhead_PDSCH) : 0;
+   NR_UE_DL_HARQ_STATUS_t *current_harq = &mac->dl_harq_info[dci->harq_pid.val][0];
+   NR_UE_DL_HARQ_STATUS_t harq_history = *current_harq;
+-  // TS 38.321 5.3.1: the NDI of the first downlink assignment for this Temporary C-RNTI is considered toggled
++  // TS 38.321 5.3.1: the NDI of the first downlink assignment for this Temporary C-RNTI is considered toggled;
++  // MsgB-RNTI DCI 1_0 has no NDI field and always schedules a new MsgB transmission.
+   const bool first_tc_rnti_assignment = rnti_type == TYPE_TC_RNTI_ && !mac->msg3_C_RNTI && !mac->ra.t_crnti_dl_assigned;
+-  if (first_tc_rnti_assignment)
++  if (first_tc_rnti_assignment || rnti_type == TYPE_MSGB_RNTI_)
+     harq_history.last_ndi = -1;
+   dlsch_pdu->cw_info[0].tb_idx = 0;
+   if (!get_cw_info(mac,
+@@ -1165,8 +1173,8 @@
+     return -1;
+   }
+ 
+-  // SI-RNTI and RA-RNTI DCI 1_0 do not carry a PUCCH resource indicator.
+-  bool valid = rnti_type == TYPE_SI_RNTI_ || rnti_type == TYPE_RA_RNTI_;
++  // SI-RNTI, RA-RNTI and MsgB-RNTI DCI 1_0 do not carry a PUCCH resource indicator.
++  bool valid = rnti_type == TYPE_SI_RNTI_ || rnti_type == TYPE_RA_RNTI_ || rnti_type == TYPE_MSGB_RNTI_;
+   NR_PUCCH_Config_t *pucch_Config = mac->current_UL_BWP ? mac->current_UL_BWP->pucch_Config : NULL;
+ 
+   if (!valid && pucch_Config && pucch_Config->resourceSetToAddModList) {
+@@ -1193,16 +1201,14 @@
+   const int ntn_ue_koffset = GET_NTN_UE_K_OFFSET(&mac->phy_config.config_req.ntn_config, dlsch_pdu->SubcarrierSpacing);
+   uint16_t feedback_ti = 0;
+ 
+-  if (rnti_type == TYPE_RA_RNTI_) {
+-    // RA-RNTI indicates RAR. Ensure we can decode RAR before the earliest UL scheduler call
+-    // that can process the MSG3. Also assume that RAR is sent in the same slot as DCI (k0 == 0)
+-    // This is not perfect as the MSG3 might end up being scheduled later, so we could be
+-    // halting the UL scheduler for a longer time than necessary.
++  if (rnti_type == TYPE_RA_RNTI_ || rnti_type == TYPE_MSGB_RNTI_) {
++    // RA-RNTI/MsgB-RNTI indicates RAR/MsgB. Ensure we can decode it before the earliest UL scheduler call
++    // that can process MSG3 or successRAR HARQ-ACK.
+     feedback_ti = max(1 + GET_DURATION_RX_TO_TX(mac, dlsch_pdu->SubcarrierSpacing),
+                       get_delta_for_k2(mac->current_UL_BWP->scs) + get_j_for_k2(mac->current_UL_BWP->scs));
+   }
+ 
+-  if (rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_SI_RNTI_) {
++  if (rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_MSGB_RNTI_ && rnti_type != TYPE_SI_RNTI_) {
+     if (!get_FeedbackDisabled(mac->sc_info.downlinkHARQ_FeedbackDisabled_r17, dci->harq_pid.val)) {
+       feedback_ti = 1 + dci->pdsch_to_harq_feedback_timing_indicator.val + ntn_ue_koffset;
+       AssertFatal(feedback_ti >= GET_DURATION_RX_TO_TX(mac, dlsch_pdu->SubcarrierSpacing),
+@@ -1212,11 +1218,12 @@
+     }
+   }
+ 
+-  commit_dl_harq_history(current_harq, &harq_history);
++  if (rnti_type != TYPE_MSGB_RNTI_)
++    commit_dl_harq_history(current_harq, &harq_history);
+   if (first_tc_rnti_assignment)
+     mac->ra.t_crnti_dl_assigned = true;
+ 
+-  if (rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_SI_RNTI_) {
++  if (rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_MSGB_RNTI_ && rnti_type != TYPE_SI_RNTI_) {
+     if (!get_FeedbackDisabled(mac->sc_info.downlinkHARQ_FeedbackDisabled_r17, dci->harq_pid.val)) {
+       // set the harq status at MAC for feedback
+       const int tpc[] = {-1, 0, 1, 3};
+@@ -1267,15 +1274,16 @@
+         feedback_ti);
+ 
+   dlsch_pdu->k1_feedback = feedback_ti;
+-  dlsch_pdu->harq_feedback_disabled = rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_SI_RNTI_
++  dlsch_pdu->harq_feedback_disabled = rnti_type != TYPE_RA_RNTI_ && rnti_type != TYPE_MSGB_RNTI_ && rnti_type != TYPE_SI_RNTI_
+                                       && get_FeedbackDisabled(mac->sc_info.downlinkHARQ_FeedbackDisabled_r17, dci->harq_pid.val);
+ 
+   LOG_D(MAC, "(nr_ue_procedures.c) pdu_type=%d\n", dl_conf_req->pdu_type);
+ 
+   // the prepared dci is valid, we add it in the list
+   dl_config->number_pdus++;
+-  // Give PHY time to decode the scheduled Msg2 before the response window expires.
+-  if (dl_conf_req->pdu_type == FAPI_NR_DL_CONFIG_TYPE_RA_DLSCH && mac->ra.ra_state == nrRA_WAIT_RAR)
++  // Give PHY time to decode the scheduled Msg2/MsgB before the response window expires.
++  if ((dl_conf_req->pdu_type == FAPI_NR_DL_CONFIG_TYPE_RA_DLSCH && mac->ra.ra_state == nrRA_WAIT_RAR)
++      || (rnti_type == TYPE_MSGB_RNTI_ && mac->ra.ra_state == nrRA_WAIT_MSGB))
+     nr_timer_suspension(&mac->ra.response_window_timer, true);
+   return 0;
+ }
+@@ -3899,6 +3907,7 @@
+ 
+   switch (rnti_type) {
+     case TYPE_RA_RNTI_ :
++    case TYPE_MSGB_RNTI_:
+       format = NR_DL_DCI_FORMAT_1_0;
+       dci_pdu_rel15 = &mac->def_dci_pdu_rel15[slot][format];
+       n_RB = get_nrb_for_dci(mac, format, ss_type);
+@@ -3951,7 +3960,6 @@
+       dci_pdu_rel15->format_indicator = format_indicator;
+       break;
+     case TYPE_TC_RNTI_ :
+-    case TYPE_MSGB_RNTI_:
+       // Identifier for DCI formats
+       EXTRACT_DCI_ITEM(format_indicator, 1);
+       if (format_indicator == 1) {
+@@ -4080,6 +4088,7 @@
+         ra->RA_backoff_limit = bi_ms * slots_per_ms;
+         n++;
+       } else { // S
++        const bool has_mac_sdu = ((pduP[n] >> 4) & 0x1) != 0;
+         n++;
+         // TS 38.321 - Figure 6.2.3a-2: successRAR
+         for (int i = 0; i < 6; ++i)
+@@ -4092,7 +4101,7 @@
+         ra->MsgB_HARQ_FTI = (int8_t)pduP[n] & 0x7;
+         // Oct 8
+         n++;
+-        ra->PUCCH_RI = ((int8_t)pduP[n] >> 4) & 0x0F;
++        ra->PUCCH_RI = ((uint8_t)pduP[n] >> 4) & 0x0F;
+         // Oct 8 and Oct 9
+         ra->timing_advance_command = ((uint16_t)(pduP[n] & 0xf) << 8) | pduP[n + 1];
+         n += 2;
+@@ -4121,8 +4130,38 @@
+ 
+         if (ra->RA_active && ra_success) {
+           nr_timer_stop(&ra->response_window_timer);
++          // Apply 12-bit TA command from successRAR (TS 38.321 5.1.4a / 6.2.3a)
++          if (!nr_timer_is_active(&mac->time_alignment_timer))
++            set_time_alignment(mac, ra->timing_advance_command, rar_ta, frameP, slot);
++          // Schedule 1-bit HARQ-ACK on common PUCCH resource r_PUCCH = PUCCH_RI (TS 38.213 8.2A)
++          if (mac->current_UL_BWP && mac->current_UL_BWP->pucch_ConfigCommon
++              && mac->current_UL_BWP->pucch_ConfigCommon->pucch_ResourceCommon) {
++            const int tpc_tbl[] = {-1, 0, 1, 3};
++            const int ntn_ue_koffset = GET_NTN_UE_K_OFFSET(&mac->phy_config.config_req.ntn_config, mac->current_UL_BWP->scs);
++            const uint16_t k1 = (uint16_t)(ra->MsgB_HARQ_FTI + 1 + get_delta_for_k2(mac->current_UL_BWP->scs) + ntn_ue_koffset);
++            const uint8_t r_pucch = (uint8_t)(ra->PUCCH_RI & 0x0F);
++            const uint8_t msgb_harq_id = (uint8_t)(get_nrofHARQ_ProcessesForPDSCH(&mac->sc_info) - 1);
++            set_harq_status(mac,
++                            r_pucch >> 1,
++                            msgb_harq_id,
++                            0,
++                            0,
++                            tpc_tbl[ra->MsgB_TPC & 0x3],
++                            k1,
++                            0,
++                            r_pucch & 1,
++                            2,
++                            true,
++                            frameP,
++                            slot);
++            mac->dl_harq_info[msgb_harq_id][0].ack = 1;
++            mac->dl_harq_info[msgb_harq_id][0].ack_received = true;
++          }
+           nr_ra_succeeded(mac, frameP, slot);
++          if (!has_mac_sdu)
++            return pdu_len;
+         } else if (!ra_success) {
++          nr_timer_suspension(&ra->response_window_timer, false);
+           nr_ra_backoff_setting(ra);
+         }
+       }
+@@ -4133,10 +4172,7 @@
+       AssertFatal(false, "FallbackRAR not implemented yet!\n");
+     }
+   }
+-  const int ta = ((NR_MAC_CE_TA *)pduP)[1].TA_COMMAND;
+-
+-  set_time_alignment(mac, ta, adjustment_ta, frameP, slot);
+-  return n;
++  return pdu_len;
+ }
+ 
+ #define MAX_NUM_DATA_IND 1024

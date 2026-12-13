@@ -48,11 +48,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4383,
+          4244,
           0
         ],
         "ue_ul_rounds": [
-          1455,
+          1428,
           0
         ],
         "ue_dl_retx": 0,
@@ -107,9 +107,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.887,
-            "avg": 21.808,
-            "max": 24.492
+            "min": 15.515,
+            "avg": 18.047,
+            "max": 19.444
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -117,9 +117,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.336,
-          "dl_bytes": 9699328,
-          "dl_mbps": 38.792
+          "ul_mbps": 16.044,
+          "dl_bytes": 9830400,
+          "dl_mbps": 39.317
         },
         "ok": true
       },
@@ -133,12 +133,12 @@
       ],
       "kind": "cell",
       "note": "CSI-RS and CSI reporting completely disabled (csi_rs_enabled=false, nof_cell_csi_res=0)",
-      "state": "INCOMPLETE",
-      "reason": "HARQ failures detected (DL NACK=33, UE DL retx=33)",
+      "state": "PASS",
+      "reason": "",
       "checks": {
         "RRC setup": true,
         "RRC connected": true,
-        "0 HARQ failures": false,
+        "0 HARQ failures": true,
         "NG setup": true,
         "registration": true,
         "PDU session (UE)": true,
@@ -157,7 +157,7 @@
         "Msg3": true,
         "RRC setup": true,
         "RRC connected": true,
-        "0 HARQ failures": false,
+        "0 HARQ failures": true,
         "NG setup": true,
         "registration": true,
         "PDU session (UE)": true,
@@ -168,21 +168,20 @@
         "DL payload": true
       },
       "harq": {
-        "ok": false,
-        "failures": 66,
+        "ok": true,
+        "failures": 0,
         "ul_crc_ko": 0,
         "harq_discards": 0,
-        "dl_nacks": 33,
+        "dl_nacks": 0,
         "ue_dl_rounds": [
-          4743,
-          22,
-          11
-        ],
-        "ue_ul_rounds": [
-          1346,
+          4385,
           0
         ],
-        "ue_dl_retx": 33,
+        "ue_ul_rounds": [
+          1374,
+          0
+        ],
+        "ue_dl_retx": 0,
         "ue_ul_retx": 0
       },
       "derived": {
@@ -234,19 +233,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.389,
-            "avg": 22.498,
-            "max": 25.802
+            "min": 15.76,
+            "avg": 18.273,
+            "max": 22.119
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4587520,
-          "ul_mbps": 16.638,
-          "dl_bytes": 1179648,
-          "dl_mbps": 4.718
+          "ul_bytes": 4718592,
+          "ul_mbps": 17.114,
+          "dl_bytes": 1703936,
+          "dl_mbps": 6.813
         },
         "ok": true
       },
@@ -301,11 +300,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4582,
+          4542,
           0
         ],
         "ue_ul_rounds": [
-          1508,
+          1372,
           0
         ],
         "ue_dl_retx": 0,
@@ -360,19 +359,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 22.78,
-            "avg": 24.55,
-            "max": 27.105
+            "min": 20.515,
+            "avg": 21.165,
+            "max": 22.382
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 15.935,
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.37,
           "dl_bytes": 10485760,
-          "dl_mbps": 41.923
+          "dl_mbps": 41.924
         },
         "ok": true
       },
@@ -427,11 +426,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4604,
+          4671,
           0
         ],
         "ue_ul_rounds": [
-          1433,
+          1429,
           0
         ],
         "ue_dl_retx": 0,
@@ -486,9 +485,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 14.574,
-            "avg": 16.456,
-            "max": 18.569
+            "min": 17.961,
+            "avg": 19.243,
+            "max": 20.652
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -496,9 +495,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.564,
+          "ul_mbps": 16.385,
           "dl_bytes": 10878976,
-          "dl_mbps": 43.511
+          "dl_mbps": 43.497
         },
         "ok": true
       },
@@ -553,11 +552,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4489,
+          4504,
           0
         ],
         "ue_ul_rounds": [
-          1487,
+          1448,
           0
         ],
         "ue_dl_retx": 0,
@@ -612,9 +611,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 19.11,
-            "avg": 24.882,
-            "max": 30.086
+            "min": 17.9,
+            "avg": 19.587,
+            "max": 20.83
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -622,9 +621,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4587520,
-          "ul_mbps": 17.139,
-          "dl_bytes": 10485760,
-          "dl_mbps": 41.933
+          "ul_mbps": 16.913,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.457
         },
         "ok": true
       },
@@ -679,11 +678,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4353,
+          4394,
           0
         ],
         "ue_ul_rounds": [
-          2323,
+          1937,
           0
         ],
         "ue_dl_retx": 0,
@@ -738,19 +737,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 12.472,
-            "avg": 14.484,
-            "max": 17.47
+            "min": 6.705,
+            "avg": 12.485,
+            "max": 20.0
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 8126464,
-          "ul_mbps": 30.616,
-          "dl_bytes": 7733248,
-          "dl_mbps": 30.924
+          "ul_bytes": 6684672,
+          "ul_mbps": 24.934,
+          "dl_bytes": 9437184,
+          "dl_mbps": 37.748
         },
         "ok": true
       },
@@ -805,11 +804,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3120,
+          2930,
           0
         ],
         "ue_ul_rounds": [
-          1295,
+          1362,
           0
         ],
         "ue_dl_retx": 0,
@@ -864,19 +863,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 18.568,
-            "avg": 21.957,
-            "max": 24.956
+            "min": 11.236,
+            "avg": 15.155,
+            "max": 19.852
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 9175040,
-          "ul_mbps": 34.483,
-          "dl_bytes": 14024704,
-          "dl_mbps": 56.097
+          "ul_bytes": 9568256,
+          "ul_mbps": 35.874,
+          "dl_bytes": 12189696,
+          "dl_mbps": 48.744
         },
         "ok": true
       },
@@ -931,11 +930,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2644,
+          2464,
           0
         ],
         "ue_ul_rounds": [
-          856,
+          740,
           0
         ],
         "ue_dl_retx": 0,
@@ -990,19 +989,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.165,
-            "avg": 20.752,
-            "max": 26.737
+            "min": 17.096,
+            "avg": 19.643,
+            "max": 23.54
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 5242880,
-          "ul_mbps": 20.156,
-          "dl_bytes": 14024704,
-          "dl_mbps": 56.079
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.987,
+          "dl_bytes": 13893632,
+          "dl_mbps": 55.561
         },
         "ok": true
       },
@@ -1057,11 +1056,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2574,
+          2514,
           0
         ],
         "ue_ul_rounds": [
-          1109,
+          1110,
           0
         ],
         "ue_dl_retx": 0,
@@ -1116,9 +1115,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 21.23,
-            "avg": 25.11,
-            "max": 30.977
+            "min": 28.891,
+            "avg": 30.677,
+            "max": 33.079
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -1126,9 +1125,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.306,
-          "dl_bytes": 13500416,
-          "dl_mbps": 53.983
+          "ul_mbps": 16.56,
+          "dl_bytes": 14024704,
+          "dl_mbps": 56.077
         },
         "ok": true
       },
@@ -1183,11 +1182,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4460,
+          4382,
           0
         ],
         "ue_ul_rounds": [
-          1381,
+          1382,
           0
         ],
         "ue_dl_retx": 0,
@@ -1242,9 +1241,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 16.141,
-            "avg": 18.547,
-            "max": 20.592
+            "min": 10.101,
+            "avg": 16.715,
+            "max": 22.017
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -1252,9 +1251,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4325376,
-          "ul_mbps": 15.632,
-          "dl_bytes": 10485760,
-          "dl_mbps": 41.926
+          "ul_mbps": 15.695,
+          "dl_bytes": 10092544,
+          "dl_mbps": 40.355
         },
         "ok": true
       },
@@ -1309,11 +1308,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2947,
+          2933,
           0
         ],
         "ue_ul_rounds": [
-          1391,
+          1341,
           0
         ],
         "ue_dl_retx": 0,
@@ -1368,19 +1367,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 9.002,
-            "avg": 12.931,
-            "max": 14.993
+            "min": 17.007,
+            "avg": 22.535,
+            "max": 26.47
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 10092544,
-          "ul_mbps": 37.485,
+          "ul_bytes": 9699328,
+          "ul_mbps": 36.257,
           "dl_bytes": 12189696,
-          "dl_mbps": 48.753
+          "dl_mbps": 48.74
         },
         "ok": true
       },
@@ -1435,11 +1434,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2210,
+          1993,
           0
         ],
         "ue_ul_rounds": [
-          1047,
+          1046,
           0
         ],
         "ue_dl_retx": 0,
@@ -1494,9 +1493,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 18.16,
-            "avg": 19.937,
-            "max": 21.516
+            "min": 17.287,
+            "avg": 28.438,
+            "max": 37.597
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -1504,9 +1503,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.52,
-          "dl_bytes": 13631488,
-          "dl_mbps": 54.493
+          "ul_mbps": 16.407,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.891
         },
         "ok": true
       },
@@ -1561,11 +1560,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2274,
+          2487,
           0
         ],
         "ue_ul_rounds": [
-          813,
+          799,
           0
         ],
         "ue_dl_retx": 0,
@@ -1620,19 +1619,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 36.573,
-            "avg": 41.553,
-            "max": 46.642
+            "min": 32.418,
+            "avg": 35.983,
+            "max": 39.177
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 3407872,
-          "ul_mbps": 12.301,
-          "dl_bytes": 5505024,
-          "dl_mbps": 22.009
+          "ul_bytes": 3145728,
+          "ul_mbps": 11.842,
+          "dl_bytes": 6553600,
+          "dl_mbps": 26.204
         },
         "ok": true
       },
@@ -1687,11 +1686,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4488,
+          4300,
           0
         ],
         "ue_ul_rounds": [
-          1404,
+          1360,
           0
         ],
         "ue_dl_retx": 0,
@@ -1746,19 +1745,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 13.67,
-            "avg": 19.706,
-            "max": 28.98
+            "min": 14.587,
+            "avg": 17.065,
+            "max": 18.46
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.275,
-          "dl_bytes": 10223616,
-          "dl_mbps": 40.874
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.55,
+          "dl_bytes": 9830400,
+          "dl_mbps": 39.313
         },
         "ok": true
       },
@@ -1813,11 +1812,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2233,
+          2802,
           0
         ],
         "ue_ul_rounds": [
-          1081,
+          1137,
           0
         ],
         "ue_dl_retx": 0,
@@ -1872,19 +1871,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.339,
-            "avg": 28.809,
-            "max": 35.24
+            "min": 27.863,
+            "avg": 29.539,
+            "max": 32.477
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.818,
-          "dl_bytes": 10485760,
-          "dl_mbps": 41.929
+          "ul_bytes": 4587520,
+          "ul_mbps": 17.091,
+          "dl_bytes": 13107200,
+          "dl_mbps": 52.408
         },
         "ok": true
       },
@@ -1939,11 +1938,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          1689,
+          1855,
           0
         ],
         "ue_ul_rounds": [
-          754,
+          913,
           0
         ],
         "ue_dl_retx": 0,
@@ -1998,19 +1997,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 21.891,
-            "avg": 23.669,
-            "max": 26.421
+            "min": 25.065,
+            "avg": 29.453,
+            "max": 32.558
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 6815744,
-          "ul_mbps": 25.971,
-          "dl_bytes": 8650752,
-          "dl_mbps": 34.598
+          "ul_bytes": 8257536,
+          "ul_mbps": 31.111,
+          "dl_bytes": 8912896,
+          "dl_mbps": 35.635
         },
         "ok": true
       },
@@ -2065,11 +2064,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2420,
+          2361,
           0
         ],
         "ue_ul_rounds": [
-          838,
+          787,
           0
         ],
         "ue_dl_retx": 0,
@@ -2124,19 +2123,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 34.61,
-            "avg": 38.201,
-            "max": 44.142
+            "min": 37.98,
+            "avg": 40.748,
+            "max": 44.785
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 3276800,
-          "ul_mbps": 12.043,
+          "ul_bytes": 3145728,
+          "ul_mbps": 11.665,
           "dl_bytes": 6291456,
-          "dl_mbps": 25.163
+          "dl_mbps": 25.156
         },
         "ok": true
       },
@@ -2191,11 +2190,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          1258,
+          603,
           0
         ],
         "ue_ul_rounds": [
-          595,
+          510,
           0
         ],
         "ue_dl_retx": 0,
@@ -2250,19 +2249,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 21.099,
-            "avg": 27.141,
-            "max": 32.237
+            "min": 28.107,
+            "avg": 37.608,
+            "max": 47.433
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 5242880,
-          "ul_mbps": 19.674,
-          "dl_bytes": 5898240,
-          "dl_mbps": 23.589
+          "ul_bytes": 4980736,
+          "ul_mbps": 18.862,
+          "dl_bytes": 5767168,
+          "dl_mbps": 23.057
         },
         "ok": true
       },
@@ -2317,11 +2316,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2362,
+          2304,
           0
         ],
         "ue_ul_rounds": [
-          802,
+          835,
           0
         ],
         "ue_dl_retx": 0,
@@ -2376,19 +2375,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 25.97,
-            "avg": 34.701,
-            "max": 47.99
+            "min": 39.406,
+            "avg": 44.512,
+            "max": 47.456
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 3145728,
-          "ul_mbps": 11.839,
-          "dl_bytes": 6291456,
-          "dl_mbps": 25.16
+          "ul_bytes": 3407872,
+          "ul_mbps": 12.172,
+          "dl_bytes": 6422528,
+          "dl_mbps": 25.682
         },
         "ok": true
       },
@@ -2443,11 +2442,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2280,
+          2314,
           0
         ],
         "ue_ul_rounds": [
-          796,
+          806,
           0
         ],
         "ue_dl_retx": 0,
@@ -2502,9 +2501,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 25.123,
-            "avg": 38.913,
-            "max": 46.537
+            "min": 35.386,
+            "avg": 41.746,
+            "max": 47.487
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -2512,9 +2511,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 3145728,
-          "ul_mbps": 11.835,
+          "ul_mbps": 11.506,
           "dl_bytes": 5767168,
-          "dl_mbps": 23.061
+          "dl_mbps": 23.065
         },
         "ok": true
       },
@@ -2569,11 +2568,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4742,
+          4693,
           0
         ],
         "ue_ul_rounds": [
-          1377,
+          1353,
           0
         ],
         "ue_dl_retx": 0,
@@ -2628,19 +2627,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 18.924,
-            "avg": 22.494,
-            "max": 26.85
+            "min": 14.438,
+            "avg": 21.723,
+            "max": 26.382
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 15.886,
-          "dl_bytes": 11141120,
-          "dl_mbps": 44.556
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.281,
+          "dl_bytes": 11403264,
+          "dl_mbps": 45.608
         },
         "ok": true
       },
@@ -2695,11 +2694,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4711,
+          4572,
           0
         ],
         "ue_ul_rounds": [
-          1495,
+          1347,
           0
         ],
         "ue_dl_retx": 0,
@@ -2754,19 +2753,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.626,
-            "avg": 20.661,
-            "max": 22.78
+            "min": 10.163,
+            "avg": 14.562,
+            "max": 21.744
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4718592,
-          "ul_mbps": 17.158,
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.875,
           "dl_bytes": 10878976,
-          "dl_mbps": 43.509
+          "dl_mbps": 43.497
         },
         "ok": true
       },
@@ -2821,11 +2820,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2388,
+          2484,
           0
         ],
         "ue_ul_rounds": [
-          1119,
+          1102,
           0
         ],
         "ue_dl_retx": 0,
@@ -2880,9 +2879,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 21.533,
-            "avg": 24.435,
-            "max": 27.436
+            "min": 20.816,
+            "avg": 24.342,
+            "max": 29.644
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -2890,9 +2889,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4587520,
-          "ul_mbps": 16.907,
-          "dl_bytes": 12845056,
-          "dl_mbps": 51.367
+          "ul_mbps": 17.022,
+          "dl_bytes": 13238272,
+          "dl_mbps": 52.946
         },
         "ok": true
       },
@@ -2947,11 +2946,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4140,
+          4451,
           0
         ],
         "ue_ul_rounds": [
-          1352,
+          1432,
           0
         ],
         "ue_dl_retx": 0,
@@ -3006,19 +3005,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.644,
-            "avg": 13.09,
-            "max": 14.486
+            "min": 13.817,
+            "avg": 18.775,
+            "max": 25.819
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.197,
-          "dl_bytes": 8650752,
-          "dl_mbps": 34.6
+          "ul_bytes": 4456448,
+          "ul_mbps": 16.316,
+          "dl_bytes": 9306112,
+          "dl_mbps": 37.208
         },
         "ok": true
       },
@@ -3073,11 +3072,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4317,
+          4508,
           0
         ],
         "ue_ul_rounds": [
-          1369,
+          1309,
           0
         ],
         "ue_dl_retx": 0,
@@ -3132,9 +3131,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 12.516,
-            "avg": 17.512,
-            "max": 26.047
+            "min": 10.254,
+            "avg": 17.172,
+            "max": 25.08
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -3142,9 +3141,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4063232,
-          "ul_mbps": 15.029,
-          "dl_bytes": 9961472,
-          "dl_mbps": 39.825
+          "ul_mbps": 15.177,
+          "dl_bytes": 10485760,
+          "dl_mbps": 41.922
         },
         "ok": true
       },
@@ -3199,11 +3198,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4555,
+          4600,
           0
         ],
         "ue_ul_rounds": [
-          1416,
+          1392,
           0
         ],
         "ue_dl_retx": 0,
@@ -3258,9 +3257,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 19.095,
-            "avg": 22.41,
-            "max": 26.691
+            "min": 12.247,
+            "avg": 17.084,
+            "max": 20.16
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -3268,9 +3267,9 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4325376,
-          "ul_mbps": 15.479,
-          "dl_bytes": 10616832,
-          "dl_mbps": 42.451
+          "ul_mbps": 15.496,
+          "dl_bytes": 10747904,
+          "dl_mbps": 42.981
         },
         "ok": true
       },
@@ -3325,11 +3324,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4435,
+          4203,
           0
         ],
         "ue_ul_rounds": [
-          1393,
+          1365,
           0
         ],
         "ue_dl_retx": 0,
@@ -3384,19 +3383,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 12.264,
-            "avg": 17.597,
-            "max": 22.551
+            "min": 15.051,
+            "avg": 19.048,
+            "max": 21.228
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 15.92,
-          "dl_bytes": 10223616,
-          "dl_mbps": 40.887
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.251,
+          "dl_bytes": 9306112,
+          "dl_mbps": 37.223
         },
         "ok": true
       },
@@ -3451,11 +3450,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4264,
+          4542,
           0
         ],
         "ue_ul_rounds": [
-          1342,
+          1464,
           0
         ],
         "ue_dl_retx": 0,
@@ -3510,19 +3509,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 20.35,
-            "avg": 26.404,
-            "max": 36.717
+            "min": 9.808,
+            "avg": 12.931,
+            "max": 15.107
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.486,
-          "dl_bytes": 9568256,
-          "dl_mbps": 38.249
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.823,
+          "dl_bytes": 10354688,
+          "dl_mbps": 41.417
         },
         "ok": true
       },
@@ -3577,11 +3576,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3077,
+          3059,
           0
         ],
         "ue_ul_rounds": [
-          1284,
+          1314,
           0
         ],
         "ue_dl_retx": 0,
@@ -3636,19 +3635,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 13.157,
-            "avg": 15.581,
-            "max": 17.267
+            "min": 11.232,
+            "avg": 14.975,
+            "max": 18.112
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 8912896,
-          "ul_mbps": 33.782,
-          "dl_bytes": 14155776,
-          "dl_mbps": 56.598
+          "ul_bytes": 9043968,
+          "ul_mbps": 33.884,
+          "dl_bytes": 13500416,
+          "dl_mbps": 53.975
         },
         "ok": true
       },
@@ -3703,11 +3702,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3155,
+          3145,
           0
         ],
         "ue_ul_rounds": [
-          1332,
+          1378,
           0
         ],
         "ue_dl_retx": 0,
@@ -3762,19 +3761,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.597,
-            "avg": 16.663,
-            "max": 17.786
+            "min": 11.812,
+            "avg": 13.609,
+            "max": 16.294
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 9699328,
-          "ul_mbps": 36.095,
-          "dl_bytes": 14417920,
-          "dl_mbps": 57.669
+          "ul_bytes": 10092544,
+          "ul_mbps": 37.559,
+          "dl_bytes": 13631488,
+          "dl_mbps": 54.515
         },
         "ok": true
       },
@@ -3829,11 +3828,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2952,
+          3214,
           0
         ],
         "ue_ul_rounds": [
-          1273,
+          1367,
           0
         ],
         "ue_dl_retx": 0,
@@ -3888,19 +3887,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 8.735,
-            "avg": 14.22,
-            "max": 17.016
+            "min": 13.646,
+            "avg": 18.202,
+            "max": 22.077
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 8912896,
-          "ul_mbps": 33.368,
-          "dl_bytes": 12845056,
-          "dl_mbps": 51.374
+          "ul_bytes": 10092544,
+          "ul_mbps": 37.764,
+          "dl_bytes": 14680064,
+          "dl_mbps": 58.693
         },
         "ok": true
       },
@@ -3914,12 +3913,12 @@
       ],
       "kind": "cell",
       "note": "NZP-CSI-RS powerControlOffset = -8 dB (PDSCH-to-CSI-RS EPRE ratio minimum)",
-      "state": "INCOMPLETE",
-      "reason": "HARQ failures detected (discards=3, DL NACK=356, UE DL retx=600)",
+      "state": "PASS",
+      "reason": "",
       "checks": {
         "RRC setup": true,
         "RRC connected": true,
-        "0 HARQ failures": false,
+        "0 HARQ failures": true,
         "NG setup": true,
         "registration": true,
         "PDU session (UE)": true,
@@ -3938,7 +3937,7 @@
         "Msg3": true,
         "RRC setup": true,
         "RRC connected": true,
-        "0 HARQ failures": false,
+        "0 HARQ failures": true,
         "NG setup": true,
         "registration": true,
         "PDU session (UE)": true,
@@ -3949,23 +3948,20 @@
         "DL payload": true
       },
       "harq": {
-        "ok": false,
-        "failures": 959,
+        "ok": true,
+        "failures": 0,
         "ul_crc_ko": 0,
-        "harq_discards": 3,
-        "dl_nacks": 356,
+        "harq_discards": 0,
+        "dl_nacks": 0,
         "ue_dl_rounds": [
-          3561,
-          423,
-          121,
-          48,
-          8
-        ],
-        "ue_ul_rounds": [
-          712,
+          4079,
           0
         ],
-        "ue_dl_retx": 600,
+        "ue_ul_rounds": [
+          1367,
+          0
+        ],
+        "ue_dl_retx": 0,
         "ue_ul_retx": 0
       },
       "derived": {
@@ -4017,19 +4013,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 24.035,
-            "avg": 29.326,
-            "max": 33.594
+            "min": 15.178,
+            "avg": 18.347,
+            "max": 21.376
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 1572864,
-          "ul_mbps": 5.934,
-          "dl_bytes": 917504,
-          "dl_mbps": 3.669
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.088,
+          "dl_bytes": 9043968,
+          "dl_mbps": 36.159
         },
         "ok": true
       },
@@ -4084,11 +4080,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4641,
+          4285,
           0
         ],
         "ue_ul_rounds": [
-          1300,
+          1395,
           0
         ],
         "ue_dl_retx": 0,
@@ -4143,19 +4139,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.552,
-            "avg": 15.395,
-            "max": 17.645
+            "min": 9.556,
+            "avg": 16.069,
+            "max": 19.799
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 15.155,
-          "dl_bytes": 11010048,
-          "dl_mbps": 44.024
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.117,
+          "dl_bytes": 9699328,
+          "dl_mbps": 38.79
         },
         "ok": true
       },
@@ -4210,11 +4206,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4341,
+          4344,
           0
         ],
         "ue_ul_rounds": [
-          1328,
+          1340,
           0
         ],
         "ue_dl_retx": 0,
@@ -4269,19 +4265,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.855,
-            "avg": 15.716,
-            "max": 18.763
+            "min": 14.882,
+            "avg": 19.556,
+            "max": 26.986
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.606,
-          "dl_bytes": 9830400,
-          "dl_mbps": 39.318
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.85,
+          "dl_bytes": 10092544,
+          "dl_mbps": 40.365
         },
         "ok": true
       },
@@ -4336,11 +4332,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4387,
+          4035,
           0
         ],
         "ue_ul_rounds": [
-          1341,
+          1420,
           0
         ],
         "ue_dl_retx": 0,
@@ -4395,19 +4391,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 19.0,
-            "avg": 19.138,
-            "max": 19.375
+            "min": 15.755,
+            "avg": 18.619,
+            "max": 23.346
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 15.247,
-          "dl_bytes": 10223616,
-          "dl_mbps": 40.88
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.952,
+          "dl_bytes": 8912896,
+          "dl_mbps": 35.633
         },
         "ok": true
       },
@@ -4462,11 +4458,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4381,
+          4302,
           0
         ],
         "ue_ul_rounds": [
-          1397,
+          1431,
           0
         ],
         "ue_dl_retx": 0,
@@ -4521,19 +4517,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 18.056,
-            "avg": 20.441,
-            "max": 23.319
+            "min": 10.646,
+            "avg": 13.538,
+            "max": 17.582
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.526,
-          "dl_bytes": 10092544,
-          "dl_mbps": 40.354
+          "ul_bytes": 4325376,
+          "ul_mbps": 16.093,
+          "dl_bytes": 9699328,
+          "dl_mbps": 38.778
         },
         "ok": true
       },
@@ -4588,11 +4584,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2480,
+          2421,
           0
         ],
         "ue_ul_rounds": [
-          1145,
+          1075,
           0
         ],
         "ue_dl_retx": 0,
@@ -4647,19 +4643,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 30.845,
-            "avg": 32.801,
-            "max": 35.045
+            "min": 17.664,
+            "avg": 27.43,
+            "max": 45.309
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4718592,
-          "ul_mbps": 17.183,
-          "dl_bytes": 14286848,
-          "dl_mbps": 57.135
+          "ul_bytes": 4456448,
+          "ul_mbps": 16.368,
+          "dl_bytes": 11010048,
+          "dl_mbps": 44.035
         },
         "ok": true
       },

@@ -1,0 +1,25 @@
+FAPI PHY PDSCH translator: fix sign of Profile NR power control offset
+
+pdsch_processor::pdu_t stores ratio_pdsch_data_to_sss_dB and
+ratio_pdsch_dmrs_to_sss_dB as negated dB offsets (consumers apply
+convert_dB_to_amplitude(-pdu.ratio_pdsch_*_to_sss_dB), so e.g.
+get_sch_to_dmrs_ratio_dB(2) = -3.0 dB boosts DMRS by +3 dB).
+
+fill_power_values() added pwr_control_offset_ss + pwr_control_offset_db
+without negating, inverting TS 38.214 Section 5.2.2.3.1 so negative
+powerControlOffset (e.g. -8 dB) boosted PDSCH by +8 dB (+11 dB DMRS) instead
+of attenuating it by -8 dB, clipping the receiver.
+
+--- a/lib/fapi_adaptor/phy/p7/pdu_translators/pdsch.cpp
++++ b/lib/fapi_adaptor/phy/p7/pdu_translators/pdsch.cpp
+@@ -61,8 +61,8 @@
+ static void fill_power_values(pdsch_processor::pdu_t& proc_pdu, const fapi::dl_pdsch_pdu& fapi_pdu)
+ {
+   if (const auto* profile_nr = std::get_if<fapi::dl_pdsch_pdu::power_profile_nr>(&fapi_pdu.power_config)) {
+-    proc_pdu.ratio_pdsch_data_to_sss_dB = get_power_control_offset_ss_dB(profile_nr->pwr_control_offset_ss) +
+-                                          static_cast<float>(profile_nr->pwr_control_offset_db);
++    proc_pdu.ratio_pdsch_data_to_sss_dB = -(get_power_control_offset_ss_dB(profile_nr->pwr_control_offset_ss) +
++                                            static_cast<float>(profile_nr->pwr_control_offset_db));
+ 
+     // Determine the PDSCH DMRS power from the PDSCH data power as per TS38.214 Table 4.1-1.
+     proc_pdu.ratio_pdsch_dmrs_to_sss_dB =

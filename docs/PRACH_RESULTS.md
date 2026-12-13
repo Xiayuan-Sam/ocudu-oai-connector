@@ -4,55 +4,55 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `prach_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 14.59 / DL 36.16 Mbps |
-| `prach_fdd_fmt0_idx16` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 34.43 / DL 57.64 Mbps |
-| `prach_fdd_fmt0_idx27` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 22.6ms, iperf3 UL 19.04 / DL 26.21 Mbps |
-| `prach_fdd_fmt1_idx38` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.9ms, iperf3 UL 37.73 / DL 56.08 Mbps |
-| `prach_fdd_fmt2_idx55` | `long_formats` | n3 20M/15k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=39) |
-| `prach_fdd_fmt3_idx72` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 21.8ms, iperf3 UL 34.95 / DL 54.51 Mbps |
-| `prach_tdd_fmt0_idx4` | `long_formats` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=1) |
-| `prach_tdd_fmt1_ulheavy` | `long_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.1ms, iperf3 UL 22.36 / DL 34.60 Mbps |
-| `prach_tdd_fmt2_ulheavy` | `long_formats` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=73, discards=11) |
-| `prach_tdd_fmt3_idx44` | `long_formats` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=2) |
-| `prach_tdd_fmtA1_idx77` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.1ms, iperf3 UL 13.41 / DL 36.69 Mbps |
-| `prach_tdd_fmtA1_idx81` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 12.97 / DL 35.65 Mbps |
-| `prach_tdd_fmtA3_idx122` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 13.89 / DL 39.83 Mbps |
-| `prach_tdd_fmtA3_idx123` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 15.73 / DL 37.21 Mbps |
-| `prach_tdd_fmtB4_idx145` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.8ms, iperf3 UL 17.30 / DL 43.50 Mbps |
-| `prach_tdd_fmtB4_idx160` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.5ms, iperf3 UL 16.38 / DL 39.84 Mbps |
-| `prach_tdd_fmtC0_idx172` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 15.24 / DL 38.79 Mbps |
-| `prach_tdd_fmtC2_idx196` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.9ms, iperf3 UL 15.20 / DL 39.83 Mbps |
-| `prach_fdd_fmtA1_idx99` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 21.1ms, iperf3 UL 31.13 / DL 44.56 Mbps |
-| `prach_fdd_fmtA3_idx156` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.4ms, iperf3 UL 36.20 / DL 56.61 Mbps |
-| `prach_fdd_fmtB4_idx210` | `short_formats` | n3 20M/15k 1T1R | **INCOMPLETE** | the gNB did not detect a PRACH |
-| `prach_fdd_fmtC0_idx227` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.5ms, iperf3 UL 30.05 / DL 53.47 Mbps |
-| `prach_fdd_fmtC2_idx247` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 32.20 / DL 53.46 Mbps |
-| `prach_short_root_0` | `root_sequence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.6ms, iperf3 UL 15.78 / DL 39.84 Mbps |
-| `prach_short_root_137` | `root_sequence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 15.61 / DL 40.35 Mbps |
-| `prach_long_root_0` | `root_sequence` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.8ms, iperf3 UL 34.35 / DL 47.70 Mbps |
-| `prach_long_root_837` | `root_sequence` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.3ms, iperf3 UL 32.21 / DL 58.19 Mbps |
-| `prach_short_zcz_5` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.3ms, iperf3 UL 15.54 / DL 36.69 Mbps |
-| `prach_short_zcz_10` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.0ms, iperf3 UL 15.38 / DL 41.41 Mbps |
-| `prach_short_zcz_15` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 13.8ms, iperf3 UL 15.94 / DL 40.36 Mbps |
-| `prach_long_zcz_5` | `zero_corr_zone` | n3 20M/15k 1T1R | **PASS** | ping 3/3 12.9ms, iperf3 UL 34.29 / DL 59.22 Mbps |
-| `prach_long_zcz_13` | `zero_corr_zone` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 38.58 / DL 57.13 Mbps |
-| `prach_freq_start_20` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.9ms, iperf3 UL 15.41 / DL 37.21 Mbps |
-| `prach_freq_start_24` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 15.27 / DL 40.36 Mbps |
-| `prach_guardband_4` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.2ms, iperf3 UL 16.09 / DL 38.78 Mbps |
-| `prach_ssb_per_ro_half` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.6ms, iperf3 UL 14.40 / DL 42.46 Mbps |
-| `prach_ssb_per_ro_eighth` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.9ms, iperf3 UL 15.92 / DL 42.98 Mbps |
-| `prach_preambles_16` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.0ms, iperf3 UL 16.43 / DL 39.83 Mbps |
-| `prach_cfra_32cb_64tot` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 16.46 / DL 41.40 Mbps |
-| `prach_rar_win_8_fdd` | `ra_procedure` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 33.98 / DL 52.95 Mbps |
-| `prach_msg3_mcs_5` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.0ms, iperf3 UL 15.00 / DL 42.99 Mbps |
-| `prach_msg3_mcs_10` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.93 / DL 37.74 Mbps |
-| `prach_pw_neg110_ramp6` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.1ms, iperf3 UL 15.55 / DL 44.56 Mbps |
-| `prach_pw_neg80_ramp0` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.9ms, iperf3 UL 15.18 / DL 39.84 Mbps |
-| `prach_backoff_ind_20ms` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.74 / DL 38.26 Mbps |
-| `prach_two_step_tdd_b4` | `two_step_rach` | n78 20M/30k 1T1R | **FAIL** | nrUE aborted: In config_preamble_index() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c:219 Share |
-| `prach_two_step_fdd_fmt0` | `two_step_rach` | n3 20M/15k 1T1R | **FAIL** | nrUE aborted: In config_preamble_index() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c:219 Share |
+| `prach_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 15.88 / DL 38.80 Mbps |
+| `prach_fdd_fmt0_idx16` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.8ms, iperf3 UL 37.70 / DL 55.02 Mbps |
+| `prach_fdd_fmt0_idx27` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 25.8ms, iperf3 UL 19.65 / DL 22.01 Mbps |
+| `prach_fdd_fmt1_idx38` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 12.3ms, iperf3 UL 35.59 / DL 60.81 Mbps |
+| `prach_fdd_fmt2_idx55` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 34.63 / DL 55.02 Mbps |
+| `prach_fdd_fmt3_idx72` | `long_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.8ms, iperf3 UL 35.56 / DL 42.97 Mbps |
+| `prach_tdd_fmt0_idx4` | `long_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.0ms, iperf3 UL 16.31 / DL 38.79 Mbps |
+| `prach_tdd_fmt1_ulheavy` | `long_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.3ms, iperf3 UL 21.60 / DL 33.54 Mbps |
+| `prach_tdd_fmt2_ulheavy` | `long_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.4ms, iperf3 UL 22.92 / DL 32.49 Mbps |
+| `prach_tdd_fmt3_idx44` | `long_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.9ms, iperf3 UL 14.93 / DL 41.92 Mbps |
+| `prach_tdd_fmtA1_idx77` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.7ms, iperf3 UL 13.55 / DL 36.68 Mbps |
+| `prach_tdd_fmtA1_idx81` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.7ms, iperf3 UL 13.31 / DL 35.65 Mbps |
+| `prach_tdd_fmtA3_idx122` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.1ms, iperf3 UL 13.87 / DL 39.84 Mbps |
+| `prach_tdd_fmtA3_idx123` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.7ms, iperf3 UL 15.72 / DL 40.89 Mbps |
+| `prach_tdd_fmtB4_idx145` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.1ms, iperf3 UL 16.93 / DL 39.31 Mbps |
+| `prach_tdd_fmtB4_idx160` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.3ms, iperf3 UL 15.93 / DL 41.94 Mbps |
+| `prach_tdd_fmtC0_idx172` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.8ms, iperf3 UL 14.75 / DL 40.88 Mbps |
+| `prach_tdd_fmtC2_idx196` | `short_formats` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 15.23 / DL 39.83 Mbps |
+| `prach_fdd_fmtA1_idx99` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 12.2ms, iperf3 UL 32.81 / DL 45.60 Mbps |
+| `prach_fdd_fmtA3_idx156` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.0ms, iperf3 UL 35.20 / DL 57.14 Mbps |
+| `prach_fdd_fmtB4_idx210` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.3ms, iperf3 UL 36.36 / DL 61.31 Mbps |
+| `prach_fdd_fmtC0_idx227` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.0ms, iperf3 UL 31.31 / DL 53.46 Mbps |
+| `prach_fdd_fmtC2_idx247` | `short_formats` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.0ms, iperf3 UL 32.98 / DL 48.75 Mbps |
+| `prach_short_root_0` | `root_sequence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.9ms, iperf3 UL 14.89 / DL 41.40 Mbps |
+| `prach_short_root_137` | `root_sequence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.1ms, iperf3 UL 15.84 / DL 41.42 Mbps |
+| `prach_long_root_0` | `root_sequence` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 34.19 / DL 49.79 Mbps |
+| `prach_long_root_837` | `root_sequence` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 33.26 / DL 51.89 Mbps |
+| `prach_short_zcz_5` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.1ms, iperf3 UL 16.34 / DL 41.41 Mbps |
+| `prach_short_zcz_10` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 15.63 / DL 40.37 Mbps |
+| `prach_short_zcz_15` | `zero_corr_zone` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 15.38 / DL 40.88 Mbps |
+| `prach_long_zcz_5` | `zero_corr_zone` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 39.13 / DL 62.91 Mbps |
+| `prach_long_zcz_13` | `zero_corr_zone` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.1ms, iperf3 UL 36.49 / DL 52.42 Mbps |
+| `prach_freq_start_20` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.1ms, iperf3 UL 14.69 / DL 40.87 Mbps |
+| `prach_freq_start_24` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.1ms, iperf3 UL 15.15 / DL 36.16 Mbps |
+| `prach_guardband_4` | `freq_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.5ms, iperf3 UL 16.10 / DL 45.08 Mbps |
+| `prach_ssb_per_ro_half` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 15.85 / DL 40.89 Mbps |
+| `prach_ssb_per_ro_eighth` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.6ms, iperf3 UL 15.11 / DL 44.55 Mbps |
+| `prach_preambles_16` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.9ms, iperf3 UL 16.48 / DL 40.89 Mbps |
+| `prach_cfra_32cb_64tot` | `ssb_and_preambles` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 16.24 / DL 46.65 Mbps |
+| `prach_rar_win_8_fdd` | `ra_procedure` | n3 20M/15k 1T1R | **PASS** | ping 3/3 13.8ms, iperf3 UL 36.88 / DL 50.31 Mbps |
+| `prach_msg3_mcs_5` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.2ms, iperf3 UL 15.48 / DL 40.37 Mbps |
+| `prach_msg3_mcs_10` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.01 / DL 41.92 Mbps |
+| `prach_pw_neg110_ramp6` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 16.02 / DL 40.36 Mbps |
+| `prach_pw_neg80_ramp0` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.4ms, iperf3 UL 14.52 / DL 37.21 Mbps |
+| `prach_backoff_ind_20ms` | `ra_procedure` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.9ms, iperf3 UL 15.80 / DL 42.98 Mbps |
+| `prach_two_step_tdd_b4` | `two_step_rach` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.9ms, iperf3 UL 15.21 / DL 40.36 Mbps |
+| `prach_two_step_fdd_fmt0` | `two_step_rach` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.3ms, iperf3 UL 33.86 / DL 53.47 Mbps |
 
-Totals: FAIL 2, INCOMPLETE 5, PASS 40
+Totals: PASS 47
 
 ## 3GPP PRACH Cases OCUDU Cannot Run (14)
 
