@@ -1,0 +1,26 @@
+From: ocudu_oai_connector
+Subject: [PATCH] Upper PHY PRACH: raise 1-port 120 kHz Format B4 ZCZ=0 threshold against ZC sidelobes
+
+For 1-port 120 kHz Format B4 with zeroCorrelationZoneConfig=0 (64 distinct
+L_RA=139 roots, 12 non-coherently combined symbols), the provisional
+AWGN-calibrated threshold of 0.044F triggers 12-14 false-alarm preamble
+detections (metric 1.0-1.4, -52 dB) from Zadoff-Chu cross-correlation
+sidelobes on high-SNR links (while the true preamble has metric > 3000 at
+-36 dB). Those phantom preambles cause multi-RAR collisions and hundreds
+of phantom Msg3 PUSCH crc=KO failures.
+
+Raise the 1-port kHz120 B4 ZCZ=0 threshold 2x (0.044F -> 0.088F), matching
+the 2x adjustment already applied upstream for 1-port kHz30 B4 ZCZ=0
+(0.229F -> 0.458F).
+---
+--- a/lib/phy/upper/channel_processors/prach/prach_detector_generic_thresholds.cpp
++++ b/lib/phy/upper/channel_processors/prach/prach_detector_generic_thresholds.cpp
+@@ -774,7 +774,7 @@
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz30, prach_format_type::B4, /* ZCZ */ 13}, {0.131F, /* combine symbols */ true, 12}, th_flag::green},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz30, prach_format_type::B4, /* ZCZ */ 14}, {0.105F, /* combine symbols */ true, 12}, th_flag::green},
+     {{/* nof_rx_ports */ 4, prach_subcarrier_spacing::kHz30, prach_format_type::B4, /* ZCZ */ 15}, {0.081F, /* combine symbols */ true, 12}, th_flag::green},
+-    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz120, prach_format_type::B4, /* ZCZ */ 0}, {0.044F, /* combine symbols */ false, 12}, th_flag::green},
++    {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz120, prach_format_type::B4, /* ZCZ */ 0}, {0.088F, /* combine symbols */ false, 12}, th_flag::green},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz120, prach_format_type::B4, /* ZCZ */ 1}, {0.217F, /* combine symbols */ false, 12}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz120, prach_format_type::B4, /* ZCZ */ 2}, {0.193F, /* combine symbols */ false, 12}, th_flag::orange},
+     {{/* nof_rx_ports */ 1, prach_subcarrier_spacing::kHz120, prach_format_type::B4, /* ZCZ */ 3}, {0.172F, /* combine symbols */ false, 12}, th_flag::green},

@@ -4,39 +4,39 @@
 
 | case | dimension | cell | k_SSB / offset | state | detail |
 |---|---|---|---|---|---|
-| `ssb_case_c_baseline` | `pattern_case` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 21.5ms, iperf3 UL 14.98 / DL 36.69 Mbps |
-| `ssb_period_5ms` | `periodicity` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.1ms, iperf3 UL 16.35 / DL 39.83 Mbps |
-| `ssb_period_20ms` | `periodicity` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 19.6ms, iperf3 UL 15.42 / DL 45.61 Mbps |
-| `ssb_case_a_15khz` | `pattern_case` | n3 20M/15k 1T1R | 6/5 | **PASS** | ping 3/3 19.8ms, iperf3 UL 33.50 / DL 52.41 Mbps |
-| `ssb_case_a_odd_kssb` | `k_ssb` | n41 20M/15k 1T1R | 11/4 | **INCOMPLETE** | the gNB did not complete the RRC setup |
-| `ssb_case_b_30khz` | `pattern_case` | n5 20M/30k 1T1R | 22/0 | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=6, discards=1) |
-| `ssb_case_c_below_1p88ghz` | `pattern_case` | n50 20M/30k 1T1R | 18/2 | **PASS** | ping 3/3 17.3ms, iperf3 UL 15.97 / DL 43.51 Mbps |
-| `ssb_case_c_1p88_to_2p4ghz` | `pattern_case` | n40 20M/30k 1T1R | 18/2 | **PASS** | ping 3/3 21.7ms, iperf3 UL 14.98 / DL 39.84 Mbps |
-| `ssb_case_c_1p88_to_2p4ghz_idx5` | `pattern_case` | n40 20M/30k 1T1R | 18/2 | **INCOMPLETE** | the UE did not synchronise with the cell |
-| `ssb_case_c_2p4_to_3ghz` | `pattern_case` | n41 20M/30k 1T1R | 4/6 | **PASS** | ping 3/3 21.4ms, iperf3 UL 15.48 / DL 38.26 Mbps |
-| `ssb_case_d_fr2_120khz` | `pattern_case` | n257 100M/120k 1T1R | 1/20 | **FAIL** | unexpected exit codes [-11, 0] |
-| `ssb_kssb_10_low` | `k_ssb` | n78 20M/30k 1T1R | 10/6 | **PASS** | ping 3/3 18.1ms, iperf3 UL 16.96 / DL 44.03 Mbps |
-| `ssb_kssb_16_msb` | `k_ssb` | n78 20M/30k 1T1R | 16/6 | **PASS** | ping 3/3 15.2ms, iperf3 UL 16.30 / DL 41.42 Mbps |
-| `ssb_kssb_22_max` | `k_ssb` | n78 20M/30k 1T1R | 22/6 | **PASS** | ping 3/3 19.6ms, iperf3 UL 15.84 / DL 38.78 Mbps |
-| `ssb_index_1_lmax8` | `ssb_index` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 17.8ms, iperf3 UL 16.11 / DL 39.30 Mbps |
-| `ssb_index_7_lmax8` | `ssb_index` | n78 20M/30k 1T1R | 0/0 | **INCOMPLETE** | HARQ failures detected (DL NACK=1, UE DL retx=1) |
-| `ssb_index_3_lmax4` | `ssb_index` | n3 20M/15k 1T1R | 6/5 | **PASS** | ping 3/3 16.3ms, iperf3 UL 32.91 / DL 51.89 Mbps |
-| `ssb_multi_2beams` | `multi_ssb` | n78 20M/30k 2T2R | 0/0 | **PASS** | ping 3/3 24.8ms, iperf3 UL 16.64 / DL 54.52 Mbps |
-| `ssb_multi_4beams` | `multi_ssb` | n78 20M/30k 4T4R | 0/0 | **PASS** | ping 3/3 28.9ms, iperf3 UL 14.68 / DL 18.87 Mbps |
-| `ssb_multi_8beams` | `multi_ssb` | n78 20M/30k 4T4R | 0/0 | **INCOMPLETE** | the gNB did not detect a PRACH |
-| `ssb_pci_0` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 16.4ms, iperf3 UL 14.28 / DL 44.55 Mbps |
-| `ssb_pci_2` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.9ms, iperf3 UL 16.34 / DL 41.42 Mbps |
-| `ssb_pci_3` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 25.5ms, iperf3 UL 16.39 / DL 43.50 Mbps |
-| `ssb_pci_1007` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 19.2ms, iperf3 UL 14.60 / DL 40.35 Mbps |
-| `ssb_dmrs_typea_pos3` | `mib_fields` | n78 20M/30k 1T1R | 0/0 | **INCOMPLETE** | the UE did not receive Registration Accept |
-| `ssb_coreset0_ss0_offset` | `mib_fields` | n78 20M/30k 1T1R | 0/24 | **PASS** | ping 3/3 20.7ms, iperf3 UL 15.78 / DL 37.74 Mbps |
-| `ssb_ss0_nonzero_sym` | `mib_fields` | n78 20M/30k 1T1R | 0/0 | **INCOMPLETE** | the UE did not decode the RAR |
-| `ssb_prach_ro_half` | `prach_ssb` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 19.3ms, iperf3 UL 16.83 / DL 41.40 Mbps |
-| `ssb_prach_ro_eighth` | `prach_ssb` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 14.9ms, iperf3 UL 15.58 / DL 40.36 Mbps |
-| `ssb_pss_sss_3db_power` | `power` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.5ms, iperf3 UL 15.17 / DL 36.16 Mbps |
+| `ssb_case_c_baseline` | `pattern_case` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 15.9ms, iperf3 UL 14.33 / DL 36.17 Mbps |
+| `ssb_period_5ms` | `periodicity` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 20.9ms, iperf3 UL 16.05 / DL 36.70 Mbps |
+| `ssb_period_20ms` | `periodicity` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 17.2ms, iperf3 UL 15.51 / DL 40.87 Mbps |
+| `ssb_case_a_15khz` | `pattern_case` | n3 20M/15k 1T1R | 6/5 | **PASS** | ping 3/3 15.2ms, iperf3 UL 18.05 / DL 51.37 Mbps |
+| `ssb_case_a_odd_kssb` | `k_ssb` | n41 20M/15k 1T1R | 11/4 | **PASS** | ping 3/3 28.3ms, iperf3 UL 19.33 / DL 44.55 Mbps |
+| `ssb_case_b_30khz` | `pattern_case` | n5 20M/30k 1T1R | 22/0 | **PASS** | ping 3/3 14.9ms, iperf3 UL 32.70 / DL 46.13 Mbps |
+| `ssb_case_c_below_1p88ghz` | `pattern_case` | n50 20M/30k 1T1R | 18/2 | **PASS** | ping 3/3 21.3ms, iperf3 UL 14.80 / DL 36.69 Mbps |
+| `ssb_case_c_1p88_to_2p4ghz` | `pattern_case` | n40 20M/30k 1T1R | 18/2 | **PASS** | ping 3/3 18.7ms, iperf3 UL 15.58 / DL 41.93 Mbps |
+| `ssb_case_c_1p88_to_2p4ghz_idx5` | `pattern_case` | n40 20M/30k 1T1R | 18/2 | **PASS** | ping 3/3 13.0ms, iperf3 UL 22.57 / DL 33.54 Mbps |
+| `ssb_case_c_2p4_to_3ghz` | `pattern_case` | n41 20M/30k 1T1R | 4/6 | **PASS** | ping 3/3 21.6ms, iperf3 UL 16.26 / DL 43.50 Mbps |
+| `ssb_case_d_fr2_120khz` | `pattern_case` | n257 100M/120k 1T1R | 1/20 | **PASS** | ping 3/3 32.8ms, iperf3 UL 20.30 / DL 43.50 Mbps |
+| `ssb_kssb_10_low` | `k_ssb` | n78 20M/30k 1T1R | 10/6 | **PASS** | ping 3/3 20.3ms, iperf3 UL 16.29 / DL 39.84 Mbps |
+| `ssb_kssb_16_msb` | `k_ssb` | n78 20M/30k 1T1R | 16/6 | **PASS** | ping 3/3 20.4ms, iperf3 UL 15.52 / DL 44.04 Mbps |
+| `ssb_kssb_22_max` | `k_ssb` | n78 20M/30k 1T1R | 22/6 | **PASS** | ping 3/3 17.6ms, iperf3 UL 16.43 / DL 42.98 Mbps |
+| `ssb_index_1_lmax8` | `ssb_index` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 16.4ms, iperf3 UL 15.64 / DL 39.31 Mbps |
+| `ssb_index_7_lmax8` | `ssb_index` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.4ms, iperf3 UL 24.02 / DL 35.12 Mbps |
+| `ssb_index_3_lmax4` | `ssb_index` | n3 20M/15k 1T1R | 6/5 | **PASS** | ping 3/3 17.5ms, iperf3 UL 37.17 / DL 58.18 Mbps |
+| `ssb_multi_2beams` | `multi_ssb` | n78 20M/30k 2T2R | 0/0 | **PASS** | ping 3/3 22.3ms, iperf3 UL 16.58 / DL 53.48 Mbps |
+| `ssb_multi_4beams` | `multi_ssb` | n78 20M/30k 4T4R | 0/24 | **PASS** | ping 3/3 39.6ms, iperf3 UL 14.98 / DL 19.39 Mbps |
+| `ssb_multi_8beams` | `multi_ssb` | n78 20M/30k 4T4R | 0/24 | **PASS** | ping 3/3 33.5ms, iperf3 UL 15.09 / DL 16.77 Mbps |
+| `ssb_pci_0` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 15.1ms, iperf3 UL 15.71 / DL 42.97 Mbps |
+| `ssb_pci_2` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 23.4ms, iperf3 UL 16.10 / DL 37.74 Mbps |
+| `ssb_pci_3` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.5ms, iperf3 UL 16.08 / DL 41.93 Mbps |
+| `ssb_pci_1007` | `pci` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 18.7ms, iperf3 UL 15.43 / DL 37.74 Mbps |
+| `ssb_dmrs_typea_pos3` | `mib_fields` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 19.5ms, iperf3 UL 15.70 / DL 35.63 Mbps |
+| `ssb_coreset0_ss0_offset` | `mib_fields` | n78 20M/30k 1T1R | 0/24 | **PASS** | ping 3/3 21.8ms, iperf3 UL 14.23 / DL 44.55 Mbps |
+| `ssb_ss0_nonzero_sym` | `mib_fields` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 17.8ms, iperf3 UL 15.57 / DL 35.11 Mbps |
+| `ssb_prach_ro_half` | `prach_ssb` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 15.9ms, iperf3 UL 15.99 / DL 41.40 Mbps |
+| `ssb_prach_ro_eighth` | `prach_ssb` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 15.1ms, iperf3 UL 16.44 / DL 37.21 Mbps |
+| `ssb_pss_sss_3db_power` | `power` | n78 20M/30k 1T1R | 0/0 | **PASS** | ping 3/3 19.1ms, iperf3 UL 15.49 / DL 42.98 Mbps |
 | `ssb_mib_cell_barred` | `mib_fields` | n78 20M/30k 1T1R | 0/0 | **PASS** | UE detected MIB cellBarred and stayed uncamped (no PRACH) |
 
-Totals: FAIL 1, INCOMPLETE 7, PASS 23
+Totals: PASS 31
 
 ## 3GPP SSB Cases OCUDU Cannot Run (13)
 

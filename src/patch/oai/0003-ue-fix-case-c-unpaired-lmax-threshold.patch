@@ -1,0 +1,27 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: fix Case C unpaired L_max frequency threshold to 1.88 GHz
+
+Per 3GPP TS 38.213 §4.1 (Rel-16+), for Case C unpaired spectrum (TDD),
+L_max = 4 for carrier frequencies <= 1.88 GHz and L_max = 8 for
+1.88 GHz < f <= 6 GHz (e.g. band n40 at 2.35 GHz uses L_max = 8).
+
+set_Lmax() previously used 2.4 GHz as the threshold, causing OAI UE to
+assume L_max = 4 on n40 and fail PBCH sync for SSB indices 4..7.
+---
+--- a/openair1/PHY/INIT/nr_parms.c
++++ b/openair1/PHY/INIT/nr_parms.c
+@@ -14,11 +14,11 @@
+ 
+ void set_Lmax(NR_DL_FRAME_PARMS *fp) {
+   // definition of Lmax according to ts 38.213 section 4.1
+-  if (fp->dl_CarrierFreq < 6e9) {
++  if (fp->dl_CarrierFreq <= 6e9) {
+     if(fp->frame_type && (fp->ssb_type==2))
+-      fp->Lmax = (fp->dl_CarrierFreq < 2.4e9)? 4 : 8;
++      fp->Lmax = (fp->dl_CarrierFreq <= 1.88e9)? 4 : 8;
+     else
+-      fp->Lmax = (fp->dl_CarrierFreq < 3e9)? 4 : 8;
++      fp->Lmax = (fp->dl_CarrierFreq <= 3e9)? 4 : 8;
+   } else {
+     fp->Lmax = 64;
+   }

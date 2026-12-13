@@ -1,0 +1,36 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: fix PDCCH LLR symbol stride for mixed CORESET durations
+
+pdcch_processing() allocates pdcch_llr[nb_ss][num_mon_occ][max_nb_symb * llr_size_symbol]
+using max_nb_symb = max(coreset.duration across all monitored search spaces in the slot)
+and writes symbol rel_symb at offset rel_symb * llr_size_symbol.
+
+nr_pdcch_dci_indication() previously computed llr_stride = llr_size / rel15->coreset.duration,
+which only matched llr_size_symbol when every CORESET in the slot had the same duration.
+When CORESET#0 has duration=2 and CORESET#1 has duration=3 (e.g. dmrs-TypeA-Position=pos3),
+CORESET#0 received llr_stride = 1.5 * llr_size_symbol, corrupting symbol 1 of all DCIs on
+CORESET#0 (ra-SearchSpace / Type1-CSS).
+
+Divide llr_size by max_nb_symb_pdcch to recover the exact per-symbol stride llr_size_symbol.
+---
+--- a/openair1/PHY/NR_UE_TRANSPORT/dci_nr.c
++++ b/openair1/PHY/NR_UE_TRANSPORT/dci_nr.c
+@@ -665,12 +665,17 @@
+   fapi_nr_dci_indication_t dci_ind = {.SFN = proc->frame_rx, .slot = proc->nr_slot_rx};
+   sl_nr_sci_indication_t sci_ind = {.sfn = proc->frame_rx, .slot = proc->nr_slot_rx};
+   
++  int max_nb_symb_pdcch = 0;
++  for (int ss_idx = 0; ss_idx < phy_pdcch_config->nb_search_space; ss_idx++) {
++    if (phy_pdcch_config->pdcch_config[ss_idx].coreset.duration > max_nb_symb_pdcch)
++      max_nb_symb_pdcch = phy_pdcch_config->pdcch_config[ss_idx].coreset.duration;
++  }
++  const int llr_stride = max_nb_symb_pdcch > 0 ? llr_size / max_nb_symb_pdcch : 0;
+ 
+   for (int ss_idx = 0; ss_idx < phy_pdcch_config->nb_search_space; ss_idx++) {
+     fapi_nr_dl_config_dci_dl_pdu_rel15_t *rel15 = &phy_pdcch_config->pdcch_config[ss_idx];
+     uint8_t unused_start_symb[NR_SYMBOLS_PER_SLOT] = {0};
+     const int num_monitoring_occ = get_pdcch_mon_occasions_slot(rel15, ue->frame_parms.symbols_per_slot, unused_start_symb);
+-    const int llr_stride = llr_size / rel15->coreset.duration;
+     int n_rb, cset_start;
+     if (!sci_indication) {
+       get_coreset_rballoc(rel15->coreset.frequency_domain_resource, &n_rb, &cset_start);

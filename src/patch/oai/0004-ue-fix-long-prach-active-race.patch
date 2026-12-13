@@ -1,0 +1,123 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: fix multi-slot long PRACH active-flag race across UL actors
+
+When scheduling a long PRACH (e.g. Format 0 spanning 2 slots at 30 kHz),
+fapi_nr_ue_l1.c set prach_vars[0]->active = true before num_prach_slots
+was initialized (it was only set later inside nr_ue_prach_procedures()
+after generate_nr_prach() completed). With multiple UL__actor threads,
+the subsequent slot ran nr_ue_prach_procedures() while num_prach_slots
+was still 0, failed the equality check on prach_slot + num_prach_slots - 1,
+and left active = true for the entire rest of the frame — skipping OFDM
+modulation for Msg3 (causing DTX) and triggering a duplicate PRACH one
+frame later.
+
+Initialize num_prach_slots and prach_frame in fapi_nr_ue_l1.c before
+setting active = true, gate both OFDM-mod skipping and PRACH generation
+on the exact (frame, slot) span using signed SFN-aware slot deltas
+(handling frame wraparound as well), and only clear active once the
+full PRACH span has passed.
+---
+--- a/openair1/PHY/defs_nr_UE.h
++++ b/openair1/PHY/defs_nr_UE.h
+@@ -216,6 +216,7 @@
+ typedef struct {
+   bool active;
+   int num_prach_slots;
++  frame_t prach_frame;
+   fapi_nr_ul_config_prach_pdu prach_pdu;
+ } NR_UE_PRACH;
+ 
+--- a/openair1/SCHED_NR_UE/fapi_nr_ue_l1.c
++++ b/openair1/SCHED_NR_UE/fapi_nr_ue_l1.c
+@@ -15,6 +15,7 @@
+ #include "PHY/defs_nr_UE.h"
+ #include "PHY/impl_defs_nr.h"
+ #include "utils.h"
++#include "common/utils/nr/nr_common.h"
+ #include "SCHED_NR_UE/phy_sch_processing_time.h"
+ 
+ const char *const dl_pdu_type[] = {"DCI", "DLSCH", "RA_DLSCH", "SI_DLSCH", "P_DLSCH", "CSI_RS", "CSI_IM", "TA"};
+@@ -369,8 +370,12 @@
+       } break;
+ 
+       case FAPI_NR_UL_CONFIG_TYPE_PRACH: {
++        const int prach_format = pdu->prach_config_pdu.prach_format;
+         phy->prach_vars[0]->prach_pdu = pdu->prach_config_pdu;
+-        phy->prach_vars[0]->active = true;
++        phy->prach_vars[0]->prach_frame = ul_config->frame;
++        phy->prach_vars[0]->num_prach_slots =
++            (prach_format < 4) ? get_long_prach_dur(prach_format, phy->frame_parms.numerology_index) : 1;
++        __atomic_store_n(&phy->prach_vars[0]->active, true, __ATOMIC_RELEASE);
+         phy->timing_advance = 0;
+         pdu->pdu_type = FAPI_NR_UL_CONFIG_TYPE_DONE; // not handle it any more
+       } break;
+--- a/openair1/SCHED_NR_UE/phy_procedures_nr_ue.c
++++ b/openair1/SCHED_NR_UE/phy_procedures_nr_ue.c
+@@ -55,6 +55,24 @@
+                                             1258, 1412, 1585, 1778, 1995, 2239, 2512, 2818, 3162};
+ 
+ static void nr_ue_prach_procedures(PHY_VARS_NR_UE *ue, const UE_nr_rxtx_proc_t *proc, c16_t **txData);
++
++static int prach_slot_delta(const NR_UE_PRACH *prach_var, int slots_per_frame, frame_t frame_tx, int slot_tx)
++{
++  int frame_diff = (int)frame_tx - (int)prach_var->prach_frame;
++  if (frame_diff < -512)
++    frame_diff += 1024;
++  else if (frame_diff > 512)
++    frame_diff -= 1024;
++  return frame_diff * slots_per_frame + (slot_tx - (int)prach_var->prach_pdu.prach_slot);
++}
++
++static bool is_slot_in_prach(const NR_UE_PRACH *prach_var, int slots_per_frame, frame_t frame_tx, int slot_tx)
++{
++  if (!__atomic_load_n(&prach_var->active, __ATOMIC_ACQUIRE))
++    return false;
++  const int delta = prach_slot_delta(prach_var, slots_per_frame, frame_tx, slot_tx);
++  return delta >= 0 && delta < prach_var->num_prach_slots;
++}
+ 
+ static uint32_t get_ssb_arfcn(NR_DL_FRAME_PARMS *frame_parms)
+ {
+@@ -363,7 +379,7 @@
+ 
+   // Don't do OFDM Mod if txdata contains prach
+   const NR_UE_PRACH *prach_var = ue->prach_vars[proc->gNB_id];
+-  const bool prach = prach_var->active; // nr_ue_prach_procedures() clears it in the last PRACH slot
++  const bool prach = is_slot_in_prach(prach_var, ue->frame_parms.slots_per_frame, frame_tx, slot_tx);
+   bool symbol_used = false;
+   for (int s = 0; s < NR_SYMBOLS_PER_SLOT; s++)
+     symbol_used |= was_symbol_used[s];
+@@ -1433,10 +1449,11 @@
+   uint8_t mod_id = ue->Mod_id;
+ 
+   NR_UE_PRACH *prach_var = ue->prach_vars[gNB_id];
+-  if (prach_var->active) {
++  if (__atomic_load_n(&prach_var->active, __ATOMIC_ACQUIRE)) {
+     fapi_nr_ul_config_prach_pdu *prach_pdu = &prach_var->prach_pdu;
++    const int delta = prach_slot_delta(prach_var, ue->frame_parms.slots_per_frame, frame_tx, nr_slot_tx);
+     // Generate PRACH in first slot. For L839, the following slots are also filled in this slot.
+-    if (prach_pdu->prach_slot == nr_slot_tx) {
++    if (delta == 0) {
+       ue->tx_power_dBm[nr_slot_tx] = prach_pdu->prach_tx_power;
+       const int16_t tx_amp = AMP;
+ 
+@@ -1472,14 +1489,12 @@
+             ue->tx_power_dBm[nr_slot_tx],
+             tx_amp,
+             dB_fixed(generated_prach_power));
+-
+-      // set duration of prach slots so we know when to skip OFDM modulation
+-      const int prach_format = ue->prach_vars[gNB_id]->prach_pdu.prach_format;
+-      const int prach_slots = (prach_format < 4) ? get_long_prach_dur(prach_format, ue->frame_parms.numerology_index) : 1;
+-      prach_var->num_prach_slots = prach_slots;
+     }
+ 
+-    // set as inactive in the last slot
+-    prach_var->active = !(nr_slot_tx == (prach_pdu->prach_slot + prach_var->num_prach_slots - 1));
++    // Clear active immediately for single-slot PRACH (once generated), or after all concurrent
++    // UL actor threads have moved past the multi-slot PRACH span.
++    if ((prach_var->num_prach_slots <= 1 && delta == 0) || delta >= prach_var->num_prach_slots + 2) {
++      __atomic_store_n(&prach_var->active, false, __ATOMIC_RELEASE);
++    }
+   }
+ }

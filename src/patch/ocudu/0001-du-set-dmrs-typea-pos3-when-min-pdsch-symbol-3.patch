@@ -1,0 +1,37 @@
+From: ocudu_oai_connector
+Subject: [PATCH] DU config: set dmrs-TypeA-Position pos3 when min PDSCH symbol >= 3
+
+When SearchSpace#0 places CORESET#0 at a non-zero starting symbol (e.g.
+ss0_index=10, first_symbol=1, duration=2), calculate_minimum_pdsch_symbol()
+returns 3 and generate_dedicated_pdsch_td_res_list() emits Mapping Type A
+allocations starting at S=3. Per 3GPP TS 38.214 Table 5.1.2.1-1 and
+TS 38.211 §7.4.1.1.2, Mapping Type A with S=3 requires dmrs-TypeA-Position
+= pos3 (l_0 >= S).
+
+du_high_config_translators.cpp previously only promoted dmrs_typeA_pos to
+pos3 when cset1_cfg.duration() == 3, leaving MIB with pos2 and causing the
+Upper PHY PDSCH validator to reject RAR/DL PDSCH PDUs (l_0=2 < S=3).
+---
+--- a/apps/units/flexible_o_du/o_du_high/du_high/du_high_config_translators.cpp
++++ b/apps/units/flexible_o_du/o_du_high/du_high/du_high_config_translators.cpp
+@@ -1177,12 +1177,16 @@
+ 
+     // PDSCH-Config - Update PDSCH time domain resource allocations based on partial slot and/or dedicated PDCCH
+     // configuration.
++    const uint8_t min_pdsch_symbol = time_domain_resource_helper::calculate_minimum_pdsch_symbol(
++        out_cell.ran.dl_cfg_common.init_dl_bwp.pdcch_common, out_cell.ran.init_bwp.pdcch_cfg);
++    // PDSCH Mapping Type A starting at symbol 3 (e.g. ss0_index with non-zero first symbol) requires
++    // dmrs-TypeA-Position = pos3 per TS 38.214 Table 5.1.2.1-1 and TS 38.211 §7.4.1.1.2.
++    if (min_pdsch_symbol >= 3) {
++      out_cell.ran.dmrs_typeA_pos = dmrs_typeA_position::pos3;
++    }
+     out_cell.ran.dl_cfg_common.init_dl_bwp.pdsch_common.pdsch_td_alloc_list =
+         time_domain_resource_helper::generate_dedicated_pdsch_td_res_list(
+-            out_cell.ran.tdd_cfg,
+-            out_cell.ran.dl_cfg_common.init_dl_bwp.generic_params.cp,
+-            time_domain_resource_helper::calculate_minimum_pdsch_symbol(
+-                out_cell.ran.dl_cfg_common.init_dl_bwp.pdcch_common, out_cell.ran.init_bwp.pdcch_cfg));
++            out_cell.ran.tdd_cfg, out_cell.ran.dl_cfg_common.init_dl_bwp.generic_params.cp, min_pdsch_symbol);
+ 
+     // Parameters for PUCCH-Config builder (these parameters will be used later on to generate the PUCCH resources).
+     pucch_resource_builder_params&   du_pucch_cfg                  = out_cell.ran.init_bwp.pucch.resources;

@@ -1,0 +1,28 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE MAC: fix stack buffer overflow in configure_prach_occasions for FR2
+
+In configure_prach_occasions(), the VLA ra_occasions_period[max_num_occasions]
+was sized without multiplying by n_frames (which is 2 when prach_info.y2 != -1,
+such as FR2 Table 6.3.3.2-4 index 112 with y=1, y2=2) and used N_RA_slot
+instead of prach_slots_in_sf. Writing the second frame's occasions overflowed
+the stack, corrupting local variable fs to NULL and causing SIGSEGV inside
+is_mixed_slot().
+---
+--- a/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c
++++ b/openair2/LAYER2/NR_MAC_UE/nr_ra_procedures.c
+@@ -372,13 +372,13 @@
+   int num_ra_occasions_period = 0;
+   frame_structure_t *fs = &mac->frame_structure;
+   nr_prach_info_t prach_info =  get_nr_prach_occasion_info_from_index(ra->ra_config_index, mac->frequency_range, fs->frame_type);
+-  int max_num_occasions = prach_info.N_RA_sfn * prach_info.N_t_slot * prach_info.N_RA_slot * ra->num_fd_occasions;
+-  prach_occasion_info_t ra_occasions_period[max_num_occasions];
+   // Number of PRACH slots within a subframe (or 60kHz slot) to be taken into account only for 30 and 120kHz
+   // as defined in 5.3.2 of 211
+   int prach_slots_in_sf = (scs == 1 || scs == 3) ? prach_info.N_RA_slot : 1;
+   uint64_t temp_s_map = prach_info.s_map;
+   int n_frames = prach_info.y2 == -1 ? 1 : 2;
++  int max_num_occasions = n_frames * prach_info.N_RA_sfn * prach_info.N_t_slot * prach_slots_in_sf * ra->num_fd_occasions;
++  prach_occasion_info_t ra_occasions_period[max_num_occasions];
+   for (int n = 0; n < n_frames; n++) {
+     int sf = 0;
+     for (int s = 0; s < prach_info.N_RA_sfn; s++) { // subframe/60kHz slot occasions in period

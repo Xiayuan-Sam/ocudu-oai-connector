@@ -1,0 +1,31 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: use 3GPP default N_TA_offset before SIB1 config arrives
+
+Before SIB1 is decoded and nr_ue_phy_config_request() sets
+ue->received_config_request = true, ue->nrUE_config.cell_config.N_TA_offset
+is zero-initialized (0) rather than -1, so determine_N_TA_offset() returned
+0 instead of the 3GPP TS 38.133 Table 7.1.2-2 default (25600 Tc for FR1,
+13792 Tc for FR2).
+
+On 15 kHz TDD (10 slots/frame, rx2tx=3), SIB1 config can arrive right on
+the slot that schedules the first PRACH occasion (slot 9). Because
+UE_thread computed writeTimestamp with the old N_TA_offset=0 while
+transitioning N_TA_offset to 400 for subsequent slots, the first PRACH
+arrived 400 samples (+13.02 us) late, prompting a +13.02 us RAR TA command
+that double-advanced all subsequent PUCCH/PUSCH transmissions by -13.02 us
+(outside the 4.7 us OFDM CP).
+
+Treat N_TA_offset as unset (-1 -> set_default_nta_offset()) until
+ue->received_config_request is true.
+---
+--- a/executables/nr-ue.c
++++ b/executables/nr-ue.c
+@@ -143,7 +143,7 @@
+   if (ue->sl_mode == SL_MODE2_SUPPORTED)
+     return 0;
+   else {
+-    int N_TA_offset = ue->nrUE_config.cell_config.N_TA_offset;
++    int N_TA_offset = ue->received_config_request ? ue->nrUE_config.cell_config.N_TA_offset : -1;
+     if (N_TA_offset == -1) {
+       return set_default_nta_offset(ue->frame_parms.freq_range, ue->frame_parms.samples_per_subframe);
+     } else {

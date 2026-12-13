@@ -1,0 +1,43 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: fix short PRACH CP 0/0.5ms boundary extension per TS 38.211 §6.3.3.1
+
+Per 3GPP TS 38.211 §6.3.3.1, for short PRACH preambles (L_RA = 139),
+N_CP,l^RA = N_CP^RA + n * 16 * kappa, where n is the number of times
+the interval [t_start^RA, t_start^RA + (N_u + N_CP^RA) * T_c] overlaps
+with either 0 ms or 0.5 ms in a subframe. Long preambles (L_RA = 839)
+do not apply this extension.
+
+generate_nr_prach() previously only checked whether PRACH started on
+symbol 0 or 7, missing the 0.5 ms crossing for 15 kHz Format B4 (which
+spans 12 symbols = 0.85 ms and crosses both 0 ms and 0.5 ms when
+starting at symbol 0, or crosses 0.5 ms when starting at symbol 2).
+The resulting 16-sample (0.52 us) short CP caused PRACH to arrive at
+negative TA (-0.52 us), wrapping out of the gNB detection window.
+---
+--- a/openair1/PHY/NR_UE_TRANSPORT/nr_prach.c
++++ b/openair1/PHY/NR_UE_TRANSPORT/nr_prach.c
+@@ -209,13 +209,18 @@
+   }
+   const int repetitions = prach_repetitions[prach_fmt_id];
+ 
+-  // actually what we should be checking here is how often the current prach crosses a 0.5ms boundary. I am not quite sure for
+-  // which paramter set this would be the case, so I will ignore it for now and just check if the prach starts on a 0.5ms boundary
+-  if (fp->numerology_index == 0) {
+-    if (prachStartSymbol == 0 || prachStartSymbol == 7)
++  if (prach_sequence_length == 1) {
++    // TS 38.211 §6.3.3.1: N_CP,l^RA = N_CP^RA + n * 16 * kappa, where n is the number of times
++    // [t_start^RA, t_start^RA + (N_u + N_CP^RA) * T_c] overlaps with 0 or 0.5 ms in a subframe.
++    const int slot_in_sf = slot % fp->slots_per_subframe;
++    const int sym_in_sf = slot_in_sf * fp->symbols_per_slot + prachStartSymbol;
++    const int sym_dur_ts = (2048 + 144) >> fp->numerology_index;
++    const int half_sf_syms = (fp->symbols_per_slot * fp->slots_per_subframe) / 2;
++    const int t_start_ts = sym_in_sf * sym_dur_ts + (sym_in_sf > 0 ? 16 : 0) + (sym_in_sf > half_sf_syms ? 16 : 0);
++    const int t_end_ts = t_start_ts + Ncp + repetitions * dftlen;
++    if (t_start_ts == 0)
+       Ncp += 16;
+-  } else {
+-    if (slot % (fp->slots_per_subframe / 2) == 0 && prachStartSymbol == 0)
++    if (t_start_ts <= 15360 && t_end_ts > 15360)
+       Ncp += 16;
+   }
+ 
