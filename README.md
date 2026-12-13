@@ -17,7 +17,7 @@ src/
   configs/gnb_zmq_n78_20mhz.yml           # cell: n78, 20 MHz, 30 kHz, PCI 1, 1T1R, no_core
   configs/gnb_zmq_with_core.yml           # overlay: AMF, NG-U and the timers a core needs
   configs/ue_zmq.conf                     # nrUE config incl. the soft SIM subscriber
-  patch/                                  # upstream patches applied to staged copies (see patch/README.md)
+  patch/                                  # 18 upstream patches (12 OAI, 6 OCUDU; see patch/README.md)
   scripts/prepare.py                      # verify snapshots, stage & patch build sources
   scripts/build.sh                        # build gNB and nrUE with the ZMQ radio
   scripts/5gc.sh                          # build, start, inspect and remove Open5GS
@@ -33,7 +33,7 @@ src/
   pdsch_suite.py, pusch_suite.py,         #   SSB, PDCCH, PDSCH, PUSCH, PUCCH, PRACH,
   pucch_suite.py, prach_suite.py,         #   CSI-RS, SRS; each with --list / --core)
   csirs_suite.py, srs_suite.py
-  tests/                                  # offline unit tests (78 tests)
+  tests/                                  # offline unit tests (81 tests)
 docs/                                     # matrix & per-channel conformance specs + live results
 build/                                    # generated, ignored by git
 ```
@@ -123,19 +123,19 @@ make pusch-core DIMENSION=transform_precoding
 make prach-core CASES=prach_fdd_fmt0_idx16,prach_tdd_fmtC0_idx172
 ```
 
-Live `--core` results across all 8 channels (**256 / 306 PASS**, **35 INCOMPLETE**, **15 FAIL**, **104 OCUDU-unsupported** recorded):
+Live `--core` results across all 8 channels (**287 / 306 PASS**, **10 INCOMPLETE**, **9 FAIL**, **104 OCUDU-unsupported** recorded — 7 of 8 suites at 100% PASS with 18 non-conflicting patches in [src/patch/README.md](src/patch/README.md); PUCCH fixes deferred):
 
-| Channel | Suite | Runnable | PASS | INCOMPLETE | FAIL | OCUDU-Unsupported | Key OAI nrUE Findings |
+| Channel | Suite | Runnable | PASS | INCOMPLETE | FAIL | OCUDU-Unsupported | Status & Key Fixes / Findings |
 |---|---|---:|---:|---:|---:|---:|---|
-| **SSB** | [spec](docs/SSB_CONFORMANCE.md) / [results](docs/SSB_RESULTS.md) | 31 | 23 | 7 | 1 | 13 | Case C `< 2.4 GHz` bug (`nr_parms.c:19`), FR2 120 kHz `SIGSEGV`, SS0 non-zero sym, odd `k_SSB`, Case B Msg3 KO, 8-beam, DMRS pos3 |
-| **PDCCH** | [spec](docs/PDCCH_CONFORMANCE.md) / [results](docs/PDCCH_RESULTS.md) | 31 | 29 | 2 | 0 | 14 | `ss0_idx_10` (sym 1) no RAR; `coreset1_duration=3` vs CORESET#0=2 missed UL grant |
-| **PDSCH** | [spec](docs/PDSCH_CONFORMANCE.md) / [results](docs/PDSCH_RESULTS.md) | 39 | **39** | 0 | 0 | 13 | All 39 cases passed with 0 HARQ failures |
-| **PUSCH** | [spec](docs/PUSCH_CONFORMANCE.md) / [results](docs/PUSCH_RESULTS.md) | 40 | 28 | 9 | 3 | 13 | All 8 transform-precoding cases fail Msg3, CG Type 1/2 abort, `min_k2=2` abort (`DURATION_RX_TO_TX`), narrow 1–4 RB stall |
-| **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 26 | 10 | 9 | 11 | All 7 Format 4 `SIGFPE` (`-8`), all 9 Format 3 broken QPSK table + `n_id=0`, Format 2 intra-slot hopping unimplemented, `min_k1 < 3` abort |
-| **PRACH** | [spec](docs/PRACH_CONFORMANCE.md) / [results](docs/PRACH_RESULTS.md) | 47 | 40 | 5 | 2 | 14 | Rel-16 2-step RACH shared-RO abort, FDD 15 kHz Format B4 `N_CP` bug, TDD long Format 0/3 stale duplicate PRACH wiping Msg3 (+ OCUDU Fmt2 false alarms) |
-| **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | 35 | 2 | 0 | 14 | `powerControlOffset = -8 dB` ignored in PHY (`356` DL NACKs), `csi_rs_enabled=false` periodic 160 ms DL NACKs |
-| **SRS** | [spec](docs/SRS_CONFORMANCE.md) / [results](docs/SRS_RESULTS.md) | 36 | **36** | 0 | 0 | 12 | All 36 cases passed with 0 HARQ failures and `+47..+56 dB` SRS SNR verified in gNB PHY |
-| **Total** | | **306** | **256** | **35** | **15** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
+| **SSB** | [spec](docs/SSB_CONFORMANCE.md) / [results](docs/SSB_RESULTS.md) | 31 | **31** | 0 | 0 | 13 | 100% PASS (fixed via `oai/0003`–`0008` + `ocudu/0001`–`0003`: Case C threshold, long PRACH race, FR2 stack overflow, PDCCH LLR stride, short PRACH CP, `N_TA_offset`, DMRS pos3, 8-beam CORESET#0, FR2 B4 threshold) |
+| **PDCCH** | [spec](docs/PDCCH_CONFORMANCE.md) / [results](docs/PDCCH_RESULTS.md) | 31 | **31** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0006` + `ocudu/0001`: mixed CORESET durations and SS0 non-zero symbol DMRS pos3) |
+| **PDSCH** | [spec](docs/PDSCH_CONFORMANCE.md) / [results](docs/PDSCH_RESULTS.md) | 39 | **39** | 0 | 0 | 13 | 100% PASS with 0 HARQ failures |
+| **PUSCH** | [spec](docs/PUSCH_CONFORMANCE.md) / [results](docs/PUSCH_RESULTS.md) | 40 | **40** | 0 | 0 | 13 | 100% PASS (fixed via `oai/0009`–`0010` + `ocudu/0004`: transform-precoding DMRS/Msg3, Configured Grant Type 1 & Type 2, narrow RB MCS step-down, UE `rx2tx` capability for `min_k2=2`) |
+| **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 26 | 10 | 9 | 11 | Deferred: Format 4 `SIGFPE` (`-8`), Format 3 QPSK table + `n_id=0`, Format 2 intra-slot hopping unimplemented, `min_k1 < 3` abort |
+| **PRACH** | [spec](docs/PRACH_CONFORMANCE.md) / [results](docs/PRACH_RESULTS.md) | 47 | **47** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0004`, `oai/0007`, `oai/0012` + `ocudu/0005`: Rel-16 2-step RACH shared ROs/MsgA scrambling/MsgB `successRAR`, Format 2/3 `ZCZ=0` thresholds, short CP & long PRACH race) |
+| **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | **37** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0011` + `ocudu/0006` + ZMQ TX backoff: TS 38.214 §5.1.3.2 fractional `N_info` TBS boundary, FAPI PDSCH power-control offset sign, positive-offset DAC headroom) |
+| **SRS** | [spec](docs/SRS_CONFORMANCE.md) / [results](docs/SRS_RESULTS.md) | 36 | **36** | 0 | 0 | 12 | 100% PASS with 0 HARQ failures and `+47..+56 dB` SRS SNR verified in gNB PHY |
+| **Total** | | **306** | **287** | **10** | **9** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
 
 ## 5GC end-to-end
 
