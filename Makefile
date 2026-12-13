@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 .DEFAULT_GOAL := check
 .NOTPARALLEL:
-.PHONY: check prepare build run core-up core-down test-core matrix matrix-core unit clean
+.PHONY: check prepare build run core-up core-down test-core matrix matrix-core ssb ssb-core ssb-list unit clean
 DURATION ?= 10
 JOBS ?= 6
 CASES ?=
 KIND ?=
+DIMENSION ?=
 CORE ?=
 PAYLOAD_DURATION ?= 3
 PAYLOAD_TOOL ?= auto
@@ -32,6 +33,12 @@ matrix:
 	$(RUN) src/matrix.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
 matrix-core:
 	$(RUN) src/matrix.py --core $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
+ssb-list:
+	python3 src/ssb_suite.py --list
+ssb:
+	$(RUN) src/ssb_suite.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
+ssb-core:
+	$(RUN) src/ssb_suite.py --core $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
 unit:
 	python3 -m unittest discover -s src/tests -v
 clean:

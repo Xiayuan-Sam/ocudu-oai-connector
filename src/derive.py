@@ -12,13 +12,14 @@ import re
 
 import yaml
 
-# PRB counts per (common SCS in kHz, channel bandwidth in MHz), 3GPP TS 38.101-1.
+# PRB counts per (common SCS in kHz, channel bandwidth in MHz), 3GPP TS 38.101-1/2.
 PRB_TABLE = {
     (15, 5): 25, (15, 10): 52, (15, 15): 79, (15, 20): 106, (15, 25): 133,
     (15, 30): 160, (15, 35): 188, (15, 40): 216, (15, 45): 242, (15, 50): 270,
     (30, 10): 24, (30, 15): 38, (30, 20): 51, (30, 25): 65, (30, 30): 78,
     (30, 40): 106, (30, 45): 119, (30, 50): 133, (30, 60): 162, (30, 70): 189,
     (30, 80): 217, (30, 90): 245, (30, 100): 273,
+    (120, 50): 32, (120, 100): 66, (120, 200): 132, (120, 400): 264,
 }
 
 # OAI nrUE sample rates in Msps, from get_samplerate_and_bw() in
@@ -32,6 +33,7 @@ RATES = {
     (1, 162): (None, 61.44), (1, 133): (None, 61.44), (1, 119): (46.08, 61.44),
     (1, 106): (46.08, 61.44), (1, 92): (46.08, 61.44), (1, 51): (23.04, 30.72),
     (1, 24): (11.52, 15.36),
+    (3, 32): (92.16, 61.44), (3, 66): (92.16, 122.88), (3, 132): (184.32, 245.76),
 }
 
 # Above this rate the host spends its time on the sample plumbing instead of the stack.
@@ -159,7 +161,7 @@ def arfcn_to_hz(arfcn):
         return int(round(arfcn * 5e3))
     if arfcn < 2016667:
         return int(round(3e9 + (arfcn - 600000) * 15e3))
-    return int(round(24.25e9 + (arfcn - 2016667) * 60e3))
+    return int(round(24.25008e9 + (arfcn - 2016667) * 60e3))
 
 
 def _collect(text, pattern):
@@ -215,15 +217,23 @@ def complete(cell, target):
 def ue_args(cell):
     """Map the gNB cell parameters onto the nrUE command line."""
     scs = cell["scs_khz"]
-    # offsetToPointA counts 15 kHz resource blocks, k_SSB counts 15 kHz subcarriers
-    # on FR1; the UE takes the SSB start in subcarriers of the common grid.
-    step = max(1, scs // 15)
-    ssb = (12 * cell.get("offset_to_point_a", 0) + cell.get("k_ssb", 0)) // step
+    band = cell["band"]
+    offset = cell.get("offset_to_point_a", 0)
+    k_ssb = cell.get("k_ssb", 0)
+    # TS 38.211 Section 7.4.3.1:
+    # - FR1: offsetToPointA counts 15 kHz RBs, k_SSB counts 15 kHz subcarriers.
+    # - FR2: offsetToPointA counts 60 kHz RBs, k_SSB counts common_scs subcarriers.
+    if band >= 257 or scs >= 120:
+        step = max(1, scs // 60)
+        ssb = (12 * offset) // step + k_ssb
+    else:
+        step = max(1, scs // 15)
+        ssb = (12 * offset + k_ssb) // step
     ul_freq_hz = cell.get("ul_freq_hz", cell["dl_freq_hz"])
     return {
         "numerology": numerology(scs),
         "prb": cell["prb"],
-        "band": cell["band"],
+        "band": band,
         "dl_freq_hz": cell["dl_freq_hz"],
         "ul_offset_hz": ul_freq_hz - cell["dl_freq_hz"],
         "ssb": ssb,

@@ -124,7 +124,20 @@ class StartupOutputTests(unittest.TestCase):
         self.assertEqual(derive.arfcn_to_hz(632628), 3489420000)
         self.assertEqual(derive.arfcn_to_hz(368640), 1843200000)
         self.assertEqual(derive.arfcn_to_hz(152600), 763000000)
-        self.assertEqual(derive.arfcn_to_hz(2054167), 26500000000)
+        self.assertEqual(derive.arfcn_to_hz(2054167), 26500080000)
+
+    def test_fr2_cell_ssb_offset_uses_60khz_rb_and_common_scs_kssb(self):
+        summary = ("Cell pci=1, bw=100 MHz, 1T1R, dl_arfcn=2070833 (n257), "
+                   "dl_freq=27500.04 MHz, dl_ssb_arfcn=2070523, ul_freq=27500.04 MHz\n")
+        derived = ("SSB derived parameters for cell: 1, band: 257, dl_arfcn:2070833, "
+                   "nof_crbs: 66 scs:120kHz, ssb_scs:120kHz:\n"
+                   "\t - SSB offset pointA:20\n\t - k_SSB:1\n")
+        cell = derive.parse_cells(summary, derived)[0]
+        args = derive.ue_args(cell)
+        self.assertEqual(args["numerology"], 3)
+        self.assertEqual(args["prb"], 66)
+        self.assertEqual(args["ssb"], 121)
+        self.assertEqual(args["ul_offset_hz"], 0)
 
     def test_split_deployment_falls_back_to_the_configuration(self):
         cell = derive.parse_cells(self.SUMMARY, "")
