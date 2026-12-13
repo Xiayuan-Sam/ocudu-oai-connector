@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 .DEFAULT_GOAL := check
 .NOTPARALLEL:
-.PHONY: check prepare build run core-up core-down test-core matrix matrix-core ssb ssb-core ssb-list pdcch pdcch-core pdcch-list pdsch pdsch-core pdsch-list unit clean
+.PHONY: check prepare build run core-up core-down test-core matrix matrix-core ssb ssb-core ssb-list pdcch pdcch-core pdcch-list pdsch pdsch-core pdsch-list pusch pusch-core pusch-list unit clean
 DURATION ?= 10
 JOBS ?= 6
 CASES ?=
@@ -51,6 +51,12 @@ pdsch:
 	$(RUN) src/pdsch_suite.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
 pdsch-core:
 	$(RUN) src/pdsch_suite.py --core $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
+pusch-list:
+	python3 src/pusch_suite.py --list
+pusch:
+	$(RUN) src/pusch_suite.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
+pusch-core:
+	$(RUN) src/pusch_suite.py --core $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
 unit:
 	python3 -m unittest discover -s src/tests -v
 clean:
