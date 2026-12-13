@@ -25,6 +25,7 @@ src/
   scripts/ue_zmq_stub.py                  # fake UE peer: validates the sockets without OAI
   scripts/verify.sh                       # refuse test targets before a finished build
   link.py                                 # run one isolated link, check it, stop it
+  payload.py                              # 5GC user-plane payload checks (ping + iperf3/TCP UL & DL)
   cases.py                                # matrix: which upstream configuration is which case
   derive.py                               # matrix: upstream YAML -> ZMQ case, UE arguments
   matrix.py                               # matrix: run the cases, judge, record, report
@@ -62,6 +63,7 @@ make run DURATION=10       # one link, then a PASS/INCOMPLETE verdict
 ```
 ok   RRC setup (gNB)
 ok   RRC connected (UE)
+ok   0 HARQ failures
 PASS
 ```
 
@@ -82,16 +84,21 @@ gNB announces, so no upstream configuration is edited.
 
 ```bash
 make matrix DURATION=12                            # all runnable cases plus the skip ledger
+make matrix-core CASES=n3_20mhz_fdd_n310           # attach to Open5GS + ping & UL/DL iperf3/TCP
 make matrix KIND=cell                              # only the whole-cell configurations
 make matrix CASES=n3_20mhz_fdd_n310 DURATION=20    # one case
 python3 src/matrix.py --list                       # the inventory, with skip reasons
 ```
 
-The verdict is `PASS` (gNB RRC setup and UE `RRC_CONNECTED`), `INCOMPLETE` (both sides ran,
-the link stopped at a named step), `FAIL` (a process refused to start or died) or `SKIP` (no
-cell, or an overlay this harness cannot exercise). `make matrix` exits non-zero when a case is
-`FAIL` or `INCOMPLETE`. Every case keeps `gnb.yml`, `gnb.log`, `ue.log` and `verdict.json`, and
-the run writes `results/matrix/matrix.md`.
+Without `--core`, the verdict is `PASS` (gNB RRC setup, UE `RRC_CONNECTED`, and 0 HARQ failures), `INCOMPLETE` (both sides ran,
+the link stopped at a named step or recorded HARQ failures), `FAIL` (a process refused to start or died) or `SKIP` (no
+cell, or an overlay this harness cannot exercise). With `--core` (`make matrix-core` or `CORE=1`),
+every case attaches to the local Open5GS 5GC and `PASS` also requires NG setup, NAS registration,
+PDU session establishment, `oaitun_ue1`, ICMP `ping`, bi-directional UL + DL payload
+(`iperf3` when installed on host and container, otherwise a built-in Python TCP transfer), and
+0 HARQ failures (0 PUSCH `crc=KO`, 0 HARQ discards, 0 DL NACKs, 0 UE DL/UL HARQ retransmissions).
+`make matrix` exits non-zero when a case is `FAIL` or `INCOMPLETE`. Every case keeps `gnb.yml`,
+`gnb.log`, `ue.log` and `verdict.json`, and the run writes `results/matrix/matrix.md`.
 
 Current measured status: **8 PASS** (all n78 10/20/100 MHz 1T1R/2T2R/4T4R cells, n28 10 MHz 2T2R FDD, n3 20 MHz 1T1R FDD including `ss2_type: common`, and `cu_du_split`), **1 FAIL** (`n78_100mhz_4x2_ofh`, asymmetric 4T2R where OAI has no 4R2T UE capability file), and **29 SKIP**. See [docs/CONFIG_MATRIX.md](docs/CONFIG_MATRIX.md) for the full table and analysis, and [src/patch/README.md](src/patch/README.md) for the OAI patch list.
 
@@ -106,16 +113,20 @@ bash src/scripts/5gc.sh status      # container, ogstun and AMF socket
 bash src/scripts/5gc.sh down        # add --purge to drop the subscriber database too
 ```
 
-`make test-core` passes when the gNB completes NG setup and the PDU session resource setup, and the UE logs the registration accept, the PDU session accept and the `oaitun_ue1` address:
+`make test-core` (and `make matrix-core`) passes when the gNB completes NG setup and PDU session resource setup, the UE logs registration accept, PDU session accept and `oaitun_ue1`, and bi-directional user-plane traffic succeeds (ICMP `ping` plus UL and DL `iperf3` or built-in Python TCP transfer against `ogstun`):
 
 ```
 ok   RRC setup (gNB)
 ok   RRC connected (UE)
+ok   0 HARQ failures
 ok   NG setup (gNB/AMF)
 ok   registration accept (UE)
 ok   PDU session accept (UE)
 ok   PDU session setup (gNB)
 ok   UE tunnel
+ok   ping (bi-dir ICMP)
+ok   UL payload
+ok   DL payload
 PASS
 ```
 
@@ -139,7 +150,7 @@ Two host details are easy to trip over. The docker CLI copies the proxy settings
 
 ## Limits
 
-- `make run`, `make test-core`, and `run_ue.sh` target a single fixed baseline (band n78, 20 MHz, 30 kHz, 1T1R). Other bands (n3, n28), bandwidths, MIMO (up to 4T4R), and the CU/DU split are exercised by `make matrix` without a 5GC, one UE per cell.
+- `make run`, `make test-core`, and `run_ue.sh` target a single fixed baseline (band n78, 20 MHz, 30 kHz, 1T1R). Other bands (n3, n28), bandwidths, MIMO (up to 4T4R), and the CU/DU split are exercised by `make matrix` (RRC only) and `make matrix-core` (with 5GC and bi-directional user-plane payload), one UE per cell.
 - The no-core profile keeps `no_core: true` and 1 s timers to cycle RRC quickly; the core profile raises them, so the two are kept apart instead of sharing one file.
 - The 5GC runs on the same host as both radio ends, so the link validates the protocol stack rather than RF behaviour or a physically separate packet core.
 

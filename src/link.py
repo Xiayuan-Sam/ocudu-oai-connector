@@ -17,8 +17,11 @@ import time
 
 import yaml
 
+import payload
+
 ROOT = Path(__file__).resolve().parent
 BUILD = Path(os.getenv("OCUDU_BUILD", ROOT.parent / "build/ocudu")).resolve()
+UE_BIN = Path(os.getenv("UE_BIN", ROOT.parent / "build/oai/nr-uesoftmodem")).resolve()
 BASE_CONFIG = ROOT / "configs/gnb_zmq_n78_20mhz.yml"
 CORE_CONFIG = ROOT / "configs/gnb_zmq_with_core.yml"
 STARTUP_TIMEOUT = 25.0
@@ -66,13 +69,14 @@ def wait_for_cell(proc, log_path, timeout=STARTUP_TIMEOUT):
     return "Cell pci=" in read(log_path)
 
 
-def run(folder, duration, args=(), core=False):
+def run(folder, duration, args=(), core=False, payload_duration=3.0,
+        payload_tool="auto", container=payload.DEFAULT_CONTAINER):
     with Path(__file__).open() as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _run(folder, duration, args, core)
+        return _run(folder, duration, args, core, payload_duration, payload_tool, container)
 
 
-def _run(folder, duration, args, core):
+def _run(folder, duration, args, core, payload_duration, payload_tool, container):
     folder = Path(folder).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     # Two loopback ports keep concurrent links apart; the peer must mirror them.
@@ -97,8 +101,22 @@ def _run(folder, duration, args, core):
         if wait_for_cell(procs[0], folder / "gnb.stdout") and procs[0].poll() is None:
             launch([ROOT / "scripts/run_ue.sh", *args], "ue.log")
             end = time.monotonic() + duration
-            while time.monotonic() < end and all(p.poll() is None for p in procs):
-                time.sleep(.1)
+            if not core:
+                while time.monotonic() < end and all(p.poll() is None for p in procs):
+                    time.sleep(.1)
+            else:
+                tun = None
+                while time.monotonic() < end and all(p.poll() is None for p in procs):
+                    tun = payload.parse_ue_tun(read(folder / "ue.log"))
+                    if tun is not None:
+                        break
+                    time.sleep(.2)
+                if tun is not None and all(p.poll() is None for p in procs):
+                    time.sleep(.5)
+                    res = payload.exercise(tun[1], tun[0], duration=payload_duration,
+                                           container=container, tool=payload_tool)
+                    (folder / "payload.json").write_text(json.dumps(res, indent=2) + "\n")
+                    time.sleep(.5)
     finally:
         state = [p.poll() for p in procs]
         # Give the UE a moment to leave RRC and, with a core, to deregister.
@@ -153,36 +171,60 @@ if __name__ == "__main__":
     parser.add_argument("--core", action="store_true",
                         help="attach to the local 5GC (src/configs/gnb_zmq_with_core.yml, see src/scripts/5gc.sh)")
     parser.add_argument("--duration", type=float, default=float(os.getenv("DURATION", 30)),
-                        help="UE observation time in seconds")
+                        help="UE observation / attach timeout in seconds")
+    parser.add_argument("--payload-duration", type=float,
+                        default=float(os.getenv("PAYLOAD_DURATION", 3.0)),
+                        help="seconds per direction (UL, then DL) for --core payload")
+    parser.add_argument("--payload-tool", choices=("auto", "iperf3", "python"),
+                        default=os.getenv("PAYLOAD_TOOL", "auto"),
+                        help="throughput tool for --core mode")
+    parser.add_argument("--container", default=payload.DEFAULT_CONTAINER,
+                        help="Open5GS Docker container name for --core payload server")
     opts, ue_args = parser.parse_known_args()
     if opts.core:
         ready, err = core_status()
         if not ready:
             print(err, file=sys.stderr)
             sys.exit(2)
+        cap_ok, cap_err = payload.check_ue_caps(UE_BIN)
+        if not cap_ok:
+            print(cap_err, file=sys.stderr)
+            sys.exit(2)
 
     work = Path(tempfile.mkdtemp(prefix="zmq-")) / "link"
     print(f"Logs in {work}", flush=True)
-    live = run(work, opts.duration, args=ue_args, core=opts.core)
+    live = run(work, opts.duration, args=ue_args, core=opts.core,
+               payload_duration=opts.payload_duration,
+               payload_tool=opts.payload_tool, container=opts.container)
     ue, gnb = read(work / "ue.log"), read(work / "gnb.log")
     for line in (ue + "\n" + gnb).splitlines():
         if re.search(r"RRC_CONNECTED|RRC Setup Procedure|Registration Accept|PDU Session"
                      r"|NG Setup Procedure|PUSCH:|Assertion", line):
             print(line)
 
-    # RRC is enough without a core; with one, the NAS and N2/N3 path must work too.
+    # RRC + 0 HARQ failures without a core; with one, NAS, N2/N3 and user plane must work too.
+    harq = payload.harq_stats(gnb, ue)
     checks = [("RRC setup (gNB)", '"RRC Setup Procedure" finished successfully' in gnb),
-              ("RRC connected (UE)", "NR_RRC_CONNECTED" in ue)]
+              ("RRC connected (UE)", "NR_RRC_CONNECTED" in ue),
+              ("0 HARQ failures", harq["ok"])]
+    payload_res = json.loads(read(work / "payload.json")) if (work / "payload.json").exists() else None
     if opts.core:
+        ping = (payload_res or {}).get("ping") or {}
+        tp = (payload_res or {}).get("throughput") or {}
         checks += [("NG setup (gNB/AMF)", '"NG Setup Procedure" finished successfully' in gnb),
                    ("registration accept (UE)", "Received Registration Accept" in ue),
                    ("PDU session accept (UE)", "PDU Session Establishment Accept" in ue),
                    ("PDU session setup (gNB)", '"PDU Session Resource Setup Procedure" finished successfully' in gnb),
-                   ("UE tunnel", "oaitun_ue1" in ue)]
+                   ("UE tunnel", payload.parse_ue_tun(ue) is not None),
+                   ("ping (bi-dir ICMP)", bool(ping.get("ok"))),
+                   ("UL payload", int(tp.get("ul_bytes", 0)) > 0),
+                   ("DL payload", int(tp.get("dl_bytes", 0)) > 0)]
     for name, passed in checks:
         print(f"{'ok  ' if passed else 'FAIL'} {name}")
+    if not harq["ok"]:
+        print("HARQ:", payload.format_harq_failures(harq))
+    if payload_res:
+        print("data path:", payload.format_summary(payload_res))
     ok = live and all(passed for _, passed in checks)
     print("PASS" if ok else "INCOMPLETE")
-    if opts.core and ok:
-        print("data path: ping -I oaitun_ue1 10.45.0.1")
     sys.exit(0 if ok else 1)

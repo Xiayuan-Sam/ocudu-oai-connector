@@ -47,9 +47,12 @@ python3 src/matrix.py --list
    and the UE command line is derived from that output:
    `-r <PRB> --numerology <mu> --band <n> -C <dl_freq> [--CO <ul_freq - dl_freq>] --ssb <(12*offsetToPointA + k_SSB) / (scs/15)>`
    plus `--ue-nb-ant-tx/--ue-nb-ant-rx` and the matching `uecap_ports<N>.xml` above 1T1R.
-6. **Judge by what both sides report.** PASS needs the gNB's RRC setup and the UE's
-   `NR_RRC_CONNECTED`. Anything else keeps the milestone reached, so a failure says where the
-   link stopped instead of only that it stopped.
+6. **Judge by what both sides report.** PASS needs the gNB's RRC setup, the UE's
+   `NR_RRC_CONNECTED`, and 0 HARQ failures across both stacks (0 PUSCH `crc=KO`, 0 HARQ
+   discards, 0 DL NACKs, 0 UE DL/UL HARQ retransmissions); with `--core`, PASS also requires
+   NG setup, NAS registration, PDU session establishment, `oaitun_ue1`, ICMP `ping`, and
+   bi-directional UL/DL payload. Anything else keeps the milestone reached, so a failure says
+   where the link stopped instead of only that it stopped.
 
 A case that fails is recorded as it is. Nothing in this stage tunes a configuration until it
 passes.
@@ -68,7 +71,7 @@ The machine-readable record is [validation/config-matrix.json](validation/config
 | `n78_100mhz_4x4_capacity` | `cell_cfg_mid_band_capacity_layer.yml` | n78 100 MHz / 30 kHz / 4T4R / 122.88 Msps | PASS | - |
 | `n28_10mhz_2x2_coverage` | `cell_cfg_low_band_coverage_layer.yml` | n28 10 MHz / 15 kHz / 2T2R / 15.36 Msps | PASS | - |
 | `n3_20mhz_fdd_n310` | `gnb_rf_n310_fdd_n3_20mhz.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | PASS | - |
-| `n3_20mhz_fdd_b210` | `gnb_rf_b210_fdd_srsUE.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | PASS | requires OAI CSS patch (`src/patch/oai/0001-ue-monitor-common-ss-alongside-dedicated-css.patch`) |
+| `n3_20mhz_fdd_b210` | `gnb_rf_b210_fdd_srsUE.yml` | n3 20 MHz / 15 kHz / 1T1R / 30.72 Msps | PASS | requires OAI patches `0001` (CSS) and `0002` (same-size UL+DL DCI) |
 | `cu_du_split` | `cu.yml`, `du_rf_b200_tdd_n78_20mhz.yml` | n78 20 MHz / 30 kHz / 1T1R / 30.72 Msps | PASS | F1 setup, RRC setup on the CU, UE connected through the DU |
 
 Totals: PASS 8, FAIL 1, SKIP 29.
@@ -117,7 +120,8 @@ Totals: PASS 8, FAIL 1, SKIP 29.
 ```bash
 make check                 # snapshots still match versions.yaml
 make build JOBS=14         # gnb plus ocu/odu for the split case
-make matrix DURATION=12    # all 9 runnable cases, then the skip ledger
+make matrix DURATION=12    # all 9 runnable cases, then the skip ledger (no-core RRC mode)
+make matrix-core           # attach every case to Open5GS + ping and UL/DL iperf3/TCP
 make matrix CASES=n3_20mhz_fdd_n310 DURATION=20
 make matrix KIND=cell
 ```
@@ -128,7 +132,8 @@ keeps its `gnb.yml`, `gnb.log`, `ue.log` and `verdict.json`.
 
 ## Limits
 
-- No core network: a case passes on RRC connection, so NAS registration and the user plane are
-  still covered by stage 2 only.
+- In default mode (`make matrix`), cases pass on RRC connection without a 5GC; use `--core`
+  (`make matrix-core`) with `5gc.sh up` and `setcap` on `nr-uesoftmodem` to verify NG setup,
+  NAS registration, PDU session establishment, `ping`, and bi-directional UL/DL throughput.
 - One UE per cell. Multi-cell configurations are exercised as far as one UE can attach.
 - The ZMQ radio replaces the RF front end, so none of this says anything about RF behaviour.

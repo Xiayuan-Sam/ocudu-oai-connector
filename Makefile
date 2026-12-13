@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 .DEFAULT_GOAL := check
 .NOTPARALLEL:
-.PHONY: check prepare build run core-up core-down test-core matrix unit clean
+.PHONY: check prepare build run core-up core-down test-core matrix matrix-core unit clean
 DURATION ?= 10
 JOBS ?= 6
 CASES ?=
 KIND ?=
-export JOBS DURATION
+CORE ?=
+PAYLOAD_DURATION ?= 3
+PAYLOAD_TOOL ?= auto
+export JOBS DURATION PAYLOAD_DURATION PAYLOAD_TOOL
 export PYTHONDONTWRITEBYTECODE := 1
 # Readers share the selected build. Staging, building and cleanup take the exclusive lock.
 RUN = flock -s Makefile bash src/scripts/verify.sh
@@ -26,7 +29,9 @@ core-down:
 test-core:
 	$(RUN) src/link.py --core
 matrix:
-	$(RUN) src/matrix.py $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
+	$(RUN) src/matrix.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
+matrix-core:
+	$(RUN) src/matrix.py --core $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
 unit:
 	python3 -m unittest discover -s src/tests -v
 clean:

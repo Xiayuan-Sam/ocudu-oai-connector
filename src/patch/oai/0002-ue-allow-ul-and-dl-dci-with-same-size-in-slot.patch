@@ -1,0 +1,65 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: allow UL and DL DCI with same RNTI and payload size in one slot
+
+Per 3GPP TS 38.212 §7.3.1.0, DCI formats 0_0 (UL) and 1_0 (DL) are
+size-aligned to the exact same payload length (differentiated by the
+1-bit format identifier), and DCI 0_1/1_1 can also share a size.
+
+Previously, nr_dci_decoding_procedure() skipped all remaining PDCCH
+candidates for a given (rnti, payloadSize) after finding a single match
+(except for SI-RNTI). Whenever a gNB scheduled both a DL grant (1_0)
+and a UL grant (0_0) in the same slot (e.g. OCUDU with
+dci_format_0_1_and_1_1: false), the UE decoded the DL grant and skipped
+the UL grant, causing 100% PUSCH crc=KO and ~50% DL HARQ-ACK corruption
+when UCI-on-PUSCH was expected 4 slots later.
+
+Allow up to two same-size DCIs per (rnti, payloadSize) for UL/DL format
+pairs and deduplicate identical decoded payloads.
+---
+--- a/openair1/PHY/NR_UE_TRANSPORT/dci_nr.c
++++ b/openair1/PHY/NR_UE_TRANSPORT/dci_nr.c
+@@ -502,16 +502,20 @@
+     // Loop over possible DCI lengths
+     
+     for (int k = 0; k < rel15->num_dci_options; k++) {
+-      // skip this candidate if we've already found one with the
+-      // same rnti and size at a different aggregation level
++      // A slot can carry both a UL and a DL DCI with the same RNTI and size
++      // (e.g. DCI 0_0 and 1_0 are size-aligned per TS 38.212 §7.3.1.0).
+       int dci_length = rel15->dci_length_options[k];
+-      int ind;
+-      for (ind = 0; ind < dci_ind->number_of_dcis; ind++) {
++      const bool ul_dl_pair = rel15->rnti != P_RNTI
++                              && (rel15->dci_format_options[k] == NFAPI_NR_FORMAT_0_0_AND_1_0
++                                  || rel15->dci_format_options[k] == NFAPI_NR_FORMAT_0_1_AND_1_1);
++      const int max_same_size = ul_dl_pair ? 2 : 1;
++      int same_size = 0;
++      for (int ind = 0; ind < dci_ind->number_of_dcis; ind++) {
+         if (!is_SI && rel15->rnti == dci_ind->dci_list[ind].rnti && dci_length == dci_ind->dci_list[ind].payloadSize) {
+-          break;
++          same_size++;
+         }
+       }
+-      if (ind < dci_ind->number_of_dcis)
++      if (!is_SI && same_size >= max_same_size)
+         continue;
+       uint64_t dci_estimation[2] = {0};
+       LOG_D(NR_PHY_DCI,
+@@ -536,6 +540,17 @@
+ 
+       rnti_t n_rnti = rel15->rnti;
+       if (crc == n_rnti) {
++        bool duplicate = false;
++        const size_t nbytes = (dci_length + 7) / 8;
++        for (int ind = 0; !is_SI && ind < dci_ind->number_of_dcis; ind++) {
++          if (dci_ind->dci_list[ind].rnti == n_rnti && dci_ind->dci_list[ind].payloadSize == dci_length
++              && memcmp(dci_ind->dci_list[ind].payloadBits, dci_estimation, nbytes) == 0) {
++            duplicate = true;
++            break;
++          }
++        }
++        if (duplicate)
++          break;
+         LOG_D(NR_PHY_DCI,
+               "(%i.%i) Received DCI indication (rnti %x,dci format %d,n_CCE %d,payloadSize %d,payload %llx)\n",
+               proc->frame_rx,

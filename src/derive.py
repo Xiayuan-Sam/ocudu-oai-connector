@@ -104,12 +104,21 @@ def zmq_radio(srate, tx_ports, rx_ports, throttling=0.0):
     }
 
 
-def runnable_config(config, srate, tx_ports, rx_ports, log_dir, log_name="gnb.log", no_core=True):
+def apply_core_overlay(config, overlay):
+    """Merge the 5GC CU-CP and CU-UP sections of `overlay` onto `config`."""
+    core_sections = {key: overlay[key] for key in ("cu_cp", "cu_up") if key in overlay}
+    return merge(config, core_sections)
+
+
+def runnable_config(config, srate, tx_ports, rx_ports, log_dir, log_name="gnb.log",
+                    no_core=True, core_overlay=None):
     """Drop the hardware radio and the front-haul section, then inject ZMQ."""
     out = copy.deepcopy(config)
     for section in ("ru_sdr", "ru_ofh"):
         out.pop(section, None)
-    if no_core:
+    if core_overlay is not None:
+        out = apply_core_overlay(out, core_overlay)
+    elif no_core:
         cu_cp = out.setdefault("cu_cp", {})
         cu_cp.setdefault("amf", {})["no_core"] = True
         # Cycle RRC quickly: one run then exercises many PRACH/RRC rounds.

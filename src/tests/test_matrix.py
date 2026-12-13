@@ -154,6 +154,22 @@ class GeneratedConfigTests(unittest.TestCase):
                               {"cell_cfg": {"pci": 10}})
         self.assertEqual(merged["cell_cfg"], {"band": 78, "pci": 10})
 
+    def test_core_overlay_enables_amf_and_preserves_split_f1(self):
+        overlay = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/gnb_zmq_with_core.yml").read_text())
+        source = yaml.safe_load((cases.CONFIGS / "gnb_rf_n310_fdd_n3_20mhz.yml").read_text())
+        cfg = derive.runnable_config(source, 30.72, [2000], [2001], Path("/tmp/case"),
+                                     no_core=False, core_overlay=overlay)
+        self.assertFalse(cfg["cu_cp"]["amf"]["no_core"])
+        self.assertEqual(cfg["cu_cp"]["amf"]["addrs"], "10.53.1.2")
+        self.assertEqual(cfg["cu_up"]["ngu"]["socket"][0]["bind_addr"], "10.53.1.1")
+
+        cu = yaml.safe_load((cases.CONFIGS / "cu.yml").read_text())
+        cu_core = derive.apply_core_overlay(cu, overlay)
+        self.assertEqual(cu_core["cu_cp"]["f1ap"]["bind_addrs"], "127.0.10.1")
+        self.assertEqual(cu_core["cu_up"]["f1u"]["socket"][0]["bind_addr"], "127.0.10.1")
+        self.assertEqual(cu_core["cu_up"]["ngu"]["socket"][0]["bind_addr"], "10.53.1.1")
+        self.assertFalse(cu_core["cu_cp"]["amf"]["no_core"])
+
 
 class MatrixRuntimeTests(unittest.TestCase):
     ROW = {"name": "cu_du_split", "files": ["cu.yml", "du.yml"], "kind": "split", "note": "split"}
@@ -236,6 +252,62 @@ class MatrixRuntimeTests(unittest.TestCase):
             self.assertFalse(matrix.wait_for([FakeProc(stdout)], "SSB derived parameters", timeout=0.05))
             self.assertTrue(matrix.wait_for([FakeProc(stdout)], "SSB derived parameters",
                                             timeout=0.05, files=[logfile]))
+
+    def test_core_verdict_requires_pdu_session_and_bidirectional_payload(self):
+        row = {"name": "n3_20mhz_fdd_n310", "files": ["gnb_rf_n310_fdd_n3_20mhz.yml"],
+               "kind": "cell", "note": "n3 FDD"}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "gnb.stdout").write_text("Cell pci=1, bw=20 MHz, 1T1R\n")
+            (out / "gnb.log").write_text(
+                "SSB derived parameters\nPRACH: idx=1\nPUSCH: crc=OK\n"
+                '"NG Setup Procedure" finished successfully\n'
+                '"RRC Setup Procedure" finished successfully\n'
+                '"PDU Session Resource Setup Procedure" finished successfully\n'
+            )
+            (out / "ue.log").write_text(
+                "UE synchronized\nRAR-Msg2 decoded\nNR_RRC_CONNECTED\n"
+                "Received Registration Accept\n"
+                "PDU Session Establishment Accept\n"
+                "[OIP] TUN Interface oaitun_ue1 successfully configured, IPv4 10.45.1.2, IPv6 (null)\n"
+            )
+            good_payload = {
+                "ping": {"ok": True, "transmitted": 3, "received": 3, "rtt_ms": {"avg": 14.5}},
+                "throughput": {"ok": True, "tool": "iperf3", "ul_bytes": 500000, "ul_mbps": 1.33,
+                               "dl_bytes": 1000000, "dl_mbps": 2.67},
+                "ok": True,
+            }
+            res_pass = matrix.verdict(row, out, True, [0, 0], self.DERIVED, {}, self.SPEC,
+                                      core=True, payload_res=good_payload)
+            self.assertEqual(res_pass["state"], "PASS")
+            self.assertTrue(res_pass["checks"]["PDU session (gNB)"])
+            self.assertTrue(res_pass["checks"]["UL payload"])
+            self.assertTrue(res_pass["checks"]["DL payload"])
+
+            bad_dl = {
+                "ping": {"ok": True, "transmitted": 3, "received": 3, "rtt_ms": {"avg": 14.5}},
+                "throughput": {"ok": False, "tool": "iperf3", "ul_bytes": 500000, "ul_mbps": 1.33,
+                               "dl_bytes": 0, "dl_mbps": 0.0, "error": "timeout"},
+                "ok": False,
+            }
+            res_inc = matrix.verdict(row, out, True, [0, 0], self.DERIVED, {}, self.SPEC,
+                                     core=True, payload_res=bad_dl)
+            self.assertEqual(res_inc["state"], "INCOMPLETE")
+            self.assertIn("DL payload", res_inc["reason"])
+
+            stdout_lines = matrix.report([res_pass], out)
+            self.assertIn("ping 3/3 14.5ms, iperf3 UL 1.33 / DL 2.67 Mbps", stdout_lines[0])
+
+            # Non-zero HARQ failures must downgrade PASS to INCOMPLETE.
+            (out / "gnb.log").write_text(
+                (out / "gnb.log").read_text()
+                + "2026-12-13 [PHY     ] [I] [548.5] PUSCH: rnti=0x4601 tbs=9222 crc=KO sinr=-22dB\n"
+            )
+            res_harq = matrix.verdict(row, out, True, [0, 0], self.DERIVED, {}, self.SPEC,
+                                      core=True, payload_res=good_payload)
+            self.assertEqual(res_harq["state"], "INCOMPLETE")
+            self.assertFalse(res_harq["checks"]["0 HARQ failures"])
+            self.assertIn("HARQ failures detected", res_harq["reason"])
 
 
 class LinkTests(unittest.TestCase):
