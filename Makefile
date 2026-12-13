@@ -28,6 +28,6 @@ test-core:
 matrix:
 	$(RUN) src/matrix.py $(if $(CASES),--cases $(CASES)) $(if $(KIND),--kind $(KIND))
 unit:
-	$(RUN) -m unittest discover -s src/tests -v
+	python3 -m unittest discover -s src/tests -v
 clean:
 	flock -x Makefile python3 -c 'from pathlib import Path; import shutil; p=Path("build"); p.exists() and shutil.rmtree(p)'

@@ -9,10 +9,12 @@ instead of being tuned into passing.
 """
 
 import argparse
+import copy
 import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import socket
 import subprocess
@@ -61,9 +63,10 @@ class Proc:
 
     def __init__(self, cmd, cwd, log, env=None):
         self.log = Path(log)
-        self.handle = subprocess.Popen(_line_buffered(cmd), cwd=cwd, stdout=self.log.open("w"),
-                                       stderr=subprocess.STDOUT, start_new_session=True,
-                                       env=dict(os.environ, **(env or {})))
+        with self.log.open("w") as out:
+            self.handle = subprocess.Popen(_line_buffered(cmd), cwd=cwd, stdout=out,
+                                           stderr=subprocess.STDOUT, start_new_session=True,
+                                           env=dict(os.environ, **(env or {})))
 
     def alive(self):
         return self.handle.poll() is None
@@ -84,21 +87,21 @@ class Proc:
         return self.handle.poll()
 
 
-def wait_for(procs, pattern, timeout=STARTUP_TIMEOUT):
-    """Wait until `pattern` shows up in any log, or a process dies, or timeout."""
+def wait_for(procs, pattern, timeout=STARTUP_TIMEOUT, files=()):
+    """Wait until `pattern` shows up in any tracked log, or a process dies, or timeout."""
+    paths = [proc.log for proc in procs] + [Path(path) for path in files]
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        for proc in procs:
-            if pattern in read(proc.log):
-                return True
+        if any(pattern in read(path) for path in paths):
+            return True
         if not all(proc.alive() for proc in procs):
             # One last read: the process may have logged its verdict before exiting.
-            return any(pattern in read(proc.log) for proc in procs)
+            return any(pattern in read(path) for path in paths)
         time.sleep(0.2)
-    return False
+    return any(pattern in read(path) for path in paths)
 
 
-def ue_command(args, cell, ports):
+def ue_command(args, three_quarter, ports):
     """Build the nrUE command line for the derived cell and the allocated ports."""
     ue_tx, ue_rx = args["ue_tx"], args["ue_rx"]
     cmd = [str(UE_BIN),
@@ -110,7 +113,7 @@ def ue_command(args, cell, ports):
            "--zmq.[0].tx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["ue_tx"]),
            "--zmq.[0].rx_channels", ",".join(f"tcp://127.0.0.1:{port}" for port in ports["gnb_tx"]),
            "--RUs.[0].nb_tx", str(ue_tx), "--RUs.[0].nb_rx", str(ue_rx)]
-    if cell["three_quarter"]:
+    if three_quarter:
         cmd.append("-E")
     if max(ue_tx, ue_rx) > 1:
         cmd += ["--ue-nb-ant-tx", str(ue_tx), "--ue-nb-ant-rx", str(ue_rx),
@@ -174,18 +177,21 @@ def _failure(text):
 
 def verdict(row, out_dir, started, stop_codes, derived, cell, run_spec, note=""):
     gnb_text = read(out_dir / "gnb.log") + read(out_dir / "gnb.stdout")
-    du_text = read(out_dir / "du.log")
-    cu_text = read(out_dir / "cu.log")
+    du_text = read(out_dir / "du.log") + read(out_dir / "du.stdout")
+    cu_text = read(out_dir / "cu.log") + read(out_dir / "cu.stdout")
     ue_text = read(out_dir / "ue.log")
     reached = milestones(gnb_text + du_text, cu_text, ue_text)
     checks = {"RRC setup": reached["RRC setup"], "RRC connected": reached["RRC connected"]}
-    fatal = _failure(gnb_text + du_text) or _failure(ue_text)
+    fatal = _failure(gnb_text + du_text + cu_text) or _failure(ue_text)
     if fatal:
         state = "FAIL"
         reason = fatal
     elif not started:
         state = "FAIL"
         reason = "the gNB did not activate a cell"
+    elif derived is None:
+        state = "FAIL"
+        reason = "could not parse cell parameters from gNB output"
     elif not all(code == 0 for code in stop_codes if code is not None):
         state = "FAIL"
         reason = f"unexpected exit codes {stop_codes}"
@@ -214,12 +220,12 @@ def run_cell(row, plan, out_dir, duration):
     try:
         started = wait_for(procs, "Cell pci=")
         if started:
-            wait_for(procs, "SSB derived parameters", timeout=10.0)
+            wait_for(procs, "SSB derived parameters", timeout=10.0, files=[out_dir / "gnb.log"])
             cells = derive.parse_cells(read(out_dir / "gnb.stdout"), read(out_dir / "gnb.log"))
             if cells:
                 cell = derive.complete(cells[0], plan["target"])
                 derived = derive.ue_args(cell)
-                ue = Proc(ue_command(derived, plan["target"], {"ue_tx": ue_tx, "gnb_tx": gnb_tx}),
+                ue = Proc(ue_command(derived, plan["three_quarter"], {"ue_tx": ue_tx, "gnb_tx": gnb_tx}),
                           out_dir, out_dir / "ue.log",
                           env={"LD_LIBRARY_PATH": str(UE_BIN.parent)})
                 procs.append(ue)
@@ -233,9 +239,10 @@ def run_cell(row, plan, out_dir, duration):
 
 def run_split(row, plan, out_dir, duration):
     """CU and DU as separate processes, F1 over loopback."""
-    ports = free_ports(2)
-    gnb_tx, ue_tx = [ports[0]], [ports[1]]
-    cu_config = next(config for name, config in plan["configs"].items() if name == "cu.yml")
+    ports = free_ports(plan["tx_antennas"] + plan["rx_antennas"])
+    gnb_tx = ports[:plan["tx_antennas"]]
+    ue_tx = ports[plan["tx_antennas"]:]
+    cu_config = copy.deepcopy(next(config for name, config in plan["configs"].items() if name == "cu.yml"))
     du_source = next(config for config in plan["configs"].values() if "cell_cfg" in config)
     # The CU owns the core interface, so the DU configuration carries no CU-CP section.
     du_config = derive.runnable_config(du_source, plan["srate"], gnb_tx, ue_tx, out_dir,
@@ -254,21 +261,22 @@ def run_split(row, plan, out_dir, duration):
     procs = [Proc([str(BUILD / "apps/cu/ocu"), "-c", "cu.yml"], out_dir, out_dir / "cu.stdout")]
     derived, cell, started = None, None, False
     try:
-        wait_for(procs, "F1", timeout=STARTUP_TIMEOUT)
-        procs.append(Proc([str(BUILD / "apps/du/odu"), "-c", "du.yml"], out_dir, out_dir / "du.stdout"))
-        started = wait_for(procs, "Cell pci=")
-        if started:
-            wait_for(procs, "SSB derived parameters", timeout=10.0)
-            cells = derive.parse_cells(read(out_dir / "du.stdout"), read(out_dir / "du.log"))
-            if cells:
-                cell = derive.complete(cells[0], plan["target"])
-                derived = derive.ue_args(cell)
-                procs.append(Proc(ue_command(derived, plan["target"], {"ue_tx": ue_tx, "gnb_tx": gnb_tx}),
-                                  out_dir, out_dir / "ue.log",
-                                  env={"LD_LIBRARY_PATH": str(UE_BIN.parent)}))
-                deadline = time.monotonic() + duration
-                while time.monotonic() < deadline and all(proc.alive() for proc in procs):
-                    time.sleep(0.2)
+        if wait_for(procs, "F1", timeout=STARTUP_TIMEOUT, files=[out_dir / "cu.log"]) and procs[0].alive():
+            procs.append(Proc([str(BUILD / "apps/du/odu"), "-c", "du.yml"], out_dir, out_dir / "du.stdout"))
+            started = wait_for(procs, "Cell pci=")
+            if started:
+                wait_for(procs, "SSB derived parameters", timeout=10.0, files=[out_dir / "du.log"])
+                cells = derive.parse_cells(read(out_dir / "du.stdout"), read(out_dir / "du.log"))
+                if cells:
+                    cell = derive.complete(cells[0], plan["target"])
+                    derived = derive.ue_args(cell)
+                    procs.append(Proc(ue_command(derived, plan["three_quarter"],
+                                                 {"ue_tx": ue_tx, "gnb_tx": gnb_tx}),
+                                      out_dir, out_dir / "ue.log",
+                                      env={"LD_LIBRARY_PATH": str(UE_BIN.parent)}))
+                    deadline = time.monotonic() + duration
+                    while time.monotonic() < deadline and all(proc.alive() for proc in procs):
+                        time.sleep(0.2)
     finally:
         stop_codes = [proc.stop() for proc in reversed(procs)]
     return verdict(row, out_dir, started, stop_codes, derived, cell, spec(plan))
@@ -297,12 +305,13 @@ def report(verdicts, out_dir):
     summary = {}
     for item in verdicts:
         summary[item["state"]] = summary.get(item["state"], 0) + 1
+    summary_lines = [f"{item['state']} {item['case']}: {item['reason'] or item['note']}"
+                     for item in verdicts]
+    totals = "Totals: " + ", ".join(f"{key} {value}" for key, value in sorted(summary.items()))
     text = ["# Configuration matrix: full-cell configurations of the OCUDU snapshot", ""]
-    text += [f"{item['state']}: {item['reason'] or item['note']}" for item in verdicts]
-    text += ["", f"Totals: " + ", ".join(f"{key} {value}" for key, value in sorted(summary.items())), ""]
-    text += lines
+    text += summary_lines + ["", totals, ""] + lines
     (out_dir / "matrix.md").write_text("\n".join(text) + "\n")
-    return text[:len(verdicts)] + ["", "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(summary.items()))]
+    return summary_lines + ["", totals]
 
 
 def main():
@@ -320,7 +329,7 @@ def main():
     rows = cases.inventory()
     if opts.list:
         for row in rows:
-            print(f"{row['kind']:6s} {row['name']:26s} {row['files'][0]:42s} {row['note']}")
+            print(f"{row['kind']:6s} {row['name']:26s} {', '.join(row['files']):42s} {row['note']}")
         return 0
     if opts.kind:
         rows = [row for row in rows if row["kind"] == opts.kind]
@@ -348,9 +357,7 @@ def main():
             print(f"== {row['name']} ({', '.join(row['files'])})", flush=True)
             out_dir = opts.out / row["name"]
             if out_dir.exists():
-                for path in sorted(out_dir.rglob("*"), reverse=True):
-                    path.unlink() if path.is_file() else path.rmdir()
-                out_dir.rmdir()
+                shutil.rmtree(out_dir)
             item = run_case(row, out_dir, opts.duration)
             (out_dir / "verdict.json").write_text(json.dumps(item, indent=2) + "\n")
             verdicts.append(item)

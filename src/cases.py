@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 """Case inventory: the gNB configurations shipped by the OCUDU snapshot.
 
-Only the configurations that describe a whole cell are run, plus the two
-multi-process examples (CU/DU split and XnAP). Every other file in the upstream
-`configs/` directory is listed as skipped together with the reason, so the report
-always accounts for the complete library.
+Only the configurations that describe a whole cell are run, plus the CU/DU
+split example. Every other file in the upstream `configs/` directory is listed
+as skipped together with the reason, so the report always accounts for the
+complete library.
 """
 
 from pathlib import Path
@@ -81,7 +81,7 @@ def inventory():
         rows.append({"name": name, "kind": "cell", "files": [config], "note": note})
         covered.add(config)
     for name, configs, note in MULTI_CASES:
-        rows.append({"name": name, "kind": "split" if name == "cu_du_split" else "xnap",
+        rows.append({"name": name, "kind": "split",
                      "files": list(configs), "note": note})
         covered.update(configs)
     for path in sorted(CONFIGS.glob("*.yml")):
@@ -126,7 +126,10 @@ def plan(case):
         prb = derive.prb_count(scs, bandwidth)
         if prb is None:
             continue
-        rate = derive.choose_rate(scs // 15 - 1, prb)
+        mu = derive.numerology(scs)
+        if mu is None:
+            continue
+        rate = derive.choose_rate(mu, prb)
         if rate is None:
             continue
         supported.append({**cell, "prb": prb, "srate": rate[0], "three_quarter": rate[1]})

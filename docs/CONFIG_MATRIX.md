@@ -9,7 +9,7 @@ run in this harness: `gnb_ru_picocom_scb_tdd_n78_20mhz.yml` does not pass the OC
 validator on its own, and `xnap.yml` binds subnets this host does not carry and needs a second
 gNB. They stay in the inventory with that reason instead of appearing as failures.
 
-As in the earlier stages, the two upstream trees stay unreadable to this repository: the
+As in the earlier stages, the two upstream trees stay read-only to this repository: the
 snapshots are verified by digest and the case configurations are generated into
 `results/matrix/<case>/`, never into the snapshots. `make check` therefore still passes
 after a matrix run.
@@ -45,7 +45,7 @@ python3 src/matrix.py --list
 5. **Start the gNB, then read what it announces.** The gNB prints its own view of the cell —
    bandwidth, antenna count, centre frequency, PRB count, SCS, `offsetToPointA` and `k_SSB` —
    and the UE command line is derived from that output:
-   `-r <PRB> --numerology <SCS/15-1> --band <n> -C <dl_freq> --ssb <12*offsetToPointA + k_SSB>`
+   `-r <PRB> --numerology <mu> --band <n> -C <dl_freq> --ssb <(12*offsetToPointA + k_SSB) / (scs/15)>`
    plus `--ue-nb-ant-tx/--ue-nb-ant-rx` and the matching `uecap_ports<N>.xml` above 1T1R.
 6. **Judge by what both sides report.** PASS needs the gNB's RRC setup and the UE's
    `NR_RRC_CONNECTED`. Anything else keeps the milestone reached, so a failure says where the
@@ -96,7 +96,7 @@ Totals: PASS 5, INCOMPLETE 3, FAIL 1, SKIP 29.
 ```bash
 make check                 # snapshots still match versions.yaml
 make build JOBS=14         # gnb plus ocu/odu for the split case
-make matrix DURATION=12    # all 11 runnable cases, then the skip ledger
+make matrix DURATION=12    # all 9 runnable cases, then the skip ledger
 make matrix CASES=n3_20mhz_fdd_n310 DURATION=20
 make matrix KIND=cell
 ```

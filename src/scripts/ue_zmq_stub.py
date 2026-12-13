@@ -71,18 +71,27 @@ class Stats:
 def dl_thread(ctx, addr, stats, stop, dump_path):
     sock = ctx.socket(zmq.REQ)
     sock.setsockopt(zmq.LINGER, 0)
+    sock.setsockopt(zmq.SNDTIMEO, 500)
     sock.connect(addr)
     dump = open(dump_path, "wb") if dump_path else None
     print(f"[stub] DL: connected to gNB TX (REP) at {addr}", flush=True)
     try:
         while not stop.is_set():
-            sock.send(b"\x00")
+            try:
+                sock.send(b"\x00")
+            except zmq.Again:
+                continue
+            except zmq.ZMQError:
+                break
             # REQ must finish this receive before sending the next request.
             while not stop.is_set() and not sock.poll(500, zmq.POLLIN):
                 pass
             if stop.is_set():
                 break
-            buf = sock.recv()
+            try:
+                buf = sock.recv()
+            except zmq.ZMQError:
+                break
             n = len(buf) // CF_T_BYTES
             if n == 0:
                 continue
@@ -102,13 +111,22 @@ def ul_thread(ctx, addr, stats, stop, block, noise_amp):
     sock = ctx.socket(zmq.REP)
     sock.setsockopt(zmq.LINGER, 0)
     sock.setsockopt(zmq.RCVTIMEO, 500)
+    sock.setsockopt(zmq.SNDTIMEO, 500)
     sock.bind(addr)
     print(f"[stub] UL: bound gNB RX (REQ) peer at {addr}", flush=True)
 
+    payload_bytes = CF_T_BYTES * block
     if noise_amp > 0.0:
-        payload = array.array("f", (random.gauss(0.0, noise_amp) for _ in range(2 * block))).tobytes()
+        # Pre-generate a larger pool and slice at random sample offsets so UL noise
+        # is fast without repeating the exact same vector every slot.
+        pool_samples = max(block * 8, 65536)
+        pool = memoryview(
+            array.array("f", (random.gauss(0.0, noise_amp) for _ in range(2 * pool_samples))).tobytes()
+        )
+        max_offset = pool_samples - block
     else:
-        payload = bytes(CF_T_BYTES * block)
+        pool = None
+        zeros = bytes(payload_bytes)
     try:
         while not stop.is_set():
             try:
@@ -117,7 +135,17 @@ def ul_thread(ctx, addr, stats, stop, block, noise_amp):
                 continue
             except zmq.ZMQError:
                 break
-            sock.send(payload)
+            if pool is not None:
+                start = random.randint(0, max_offset) * CF_T_BYTES
+                payload = pool[start:start + payload_bytes]
+            else:
+                payload = zeros
+            try:
+                sock.send(payload)
+            except zmq.Again:
+                continue
+            except zmq.ZMQError:
+                break
             stats.on_ul(block)
     finally:
         sock.close()
@@ -175,7 +203,7 @@ def main():
         stop.set()
     for t in threads:
         t.join(timeout=1.0)
-    ctx.term()
+    ctx.destroy(linger=0)
     d = stats.snapshot()
     print(f"[stub] total: DL {d[1]} samples / {d[0]} blocks, UL {d[5]} samples", flush=True)
     return int(failed)

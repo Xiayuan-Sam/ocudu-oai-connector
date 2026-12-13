@@ -58,6 +58,11 @@ def prb_count(scs_khz, bandwidth_mhz):
     return PRB_TABLE.get((scs_khz, bandwidth_mhz))
 
 
+def numerology(scs_khz):
+    """Return 3GPP numerology mu for a subcarrier spacing in kHz, or None."""
+    return {15: 0, 30: 1, 60: 2, 120: 3, 240: 4}.get(scs_khz)
+
+
 def choose_rate(numerology, prb, prefer_three_quarter=False, max_rate=MAX_RATE):
     """Return (srate in MHz, three_quarter flag) or None when OAI cannot run the PRB."""
     entry = RATES.get((numerology, prb))
@@ -142,7 +147,9 @@ def arfcn_to_hz(arfcn):
     """NR-ARFCN to centre frequency, TS 38.104 Table 5.4.2.1-1."""
     if arfcn < 600000:
         return int(round(arfcn * 5e3))
-    return int(round(3e9 + (arfcn - 600000) * 15e3))
+    if arfcn < 2016667:
+        return int(round(3e9 + (arfcn - 600000) * 15e3))
+    return int(round(24.25e9 + (arfcn - 2016667) * 60e3))
 
 
 def _collect(text, pattern):
@@ -198,7 +205,7 @@ def ue_args(cell):
     step = max(1, scs // 15)
     ssb = (12 * cell.get("offset_to_point_a", 0) + cell.get("k_ssb", 0)) // step
     return {
-        "numerology": scs // 15 - 1,
+        "numerology": numerology(scs),
         "prb": cell["prb"],
         "band": cell["band"],
         "dl_freq_hz": cell["dl_freq_hz"],

@@ -30,6 +30,6 @@ same branch does not.
 
 ## Staging
 
-`make check` computes both digests in a temporary directory and exits without touching `build/`. `make build` then copies each snapshot into `build/<name>-src`, preserving symlinks, and hands those paths to CMake. The snapshot directories themselves are never modified.
+`make check` verifies both snapshot paths and digests in place without touching `build/`. `make build` then copies each snapshot into `build/<name>-src`, preserving symlinks, and hands those paths to CMake. The snapshot directories themselves are never modified.
 
 Copies are installed only after both snapshots verified, and unchanged files keep their previous timestamps so that Ninja can reuse objects across builds. A digest mismatch aborts the build before anything is staged, which is why a modified input fails with `source hash mismatch` rather than a compiler error.

@@ -44,14 +44,23 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside snapshot"):
             prepare.digest(self.upstream)
 
+    def test_check_mode_verifies_without_copying(self):
+        prepare.assemble("oai", self.entry)
+        self.assertFalse((self.root / "stage").exists())
+
+    def test_install_preserves_timestamps_for_unchanged_files(self):
+        target = self.root / "build/oai-src"
+        prepare.assemble("oai", self.entry, self.root / "stage1")
+        prepare.install(self.root / "stage1", target)
+        orig_mtime = (target / "original").stat().st_mtime_ns
+        prepare.assemble("oai", self.entry, self.root / "stage2")
+        prepare.install(self.root / "stage2", target)
+        self.assertEqual((target / "original").stat().st_mtime_ns, orig_mtime)
+
     def test_missing_snapshot_rejected(self):
         self.upstream.rename(self.upstream.with_name("moved"))
         with self.assertRaisesRegex(ValueError, "missing or invalid snapshot"):
             prepare.assemble("oai", self.entry, self.root / "copy")
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class CoreProfileTests(unittest.TestCase):
@@ -107,3 +116,7 @@ class CoreProfileTests(unittest.TestCase):
         self.assertEqual(self.uicc("key").lower(), key.lower())
         self.assertEqual(self.uicc("opc").lower(), opc.lower())
         self.assertEqual(self.uicc("amf").lower(), amf.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()

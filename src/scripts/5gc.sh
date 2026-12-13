@@ -25,6 +25,7 @@ CORE_IMAGE="${CORE_IMAGE:-open5gs-docker}"
 CORE_CONTAINER="${CORE_CONTAINER:-open5gs_5gc}"
 CORE_NETWORK="${CORE_NETWORK:-open5gsnet}"
 CORE_SUBNET="${CORE_SUBNET:-10.53.1.0/24}"
+CORE_GW="${CORE_GW:-${CORE_SUBNET%.*}.1}"
 CORE_IP="${CORE_IP:-10.53.1.2}"
 UE_IP_BASE="${UE_IP_BASE:-10.45.0}"
 CORE_VOLUME="${CORE_VOLUME:-open5gs-db}"
@@ -50,8 +51,8 @@ ensure_network() {
   if docker network inspect "$CORE_NETWORK" >/dev/null 2>&1; then
     return
   fi
-  echo "creating docker network $CORE_NETWORK ($CORE_SUBNET)"
-  docker network create --subnet="$CORE_SUBNET" "$CORE_NETWORK" >/dev/null
+  echo "creating docker network $CORE_NETWORK ($CORE_SUBNET, gw $CORE_GW)"
+  docker network create --subnet="$CORE_SUBNET" --gateway="$CORE_GW" "$CORE_NETWORK" >/dev/null
 }
 
 ensure_image() {
@@ -64,8 +65,13 @@ ensure_image() {
 }
 
 wait_ready() {
-  local i
+  local i state
   for i in $(seq 1 "${CORE_WAIT_SECONDS:-90}"); do
+    state="$(container_state)"
+    if [[ "$state" != "running" ]]; then
+      docker logs --tail 30 "$CORE_CONTAINER" >&2 || true
+      die "5GC container $CORE_CONTAINER is $state instead of running"
+    fi
     if docker exec "$CORE_CONTAINER" ip -br addr show ogstun 2>/dev/null | grep -q "$UE_GW/"; then
       # AMF listens on SCTP 38412; only check when ss is available in the image.
       if ! docker exec "$CORE_CONTAINER" sh -c 'command -v ss >/dev/null' 2>/dev/null ||
@@ -81,9 +87,18 @@ wait_ready() {
 }
 
 cmd_up() {
+  local rebuild=""
+  if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--rebuild" ) ]]; then
+    die "usage: $0 up [--rebuild]"
+  fi
+  rebuild="${1:-}"
   need_docker
   ensure_network
-  ensure_image "${1:-}"
+  ensure_image "$rebuild"
+  if [[ "$rebuild" == "--rebuild" && "$(container_state)" != "absent" ]]; then
+    docker rm -f "$CORE_CONTAINER" >/dev/null
+    echo "removed $CORE_CONTAINER to recreate from rebuilt image"
+  fi
   case "$(container_state)" in
     running) echo "container $CORE_CONTAINER already running" ;;
     exited|created) docker start "$CORE_CONTAINER" >/dev/null; echo "started $CORE_CONTAINER" ;;
@@ -106,6 +121,9 @@ cmd_up() {
 }
 
 cmd_down() {
+  if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--purge" ) ]]; then
+    die "usage: $0 down [--purge]"
+  fi
   need_docker
   case "$(container_state)" in
     running|paused|created|exited) docker rm -f "$CORE_CONTAINER" >/dev/null; echo "removed $CORE_CONTAINER" ;;
@@ -137,8 +155,8 @@ cmd_logs() {
 }
 
 case "${1:-}" in
-  up) shift; cmd_up "${1:-}" ;;
-  down) shift; cmd_down "${1:-}" ;;
+  up) shift; cmd_up "$@" ;;
+  down) shift; cmd_down "$@" ;;
   status) cmd_status ;;
   logs) cmd_logs ;;
   *) echo "usage: $0 {up [--rebuild]|down [--purge]|status|logs}" >&2; exit 2 ;;

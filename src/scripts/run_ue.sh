@@ -14,7 +14,7 @@ UE_BIN="${UE_BIN:-$HERE/../../build/oai/nr-uesoftmodem}"
 UE_CONF="${UE_CONF:-$HERE/../configs/ue_zmq.conf}"
 
 DL_FREQ_HZ="${DL_FREQ_HZ:-3489420000}"   # cell_cfg.dl_arfcn = 632628
-SSB_SC="${SSB_SC:-0}"                   # OAI --ssb = SSB first subcarrier = 12*offsetToPointA + k_SSB
+SSB_SC="${SSB_SC:-0}"                   # OAI --ssb = SSB first subcarrier in common_scs = (12*offsetToPointA + k_SSB) / (scs/15)
                                        # (OCUDU cell: offsetToPointA=0, k_SSB=0 -> 0)
 NB_TX="${NB_TX:-1}"
 NB_RX="${NB_RX:-1}"

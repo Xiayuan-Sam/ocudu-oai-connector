@@ -25,7 +25,7 @@ Ubuntu 26.04.1, GCC 15.2, CMake 4.2.3, Ninja 1.13.2, asn1c 0.9.29, mbedTLS 3.6.5
 | RRC setup | passed | gNB `"RRC Setup Procedure" finished successfully`, UE `State = NR_RRC_CONNECTED` |
 | Release | passed | gNB `DCCH DL rrcRelease`, UE `Received RRCRelease`, `"UE Removal Routine" finished successfully` |
 | Process handling | passed | exit codes `[0, 0]`, no forced kill, 5.2 s to stop both sides |
-| Offline tests | passed | `make unit`: 4 tests |
+| Offline tests | passed | `make unit` (snapshot workflow, core profile, and matrix/link derivation) |
 
 Uplink transport blocks seen on the shared channel: 11, 201 and 544 bytes, all with `crc=OK`; the 544-byte one is the dedicated allocation used after RRC setup.
 
@@ -51,8 +51,8 @@ The two profiles stay separate on purpose: the base config keeps `no_core: true`
 ## Configuration matrix
 
 The third milestone runs every whole-cell configuration of the OCUDU snapshot, not just the
-n78 cell: n3 and n28 FDD, n78 at 10, 20 and 100 MHz, 1T1R, 2T2R, 4T4R, 4T2R, a CU/DU split
-over F1 and the XnAP example. The measured run is in
+n78 cell: n3 and n28 FDD, n78 at 10, 20 and 100 MHz, 1T1R, 2T2R, 4T4R, 4T2R, and a CU/DU split
+over F1 (with non-runnable files such as the XnAP example accounted for in the skip ledger). The measured run is in
 [validation/config-matrix.json](validation/config-matrix.json) and the method, the result table
 and the analysis of every failure are in [CONFIG_MATRIX.md](CONFIG_MATRIX.md).
 
