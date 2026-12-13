@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Open-MPI
 .DEFAULT_GOAL := check
 .NOTPARALLEL:
-.PHONY: check prepare build run core-up core-down test-core matrix matrix-core ssb ssb-core ssb-list pdcch pdcch-core pdcch-list pdsch pdsch-core pdsch-list pusch pusch-core pusch-list pucch pucch-core pucch-list prach prach-core prach-list csirs csirs-core csirs-list unit clean
+.PHONY: check prepare build run core-up core-down test-core matrix matrix-core ssb ssb-core ssb-list pdcch pdcch-core pdcch-list pdsch pdsch-core pdsch-list pusch pusch-core pusch-list pucch pucch-core pucch-list prach prach-core prach-list csirs csirs-core csirs-list srs srs-core srs-list unit clean
 DURATION ?= 10
 JOBS ?= 6
 CASES ?=
@@ -75,6 +75,12 @@ csirs:
 	$(RUN) src/csirs_suite.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
 csirs-core:
 	$(RUN) src/csirs_suite.py --core $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
+srs-list:
+	python3 src/srs_suite.py --list
+srs:
+	$(RUN) src/srs_suite.py $(if $(CORE),--core) $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
+srs-core:
+	$(RUN) src/srs_suite.py --core $(if $(CASES),--cases $(CASES)) $(if $(DIMENSION),--dimension $(DIMENSION))
 unit:
 	python3 -m unittest discover -s src/tests -v
 clean:

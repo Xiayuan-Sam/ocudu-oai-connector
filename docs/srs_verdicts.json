@@ -1,0 +1,4626 @@
+{
+  "cases": [
+    {
+      "case": "srs_disabled_baseline",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Baseline n78 20 MHz 30 kHz TDD with SRS disabled",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          3984,
+          0
+        ],
+        "ue_ul_rounds": [
+          1316,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 7.862,
+            "avg": 14.289,
+            "max": 18.591
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.96,
+          "dl_bytes": 8781824,
+          "dl_mbps": 35.11
+        },
+        "ok": true
+      },
+      "dimension": "baseline",
+      "spec_ref": "TS 38.331 SRS-Config default (type_enabled=disabled, no active SRS transmission)"
+    },
+    {
+      "case": "srs_periodic_baseline",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD periodic SRS baseline (comb2, 1 sym, max_sym=2, 40 ms, auto c_srs=48 RB)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4317,
+          0
+        ],
+        "ue_ul_rounds": [
+          1407,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 12.804,
+            "avg": 18.285,
+            "max": 24.527
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.984,
+          "dl_bytes": 10354688,
+          "dl_mbps": 41.411
+        },
+        "ok": true
+      },
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4 / TS 38.214 \u00a76.2.1 (periodic SRS, 1 sym, comb2, 40 ms, TDD 30 kHz)"
+    },
+    {
+      "case": "srs_periodic_fdd_15k",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 20 MHz 15 kHz FDD periodic SRS (comb2, 1 sym, 40 ms)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          3022,
+          0
+        ],
+        "ue_ul_rounds": [
+          1362,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.947,
+            "avg": 19.293,
+            "max": 22.564
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8650752,
+          "ul_mbps": 32.711,
+          "dl_bytes": 13238272,
+          "dl_mbps": 52.927
+        },
+        "ok": true
+      },
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4 (periodic SRS on 15 kHz FDD)"
+    },
+    {
+      "case": "srs_aperiodic_tdd_30k",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD aperiodic SRS (prohibit time 40 ms, trigger=1, slot_offset=7)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4370,
+          0
+        ],
+        "ue_ul_rounds": [
+          1401,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.788,
+            "avg": 16.662,
+            "max": 19.057
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.252,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.883
+        },
+        "ok": true
+      },
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.214 \u00a76.2.1 (aperiodic SRS triggered via DCI SRS request, TDD 30 kHz)"
+    },
+    {
+      "case": "srs_aperiodic_fdd_15k",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 20 MHz 15 kHz FDD aperiodic SRS (prohibit time 40 ms)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          3166,
+          0
+        ],
+        "ue_ul_rounds": [
+          1348,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.506,
+            "avg": 16.899,
+            "max": 18.755
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 9306112,
+          "ul_mbps": 34.619,
+          "dl_bytes": 14286848,
+          "dl_mbps": 57.137
+        },
+        "ok": true
+      },
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.214 \u00a76.2.1 (aperiodic SRS triggered via DCI SRS request, FDD 15 kHz)"
+    },
+    {
+      "case": "srs_aperiodic_20ms_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD aperiodic SRS with minimum 20 ms prohibit time",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4486,
+          0
+        ],
+        "ue_ul_rounds": [
+          1423,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 12.83,
+            "avg": 14.806,
+            "max": 16.977
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4325376,
+          "ul_mbps": 16.122,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.879
+        },
+        "ok": true
+      },
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.214 \u00a76.2.1 (aperiodic SRS with minimum 20 ms prohibit time)"
+    },
+    {
+      "case": "srs_comb4_periodic_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD periodic SRS with transmission comb n4 (12 cyclic shifts)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4591,
+          0
+        ],
+        "ue_ul_rounds": [
+          1561,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 8.257,
+            "avg": 14.997,
+            "max": 20.489
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4456448,
+          "ul_mbps": 16.024,
+          "dl_bytes": 10878976,
+          "dl_mbps": 43.509
+        },
+        "ok": true
+      },
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (transmissionComb = n4 periodic SRS on TDD 30 kHz)"
+    },
+    {
+      "case": "srs_comb4_periodic_fdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 15 kHz FDD periodic SRS with transmission comb n4",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2868,
+          0
+        ],
+        "ue_ul_rounds": [
+          1350,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.211,
+            "avg": 18.43,
+            "max": 24.955
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8519680,
+          "ul_mbps": 31.978,
+          "dl_bytes": 12058624,
+          "dl_mbps": 48.21
+        },
+        "ok": true
+      },
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (transmissionComb = n4 periodic SRS on FDD 15 kHz)"
+    },
+    {
+      "case": "srs_comb4_aperiodic_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD aperiodic SRS with transmission comb n4",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4224,
+          0
+        ],
+        "ue_ul_rounds": [
+          1338,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 11.013,
+            "avg": 14.714,
+            "max": 17.884
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.389,
+          "dl_bytes": 9568256,
+          "dl_mbps": 38.263
+        },
+        "ok": true
+      },
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (transmissionComb = n4 aperiodic SRS on TDD 30 kHz)"
+    },
+    {
+      "case": "srs_comb4_2sym_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 30 kHz TDD periodic SRS comb n4 with 2 symbols per resource (symbols 12..13)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4492,
+          0
+        ],
+        "ue_ul_rounds": [
+          1465,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 17.476,
+            "avg": 18.704,
+            "max": 19.835
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.184,
+          "dl_bytes": 10878976,
+          "dl_mbps": 43.499
+        },
+        "ok": true
+      },
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (transmissionComb = n4 with 2 OFDM symbols)"
+    },
+    {
+      "case": "srs_1sym_max1_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS occupying only the last symbol (symbol 13, max_nof_sym_per_slot=1)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4458,
+          0
+        ],
+        "ue_ul_rounds": [
+          1426,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 18.205,
+            "avg": 19.706,
+            "max": 21.912
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.186,
+          "dl_bytes": 10878976,
+          "dl_mbps": 43.5
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (1 SRS symbol at symbol 13, max_nof_sym_per_slot=1)"
+    },
+    {
+      "case": "srs_2sym_max2_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic 2-symbol SRS resource (nof_sym_per_resource=2, max_nof_sym_per_slot=2)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4586,
+          0
+        ],
+        "ue_ul_rounds": [
+          1471,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 18.109,
+            "avg": 20.363,
+            "max": 22.274
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.659,
+          "dl_bytes": 11141120,
+          "dl_mbps": 44.56
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (2-symbol SRS resource at symbols 12..13)"
+    },
+    {
+      "case": "srs_4sym_max4_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic 4-symbol SRS resource (nof_sym_per_resource=4, max_nof_sym_per_slot=4)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4597,
+          0
+        ],
+        "ue_ul_rounds": [
+          1377,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 19.581,
+            "avg": 20.819,
+            "max": 21.696
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.547,
+          "dl_bytes": 11403264,
+          "dl_mbps": 45.603
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (4-symbol SRS resource at symbols 10..13)"
+    },
+    {
+      "case": "srs_1sym_max6_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic 1-symbol SRS with max 6 symbols reserved per UL slot (symbols 8..13)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4108,
+          0
+        ],
+        "ue_ul_rounds": [
+          1426,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 16.413,
+            "avg": 22.24,
+            "max": 28.503
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4587520,
+          "ul_mbps": 16.697,
+          "dl_bytes": 9699328,
+          "dl_mbps": 38.78
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (max 6-symbol SRS region at slot end, PUCCH/PUSCH shortened to 8 sym)"
+    },
+    {
+      "case": "srs_2sym_aperiodic_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Aperiodic 2-symbol SRS resource (nof_sym_per_resource=2, max_nof_sym_per_slot=2)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4340,
+          0
+        ],
+        "ue_ul_rounds": [
+          1350,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 13.129,
+            "avg": 16.089,
+            "max": 20.699
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.14,
+          "dl_bytes": 9830400,
+          "dl_mbps": 39.297
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (aperiodic 2-symbol SRS resource)"
+    },
+    {
+      "case": "srs_4sym_periodic_fdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 15 kHz FDD periodic 4-symbol SRS resource (symbols 10..13)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2873,
+          0
+        ],
+        "ue_ul_rounds": [
+          1312,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 19.179,
+            "avg": 22.153,
+            "max": 23.98
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8781824,
+          "ul_mbps": 33.111,
+          "dl_bytes": 13631488,
+          "dl_mbps": 54.52
+        },
+        "ok": true
+      },
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.1 (4-symbol periodic SRS on 15 kHz FDD)"
+    },
+    {
+      "case": "srs_period_5ms_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Fast periodic SRS period_ms=5.0 (10 slots at 30 kHz TDD)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4394,
+          0
+        ],
+        "ue_ul_rounds": [
+          1730,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 11.128,
+            "avg": 20.625,
+            "max": 32.34
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 3670016,
+          "ul_mbps": 12.913,
+          "dl_bytes": 10747904,
+          "dl_mbps": 42.978
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl10 / 5 ms at 30 kHz TDD = 1 TDD period)"
+    },
+    {
+      "case": "srs_period_10ms_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS period_ms=10.0 (20 slots at 30 kHz TDD)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4116,
+          0
+        ],
+        "ue_ul_rounds": [
+          1490,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 23.906,
+            "avg": 25.831,
+            "max": 28.127
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.164,
+          "dl_bytes": 10092544,
+          "dl_mbps": 40.36
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl20 / 10 ms at 30 kHz TDD)"
+    },
+    {
+      "case": "srs_period_80ms_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS period_ms=80.0 (160 slots at 30 kHz TDD)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4472,
+          0
+        ],
+        "ue_ul_rounds": [
+          1392,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 11.822,
+            "avg": 17.734,
+            "max": 23.408
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.527,
+          "dl_bytes": 10747904,
+          "dl_mbps": 42.974
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl160 / 80 ms at 30 kHz TDD)"
+    },
+    {
+      "case": "srs_period_320ms_tdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Sparse periodic SRS period_ms=320.0 (640 slots at 30 kHz TDD)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4737,
+          0
+        ],
+        "ue_ul_rounds": [
+          1373,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 12.705,
+            "avg": 18.295,
+            "max": 25.147
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.341,
+          "dl_bytes": 11272192,
+          "dl_mbps": 45.072
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl640 / 320 ms at 30 kHz TDD)"
+    },
+    {
+      "case": "srs_period_2ms_fdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Very fast FDD periodic SRS period_ms=2.0 (every 2 slots at 15 kHz)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          3200,
+          0
+        ],
+        "ue_ul_rounds": [
+          1668,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 19.913,
+            "avg": 25.623,
+            "max": 35.421
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 6291456,
+          "ul_mbps": 23.495,
+          "dl_bytes": 13369344,
+          "dl_mbps": 53.457
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl2 / 2 ms at 15 kHz FDD)"
+    },
+    {
+      "case": "srs_period_160ms_fdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Long FDD periodic SRS period_ms=160.0 (160 slots at 15 kHz)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2814,
+          0
+        ],
+        "ue_ul_rounds": [
+          1301,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.239,
+            "avg": 16.578,
+            "max": 17.918
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8912896,
+          "ul_mbps": 33.246,
+          "dl_bytes": 12320768,
+          "dl_mbps": 49.259
+        },
+        "ok": true
+      },
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (sl160 / 160 ms at 15 kHz FDD)"
+    },
+    {
+      "case": "srs_csrs_0_4rb",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Narrowest 4-PRB SRS bandwidth (c_srs=0, freq_domain_shift=0)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4571,
+          0
+        ],
+        "ue_ul_rounds": [
+          1360,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 13.812,
+            "avg": 20.469,
+            "max": 28.44
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.272,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.453
+        },
+        "ok": true
+      },
+      "dimension": "bw_and_shift",
+      "spec_ref": "TS 38.211 Table 6.4.1.4.3-1 (C_SRS=0 -> m_SRS,0=4 PRBs, shift=0)"
+    },
+    {
+      "case": "srs_csrs_4_16rb_shift16",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Mid-BWP 16-PRB SRS (c_srs=4, freq_domain_shift=16 -> PRBs [16..32))",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4431,
+          0
+        ],
+        "ue_ul_rounds": [
+          1466,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 20.138,
+            "avg": 22.486,
+            "max": 24.797
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4456448,
+          "ul_mbps": 16.051,
+          "dl_bytes": 9961472,
+          "dl_mbps": 39.839
+        },
+        "ok": true
+      },
+      "dimension": "bw_and_shift",
+      "spec_ref": "TS 38.211 Table 6.4.1.4.3-1 (C_SRS=4 -> m_SRS,0=16 PRBs, freq_domain_shift=16)"
+    },
+    {
+      "case": "srs_csrs_8_28rb_shift10",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "28-PRB SRS shifted inward (c_srs=8, freq_domain_shift=10 -> PRBs [10..38))",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4140,
+          0
+        ],
+        "ue_ul_rounds": [
+          1367,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 16.541,
+            "avg": 21.64,
+            "max": 29.254
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.498,
+          "dl_bytes": 9568256,
+          "dl_mbps": 38.269
+        },
+        "ok": true
+      },
+      "dimension": "bw_and_shift",
+      "spec_ref": "TS 38.211 Table 6.4.1.4.3-1 (C_SRS=8 -> m_SRS,0=28 PRBs, freq_domain_shift=10)"
+    },
+    {
+      "case": "srs_csrs_12_48rb_shift2",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Near-full-BWP 48-PRB SRS shifted +2 PRBs (c_srs=12, freq_domain_shift=2 -> PRBs [2..50))",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4288,
+          0
+        ],
+        "ue_ul_rounds": [
+          1391,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 10.456,
+            "avg": 12.427,
+            "max": 14.379
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.086,
+          "dl_bytes": 10354688,
+          "dl_mbps": 41.403
+        },
+        "ok": true
+      },
+      "dimension": "bw_and_shift",
+      "spec_ref": "TS 38.211 Table 6.4.1.4.3-1 (C_SRS=12 -> m_SRS,0=48 PRBs, freq_domain_shift=2)"
+    },
+    {
+      "case": "srs_csrs_23_96rb_fdd",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Wide 96-PRB SRS on n3 20 MHz 15 kHz FDD (c_srs=23, freq_domain_shift=5 -> PRBs [5..101))",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          3047,
+          0
+        ],
+        "ue_ul_rounds": [
+          1326,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 16.548,
+            "avg": 19.096,
+            "max": 23.298
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8650752,
+          "ul_mbps": 32.553,
+          "dl_bytes": 13762560,
+          "dl_mbps": 55.045
+        },
+        "ok": true
+      },
+      "dimension": "bw_and_shift",
+      "spec_ref": "TS 38.211 Table 6.4.1.4.3-1 (C_SRS=23 -> m_SRS,0=96 PRBs on 106-PRB FDD BWP)"
+    },
+    {
+      "case": "srs_2port_comb2_periodic",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 2T2R TDD periodic 2-port SRS with comb n2",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2832,
+          0
+        ],
+        "ue_ul_rounds": [
+          824,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 31.333,
+            "avg": 34.365,
+            "max": 40.172
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 5636096,
+          "ul_mbps": 21.376,
+          "dl_bytes": 17563648,
+          "dl_mbps": 70.245
+        },
+        "ok": true
+      },
+      "dimension": "multi_port",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (2-port periodic SRS, comb2, orthogonal cyclic shifts)"
+    },
+    {
+      "case": "srs_2port_comb4_periodic",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 2T2R TDD periodic 2-port SRS with comb n4",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2438,
+          0
+        ],
+        "ue_ul_rounds": [
+          871,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 21.485,
+            "avg": 24.796,
+            "max": 29.678
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 6029312,
+          "ul_mbps": 22.835,
+          "dl_bytes": 14548992,
+          "dl_mbps": 58.184
+        },
+        "ok": true
+      },
+      "dimension": "multi_port",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (2-port periodic SRS, comb4, orthogonal cyclic shifts)"
+    },
+    {
+      "case": "srs_2port_comb2_aperiodic",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 2T2R TDD aperiodic 2-port SRS with comb n2",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2828,
+          0
+        ],
+        "ue_ul_rounds": [
+          903,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 21.454,
+            "avg": 24.879,
+            "max": 29.11
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 6684672,
+          "ul_mbps": 24.711,
+          "dl_bytes": 16384000,
+          "dl_mbps": 65.502
+        },
+        "ok": true
+      },
+      "dimension": "multi_port",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 / TS 38.214 \u00a76.2.1 (2-port aperiodic SRS, comb2)"
+    },
+    {
+      "case": "srs_2port_2sym_periodic",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 2T2R TDD periodic 2-port 2-symbol SRS (symbols 12..13)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2605,
+          0
+        ],
+        "ue_ul_rounds": [
+          892,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 23.654,
+            "avg": 28.408,
+            "max": 32.199
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 6291456,
+          "ul_mbps": 23.405,
+          "dl_bytes": 15597568,
+          "dl_mbps": 62.363
+        },
+        "ok": true
+      },
+      "dimension": "multi_port",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (2-port periodic 2-symbol SRS)"
+    },
+    {
+      "case": "srs_cs_reuse_4_comb2",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS comb n2 with cyclic_shift_reuse=4",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4368,
+          0
+        ],
+        "ue_ul_rounds": [
+          1512,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 15.92,
+            "avg": 19.305,
+            "max": 22.45
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4587520,
+          "ul_mbps": 16.961,
+          "dl_bytes": 10485760,
+          "dl_mbps": 41.928
+        },
+        "ok": true
+      },
+      "dimension": "reuse_and_power",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (comb2 cyclic shift pool reuse factor 4)"
+    },
+    {
+      "case": "srs_cs_reuse_6_comb4",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS comb n4 with cyclic_shift_reuse=6",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4412,
+          0
+        ],
+        "ue_ul_rounds": [
+          1407,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 14.47,
+            "avg": 20.444,
+            "max": 30.096
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.034,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.465
+        },
+        "ok": true
+      },
+      "dimension": "reuse_and_power",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (comb4 cyclic shift pool reuse factor 6)"
+    },
+    {
+      "case": "srs_seq_id_reuse_15_pci5",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS with PCI=5 and sequence_id_reuse=15",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4284,
+          0
+        ],
+        "ue_ul_rounds": [
+          1412,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 5,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 13.138,
+            "avg": 17.444,
+            "max": 21.863
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4063232,
+          "ul_mbps": 15.235,
+          "dl_bytes": 10354688,
+          "dl_mbps": 41.414
+        },
+        "ok": true
+      },
+      "dimension": "reuse_and_power",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (sequenceId derived from PCI=5 with sequence_id_reuse=15)"
+    },
+    {
+      "case": "srs_p0_neg60",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS with elevated open-loop power target p0=-60 dBm",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4429,
+          0
+        ],
+        "ue_ul_rounds": [
+          1362,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 15.176,
+            "avg": 17.184,
+            "max": 18.577
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 3932160,
+          "ul_mbps": 14.551,
+          "dl_bytes": 10747904,
+          "dl_mbps": 42.978
+        },
+        "ok": true
+      },
+      "dimension": "reuse_and_power",
+      "spec_ref": "TS 38.213 \u00a77.3.1 (SRS open-loop power target p0 = -60 dBm)"
+    },
+    {
+      "case": "srs_p0_neg100",
+      "files": [
+        "srs_suite"
+      ],
+      "kind": "cell",
+      "note": "Periodic SRS with reduced open-loop power target p0=-100 dBm",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4527,
+          0
+        ],
+        "ue_ul_rounds": [
+          1447,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 12.836,
+            "avg": 16.954,
+            "max": 21.344
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.482,
+          "dl_bytes": 11010048,
+          "dl_mbps": 44.035
+        },
+        "ok": true
+      },
+      "dimension": "reuse_and_power",
+      "spec_ref": "TS 38.213 \u00a77.3.1 (SRS open-loop power target p0 = -100 dBm)"
+    }
+  ],
+  "ocudu_unsupported": [
+    {
+      "name": "srs_semi_persistent_type",
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.214 \u00a76.2.1 (semiPersistent SRS activated/deactivated by MAC-CE)",
+      "ocudu_ref": "apps/units/flexible_o_du/o_du_high/du_high/du_high_config_cli11_schema.cpp:1555-1557",
+      "reason": "OCUDU CLI11 only allows type_enabled in {disabled, periodic, aperiodic}; semi-persistent SRS is not supported."
+    },
+    {
+      "name": "srs_usage_non_codebook_beam_antenna_switching",
+      "dimension": "usage",
+      "spec_ref": "TS 38.331 SRS-ResourceSet usage (nonCodebook, beamManagement, antennaSwitching)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_validator.cpp:166",
+      "reason": "OCUDU explicitly enforces VERIFY(srs_res_set_usage == srs_usage::codebook); non-codebook, beam management, and antenna switching usages are rejected."
+    },
+    {
+      "name": "srs_frequency_hopping_bsrs_gt_0",
+      "dimension": "freq_hopping",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (sub-band SRS frequency hopping with B_SRS in {1,2,3}, b_hop < B_SRS)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_validator.cpp:201-203",
+      "reason": "OCUDU enforces VERIFY(srs_res.freq_hop.b_srs == 0) and hardcodes b_hop = 0 (serving_cell_config_factory.cpp:112-113); SRS frequency hopping is not supported."
+    },
+    {
+      "name": "srs_group_and_sequence_hopping",
+      "dimension": "sequence_hopping",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (groupOrSequenceHopping = groupHopping / sequenceHopping)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_factory.cpp:114",
+      "reason": "OCUDU hardcodes grp_or_seq_hop = neither and exposes no knob for SRS group or sequence hopping."
+    },
+    {
+      "name": "srs_repetition_factor_gt_1",
+      "dimension": "time_symbols",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (SRS repetitionFactor R in {2, 4})",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_factory.cpp:102",
+      "reason": "OCUDU hardcodes res_mapping.rept_factor = n1; multi-symbol SRS repetition (R=2, R=4) is not configurable."
+    },
+    {
+      "name": "srs_multiple_resources_and_sets",
+      "dimension": "resource_sets",
+      "spec_ref": "TS 38.331 SRS-Config (multiple SRS-Resources & multiple SRS-ResourceSets per UE)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_validator.cpp:158-165",
+      "reason": "OCUDU enforces srs_res_list.size() == 1 (id=0) and 1 resource per resource set."
+    },
+    {
+      "name": "srs_tx_comb_8_rel16",
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.3 (Rel-16 transmissionComb = n8)",
+      "ocudu_ref": "apps/units/flexible_o_du/o_du_high/du_high/du_high_config_cli11_schema.cpp:1603",
+      "reason": "OCUDU CLI11 restricts tx_comb to {2, 4}; Rel-16 comb size n8 is not supported."
+    },
+    {
+      "name": "srs_aperiodic_prohibit_lt_20ms",
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.214 \u00a76.2.1 (rapid aperiodic SRS triggering faster than 20 ms)",
+      "ocudu_ref": "apps/units/flexible_o_du/o_du_high/du_high/du_high_config_validator.cpp:1167-1170",
+      "reason": "OCUDU enforces a minimum prohibit time of 20 ms for aperiodic SRS."
+    },
+    {
+      "name": "srs_30khz_period_2560ms",
+      "dimension": "periodicity",
+      "spec_ref": "TS 38.331 SRS-PeriodicityAndOffset (2560 ms / sl5120 at 30 kHz)",
+      "ocudu_ref": "apps/units/flexible_o_du/o_du_high/du_high/du_high_config_validator.cpp:1162-1165",
+      "reason": "OCUDU caps 30 kHz SCS SRS periodicity at 1280 ms (2560 slots), rejecting 2560 ms."
+    },
+    {
+      "name": "srs_custom_alpha_tpc_and_spatial_relation",
+      "dimension": "power_control",
+      "spec_ref": "TS 38.213 \u00a77.3.1 / TS 38.331 (SRS alpha, srs-PowerControlAdjustmentStates, spatialRelationInfo)",
+      "ocudu_ref": "apps/units/flexible_o_du/o_du_high/du_high/du_high_config_cli11_schema.cpp:1553-1624",
+      "reason": "OCUDU only exposes p0; fractional pathloss alpha, separate SRS TPC state, and spatialRelationInfo are not configurable."
+    },
+    {
+      "name": "srs_explicit_comb_offset_and_cyclic_shift",
+      "dimension": "tx_comb",
+      "spec_ref": "TS 38.211 \u00a76.4.1.4.2 (explicit combOffset-n2/n4 and cyclicShift-n2/n4 per UE)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_factory.cpp:98-99",
+      "reason": "OCUDU assigns tx_comb_offset=0 and tx_comb_cyclic_shift=0 for the first UE and only exposes indirect reuse factors."
+    },
+    {
+      "name": "srs_custom_aperiodic_slot_offset_and_trigger",
+      "dimension": "resource_type",
+      "spec_ref": "TS 38.331 SRS-ResourceSet (custom aperiodicSRS-ResourceTrigger 1..3 & slotOffset 1..32)",
+      "ocudu_ref": "lib/scheduler/config/serving_cell_config_factory.cpp:122,139",
+      "reason": "OCUDU hardcodes aperiodic_srs_res_trigger = 1 and slot_offset = 7 (validator enforces trigger == set_id + 1 and slot_offset > min_k1)."
+    }
+  ]
+}
