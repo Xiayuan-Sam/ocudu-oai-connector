@@ -1,6 +1,6 @@
 # OCUDU OAI Connector
 
-The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP instead of radios, so one host can drive both stacks. Three milestones are covered here: the UE finds the OCUDU cell in band n78 and reaches `RRC_CONNECTED`, the same link attaches to a local Open5GS to exercise NAS registration, PDU session setup and the GTP-U user plane, and a matrix runs every whole-cell configuration the OCUDU snapshot ships — other bands, other bandwidths, 2T2R/4T4R and a CU/DU split — against the same nrUE.
+The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP instead of radios, so one host can drive both stacks. Four milestones are covered here: the UE finds the OCUDU cell in band n78 and reaches `RRC_CONNECTED`, the same link attaches to a local Open5GS to exercise NAS registration, PDU session setup and the GTP-U user plane, a configuration matrix runs every whole-cell configuration the OCUDU snapshot ships (other bands, bandwidths, 2T2R/4T4R and a CU/DU split), and eight 3GPP PHY conformance suites (SSB, PDCCH, PDSCH, PUSCH, PUCCH, PRACH, CSI-RS, SRS) use OCUDU as a 3GPP reference standard to systematically verify OAI nrUE across 306 runnable test cases and record 104 OCUDU-unsupported 3GPP features.
 
 ```
 OAI nrUE (ZMQ device)  <-- DL/UL IQ over TCP loopback -->  OCUDU gNB (ZMQ radio)
@@ -29,7 +29,12 @@ src/
   cases.py                                # matrix: which upstream configuration is which case
   derive.py                               # matrix: upstream YAML -> ZMQ case, UE arguments
   matrix.py                               # matrix: run the cases, judge, record, report
-  tests/                                  # offline unit tests
+  ssb_suite.py, pdcch_suite.py,           # 3GPP PHY conformance suites (8 channels:
+  pdsch_suite.py, pusch_suite.py,         #   SSB, PDCCH, PDSCH, PUSCH, PUCCH, PRACH,
+  pucch_suite.py, prach_suite.py,         #   CSI-RS, SRS; each with --list / --core)
+  csirs_suite.py, srs_suite.py
+  tests/                                  # offline unit tests (78 tests)
+docs/                                     # matrix & per-channel conformance specs + live results
 build/                                    # generated, ignored by git
 ```
 
@@ -101,6 +106,36 @@ PDU session establishment, `oaitun_ue1`, ICMP `ping`, bi-directional UL + DL pay
 `gnb.log`, `ue.log` and `verdict.json`, and the run writes `results/matrix/matrix.md`.
 
 Current measured status: **8 PASS** (all n78 10/20/100 MHz 1T1R/2T2R/4T4R cells, n28 10 MHz 2T2R FDD, n3 20 MHz 1T1R FDD including `ss2_type: common`, and `cu_du_split`), **1 FAIL** (`n78_100mhz_4x2_ofh`, asymmetric 4T2R where OAI has no 4R2T UE capability file), and **29 SKIP**. See [docs/CONFIG_MATRIX.md](docs/CONFIG_MATRIX.md) for the full table and analysis, and [src/patch/README.md](src/patch/README.md) for the OAI patch list.
+
+## 3GPP PHY Conformance Suites
+
+The default `gnb*.yml` configs only cover a narrow slice of 3GPP NR physical-layer options. Eight per-channel conformance suites use OCUDU gNB (`34c973a`) as the 3GPP reference to exercise OAI nrUE across every supported configuration knob and explicitly record every 3GPP feature OCUDU itself cannot run (with exact 3GPP spec references and OCUDU source `file:line` constraints):
+
+```bash
+# List runnable cases and OCUDU-unsupported ledger for any channel
+make ssb-list      # also: pdcch-list, pdsch-list, pusch-list, pucch-list, prach-list, csirs-list, srs-list
+
+# Run a full channel suite in --core mode (5GC + ping + UL/DL iperf3 + 0 HARQ failures)
+make pucch-core DURATION=20 PAYLOAD_DURATION=2
+
+# Filter by dimension or individual case names
+make pusch-core DIMENSION=transform_precoding
+make prach-core CASES=prach_fdd_fmt0_idx16,prach_tdd_fmtC0_idx172
+```
+
+Live `--core` results across all 8 channels (**256 / 306 PASS**, **35 INCOMPLETE**, **15 FAIL**, **104 OCUDU-unsupported** recorded):
+
+| Channel | Suite | Runnable | PASS | INCOMPLETE | FAIL | OCUDU-Unsupported | Key OAI nrUE Findings |
+|---|---|---:|---:|---:|---:|---:|---|
+| **SSB** | [spec](docs/SSB_CONFORMANCE.md) / [results](docs/SSB_RESULTS.md) | 31 | 23 | 7 | 1 | 13 | Case C `< 2.4 GHz` bug (`nr_parms.c:19`), FR2 120 kHz `SIGSEGV`, SS0 non-zero sym, odd `k_SSB`, Case B Msg3 KO, 8-beam, DMRS pos3 |
+| **PDCCH** | [spec](docs/PDCCH_CONFORMANCE.md) / [results](docs/PDCCH_RESULTS.md) | 31 | 29 | 2 | 0 | 14 | `ss0_idx_10` (sym 1) no RAR; `coreset1_duration=3` vs CORESET#0=2 missed UL grant |
+| **PDSCH** | [spec](docs/PDSCH_CONFORMANCE.md) / [results](docs/PDSCH_RESULTS.md) | 39 | **39** | 0 | 0 | 13 | All 39 cases passed with 0 HARQ failures |
+| **PUSCH** | [spec](docs/PUSCH_CONFORMANCE.md) / [results](docs/PUSCH_RESULTS.md) | 40 | 28 | 9 | 3 | 13 | All 8 transform-precoding cases fail Msg3, CG Type 1/2 abort, `min_k2=2` abort (`DURATION_RX_TO_TX`), narrow 1–4 RB stall |
+| **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 26 | 10 | 9 | 11 | All 7 Format 4 `SIGFPE` (`-8`), all 9 Format 3 broken QPSK table + `n_id=0`, Format 2 intra-slot hopping unimplemented, `min_k1 < 3` abort |
+| **PRACH** | [spec](docs/PRACH_CONFORMANCE.md) / [results](docs/PRACH_RESULTS.md) | 47 | 40 | 5 | 2 | 14 | Rel-16 2-step RACH shared-RO abort, FDD 15 kHz Format B4 `N_CP` bug, TDD long Format 0/3 stale duplicate PRACH wiping Msg3 (+ OCUDU Fmt2 false alarms) |
+| **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | 35 | 2 | 0 | 14 | `powerControlOffset = -8 dB` ignored in PHY (`356` DL NACKs), `csi_rs_enabled=false` periodic 160 ms DL NACKs |
+| **SRS** | [spec](docs/SRS_CONFORMANCE.md) / [results](docs/SRS_RESULTS.md) | 36 | **36** | 0 | 0 | 12 | All 36 cases passed with 0 HARQ failures and `+47..+56 dB` SRS SNR verified in gNB PHY |
+| **Total** | | **306** | **256** | **35** | **15** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
 
 ## 5GC end-to-end
 
