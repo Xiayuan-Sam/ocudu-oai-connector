@@ -1,0 +1,74 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE RF/ZMQ: fix TX alignment and reorder flush for ue-capability-rx2tx=1
+
+With --ue-capability-rx2tx 1, after reading RX slot n
+([n*S + firstSymSamp, (n+1)*S + firstSymSamp)), the UE writes TX slot n+1 at
+[(n+1)*S - N_TA_offset - ta, (n+2)*S - N_TA_offset - ta). At the end of each
+frame (slot_nr == nb_slot_frame - 1), UE_thread also reads the next frame's
+first OFDM symbol (first_symbols = 2208 samples) BEFORE submitting slot n's
+TX job for slot 0 of the next frame, while the previous TX slot (slot 9)
+ended at frame_end - N_TA_offset - ta.
+
+Both nrue_ru_read() and zmq_rx_stream::receive() flushed/aligned TX up to
+the END of the RX block being read (rd->last_ts + nsamps / sample_count_ +
+nsamps), forcing a 100 ms timeout before the UE thread could even submit the
+corresponding TX slot. When that timeout marked writer 0 absent in
+openair0_write_reorder_flush_common(), reorder_flush() was called with
+nb_writers=0, where (wr[ready] & RO_COUNT) >= 0 matched the entire 10 ms
+ring and jumped ctx->nextTS ahead by 307200 samples (dropping all subsequent
+TX slots), or at frame boundaries dropped the first 2608 samples of slot 0
+of every frame.
+
+1. Flush/align TX in nrue_ru_read() and zmq_rx_stream::receive() up to one
+   read block before the current RX read start (rd->last_ts - nsamps -
+   dev->firstTS / sample_count_ - nsamps, clamped at 0) so neither regular
+   rx2tx=1 slots nor the end-of-frame first_symbols read ever overtake an
+   unsubmitted TX slot shifted earlier by N_TA_offset + timing_advance.
+2. Guard the ready-sample scan in reorder_flush() with nb_writers > 0 so an
+   absent-writer flush only advances to force_until, not the full ring size.
+---
+--- a/executables/nr-ue-ru.c
++++ b/executables/nr-ue-ru.c
+@@ -492,7 +492,7 @@
+                                             dev,
+                                             ru->nb_clients,
+                                             UE->frame_parms.nb_antennas_tx,
+-                                            rd->last_ts + rd->grain - dev->firstTS,
++                                            rd->last_ts > dev->firstTS + rd->grain ? rd->last_ts - rd->grain - dev->firstTS : 0,
+                                             100);
+       openair0_timestamp_t tmp_timestamp;
+       void *tmp[ru->nb_rx];
+@@ -539,7 +539,7 @@
+                                           dev,
+                                           max(ru->nb_clients, 1),
+                                           UE->frame_parms.nb_antennas_tx,
+-                                          rd->last_ts + nsamps - dev->firstTS,
++                                          rd->last_ts > dev->firstTS + nsamps ? rd->last_ts - nsamps - dev->firstTS : 0,
+                                           100);
+     openair0_timestamp_t tmp_timestamp;
+     ret = dev->trx_read_func(dev, &tmp_timestamp, buff, nsamps, num_antennas);
+--- a/radio/COMMON/common_lib.c
++++ b/radio/COMMON/common_lib.c
+@@ -242,8 +242,9 @@
+   re_order_t *ctx = &device->reOrder;
+   int *wr = ctx->nb_writers + ctx->nextTS % ctx->sz;
+   int ready = 0;
+-  while (ready < ctx->sz && (wr[ready] & RO_COUNT) >= nb_writers)
+-    ready++;
++  if (nb_writers > 0)
++    while (ready < ctx->sz && (wr[ready] & RO_COUNT) >= nb_writers)
++      ready++;
+   const int forced = force_until > ctx->nextTS ? min(force_until - ctx->nextTS, ctx->sz) : 0;
+   ready = max(ready, forced);
+   const bool gap = force_until - ctx->nextTS > ctx->sz; // nothing was written beyond the ring end
+--- a/radio/zmq/zmq_imported.cpp
++++ b/radio/zmq/zmq_imported.cpp
+@@ -162,7 +162,7 @@
+ void zmq_rx_stream::receive(c16_t **samples, size_t nsamps, uint64_t *timestamp)
+ {
+   *timestamp = sample_count_;
+-  uint64_t passed_timestamp = sample_count_ + nsamps;
++  uint64_t passed_timestamp = sample_count_ > nsamps ? sample_count_ - nsamps : 0;
+   tx_stream_->align(passed_timestamp, RECEIVE_TS_ALIGN_TIMEOUT);
+   int i = 0;
+   for (auto chan : channels_) {

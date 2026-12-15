@@ -4,26 +4,26 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `pucch_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 14.70 / DL 39.31 Mbps |
-| `pucch_f0_f2_base` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 16.40 / DL 42.98 Mbps |
-| `pucch_f0_intraslot_hop` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.4ms, iperf3 UL 15.17 / DL 42.46 Mbps |
-| `pucch_f0_common_0` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 13.3ms, iperf3 UL 16.94 / DL 40.88 Mbps |
-| `pucch_f0_common_2` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.2ms, iperf3 UL 15.61 / DL 41.93 Mbps |
-| `pucch_f0_f2_15k_fdd` | `format_0` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 33.67 / DL 51.35 Mbps |
-| `pucch_f1_occ_enabled` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.5ms, iperf3 UL 17.15 / DL 38.26 Mbps |
-| `pucch_f1_cs_1` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.5ms, iperf3 UL 18.40 / DL 44.56 Mbps |
-| `pucch_f1_cs_6` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.6ms, iperf3 UL 16.19 / DL 40.36 Mbps |
-| `pucch_f1_cs_12` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.3ms, iperf3 UL 15.13 / DL 41.40 Mbps |
-| `pucch_f1_intraslot_hop` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.9ms, iperf3 UL 16.11 / DL 38.79 Mbps |
-| `pucch_f1_common_3` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 14.91 / DL 42.44 Mbps |
-| `pucch_f1_common_7` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.7ms, iperf3 UL 16.32 / DL 40.36 Mbps |
-| `pucch_f1_common_15` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.3ms, iperf3 UL 15.76 / DL 40.88 Mbps |
-| `pucch_f2_2rb` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.3ms, iperf3 UL 14.42 / DL 44.54 Mbps |
-| `pucch_f2_4rb` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.4ms, iperf3 UL 16.69 / DL 36.68 Mbps |
-| `pucch_f2_payload_24` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.6ms, iperf3 UL 15.73 / DL 40.37 Mbps |
-| `pucch_f2_cr_dot08` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 12.2ms, iperf3 UL 16.54 / DL 40.89 Mbps |
-| `pucch_f2_cr_dot60` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.8ms, iperf3 UL 15.99 / DL 37.22 Mbps |
-| `pucch_f2_intraslot_hop` | `format_2` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=5, discards=1) |
+| `pucch_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.6ms, iperf3 UL 15.62 / DL 39.84 Mbps |
+| `pucch_f0_f2_base` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.6ms, iperf3 UL 15.84 / DL 41.24 Mbps |
+| `pucch_f0_intraslot_hop` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.7ms, iperf3 UL 15.89 / DL 41.24 Mbps |
+| `pucch_f0_common_0` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 16.55 / DL 41.59 Mbps |
+| `pucch_f0_common_2` | `format_0` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.8ms, iperf3 UL 15.99 / DL 39.14 Mbps |
+| `pucch_f0_f2_15k_fdd` | `format_0` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.1ms, iperf3 UL 35.37 / DL 58.01 Mbps |
+| `pucch_f1_occ_enabled` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.8ms, iperf3 UL 16.19 / DL 37.04 Mbps |
+| `pucch_f1_cs_1` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 17.37 / DL 41.59 Mbps |
+| `pucch_f1_cs_6` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 12.0ms, iperf3 UL 16.98 / DL 39.49 Mbps |
+| `pucch_f1_cs_12` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.7ms, iperf3 UL 15.92 / DL 42.64 Mbps |
+| `pucch_f1_intraslot_hop` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.8ms, iperf3 UL 15.72 / DL 39.84 Mbps |
+| `pucch_f1_common_3` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.7ms, iperf3 UL 15.98 / DL 45.08 Mbps |
+| `pucch_f1_common_7` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.3ms, iperf3 UL 15.51 / DL 42.98 Mbps |
+| `pucch_f1_common_15` | `format_1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.5ms, iperf3 UL 16.33 / DL 37.74 Mbps |
+| `pucch_f2_2rb` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 16.76 / DL 38.10 Mbps |
+| `pucch_f2_4rb` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.0ms, iperf3 UL 16.64 / DL 39.14 Mbps |
+| `pucch_f2_payload_24` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.3ms, iperf3 UL 16.22 / DL 38.44 Mbps |
+| `pucch_f2_cr_dot08` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.2ms, iperf3 UL 16.16 / DL 40.88 Mbps |
+| `pucch_f2_cr_dot60` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 15.93 / DL 40.19 Mbps |
+| `pucch_f2_intraslot_hop` | `format_2` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.6ms, iperf3 UL 14.85 / DL 40.19 Mbps |
 | `pucch_f3_base` | `format_3` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=1, discards=204, UE DL retx=2242) |
 | `pucch_f3_2rb` | `format_3` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=1, discards=228, UE DL retx=2469) |
 | `pucch_f3_4rb` | `format_3` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=1, discards=199, UE DL retx=2228) |
@@ -37,20 +37,20 @@
 | `pucch_f4_add_dmrs` | `format_4` | n78 20M/30k 1T1R | **FAIL** | unexpected exit codes [-8, 0] |
 | `pucch_f4_pi2bpsk` | `format_4` | n78 20M/30k 1T1R | **FAIL** | unexpected exit codes [-8, 0] |
 | `pucch_f4_15k_fdd` | `format_4` | n3 20M/15k 1T1R | **FAIL** | unexpected exit codes [-8, 0] |
-| `pucch_f1_f2_srs_12sym` | `srs_coexistence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.6ms, iperf3 UL 15.26 / DL 41.94 Mbps |
+| `pucch_f1_f2_srs_12sym` | `srs_coexistence` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.3ms, iperf3 UL 16.05 / DL 42.63 Mbps |
 | `pucch_f1_f3_srs_12sym` | `srs_coexistence` | n78 20M/30k 1T1R | **INCOMPLETE** | HARQ failures detected (PUSCH crc=KO=1, discards=207, UE DL retx=2336) |
-| `pucch_sr_period_5ms` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.5ms, iperf3 UL 14.67 / DL 35.64 Mbps |
-| `pucch_sr_period_80ms` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 32.4ms, iperf3 UL 15.65 / DL 24.12 Mbps |
-| `pucch_sr_period_2ms_15k_fdd` | `sr_and_pool` | n3 20M/15k 1T1R | **PASS** | ping 3/3 10.4ms, iperf3 UL 36.67 / DL 53.45 Mbps |
-| `pucch_res_set_8_edge2` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.4ms, iperf3 UL 16.05 / DL 37.74 Mbps |
-| `pucch_min_k1_2_30k_tdd` | `timing_k1` | n78 20M/30k 1T1R | **FAIL** | nrUE aborted: In nr_ue_process_dci_dl_10() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/nr_ue_procedures.c:1208 PD |
-| `pucch_min_k1_1_15k_fdd` | `timing_k1` | n3 20M/15k 1T1R | **FAIL** | nrUE aborted: In nr_ue_pusch_scheduler() /home/jinshang/Codes/ocudu_oai_connector/build/oai-src/openair2/LAYER2/NR_MAC_UE/nr_ue_scheduler.c:2853 Slot  |
-| `pucch_rep2_f1_f2` | `repetition` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.0ms, iperf3 UL 15.06 / DL 44.02 Mbps |
+| `pucch_sr_period_5ms` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.1ms, iperf3 UL 15.32 / DL 42.28 Mbps |
+| `pucch_sr_period_80ms` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 51.7ms, iperf3 UL 14.85 / DL 36.34 Mbps |
+| `pucch_sr_period_2ms_15k_fdd` | `sr_and_pool` | n3 20M/15k 1T1R | **PASS** | ping 3/3 10.4ms, iperf3 UL 36.55 / DL 56.95 Mbps |
+| `pucch_res_set_8_edge2` | `sr_and_pool` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.5ms, iperf3 UL 16.52 / DL 42.63 Mbps |
+| `pucch_min_k1_2_30k_tdd` | `timing_k1` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 15.42 / DL 37.40 Mbps |
+| `pucch_min_k1_1_15k_fdd` | `timing_k1` | n3 20M/15k 1T1R | **PASS** | ping 3/3 34.8ms, iperf3 UL 16.95 / DL 19.92 Mbps |
+| `pucch_rep2_f1_f2` | `repetition` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.6ms, iperf3 UL 16.74 / DL 38.44 Mbps |
 | `pucch_rep4_f1_f3` | `repetition` | n78 20M/30k 1T1R | **INCOMPLETE** | DL payload transfer failed (DL iperf3 failed: Command '['iperf3', '-c', '10.45.1.1', '-B', '10.45.1.2', '-p', '5202', '-t', '2', '--connect-timeout',  |
 | `pucch_rep2_f1_f4` | `repetition` | n78 20M/30k 1T1R | **FAIL** | unexpected exit codes [-8, 0] |
-| `pucch_pw_ctrl_cl_p0_neg80` | `power_control` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.6ms, iperf3 UL 14.89 / DL 42.46 Mbps |
+| `pucch_pw_ctrl_cl_p0_neg80` | `power_control` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 16.05 / DL 39.14 Mbps |
 
-Totals: FAIL 9, INCOMPLETE 10, PASS 26
+Totals: FAIL 7, INCOMPLETE 9, PASS 29
 
 ## 3GPP PUCCH Cases OCUDU Cannot Run (11)
 

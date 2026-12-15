@@ -1,5 +1,7 @@
 # OCUDU OAI Connector
 
+This work was completed with the assistance of Gemini.
+
 The OCUDU gNB and the OAI nrUE exchange complex IQ samples over local ZeroMQ/TCP instead of radios, so one host can drive both stacks. Four milestones are covered here: the UE finds the OCUDU cell in band n78 and reaches `RRC_CONNECTED`, the same link attaches to a local Open5GS to exercise NAS registration, PDU session setup and the GTP-U user plane, a configuration matrix runs every whole-cell configuration the OCUDU snapshot ships (other bands, bandwidths, 2T2R/4T4R and a CU/DU split), and eight 3GPP PHY conformance suites (SSB, PDCCH, PDSCH, PUSCH, PUCCH, PRACH, CSI-RS, SRS) use OCUDU as a 3GPP reference standard to systematically verify OAI nrUE across 306 runnable test cases and record 104 OCUDU-unsupported 3GPP features.
 
 ```
@@ -123,7 +125,7 @@ make pusch-core DIMENSION=transform_precoding
 make prach-core CASES=prach_fdd_fmt0_idx16,prach_tdd_fmtC0_idx172
 ```
 
-Live `--core` results across all 8 channels (**287 / 306 PASS**, **10 INCOMPLETE**, **9 FAIL**, **104 OCUDU-unsupported** recorded — 7 of 8 suites at 100% PASS with 18 non-conflicting patches in [src/patch/README.md](src/patch/README.md); PUCCH fixes deferred):
+Live `--core` results across all 8 channels (**290 / 306 PASS**, **9 INCOMPLETE**, **7 FAIL**, **104 OCUDU-unsupported** recorded — 7 of 8 suites at 100% PASS and **29 / 29 PUCCH Format 0/1/2 PASS** with 20 non-conflicting patches in [src/patch/README.md](src/patch/README.md); only PUCCH Format 3/4 unimplemented in OAI):
 
 | Channel | Suite | Runnable | PASS | INCOMPLETE | FAIL | OCUDU-Unsupported | Status & Key Fixes / Findings |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -131,11 +133,11 @@ Live `--core` results across all 8 channels (**287 / 306 PASS**, **10 INCOMPLETE
 | **PDCCH** | [spec](docs/PDCCH_CONFORMANCE.md) / [results](docs/PDCCH_RESULTS.md) | 31 | **31** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0006` + `ocudu/0001`: mixed CORESET durations and SS0 non-zero symbol DMRS pos3) |
 | **PDSCH** | [spec](docs/PDSCH_CONFORMANCE.md) / [results](docs/PDSCH_RESULTS.md) | 39 | **39** | 0 | 0 | 13 | 100% PASS with 0 HARQ failures |
 | **PUSCH** | [spec](docs/PUSCH_CONFORMANCE.md) / [results](docs/PUSCH_RESULTS.md) | 40 | **40** | 0 | 0 | 13 | 100% PASS (fixed via `oai/0009`–`0010` + `ocudu/0004`: transform-precoding DMRS/Msg3, Configured Grant Type 1 & Type 2, narrow RB MCS step-down, UE `rx2tx` capability for `min_k2=2`) |
-| **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 26 | 10 | 9 | 11 | Deferred: Format 4 `SIGFPE` (`-8`), Format 3 QPSK table + `n_id=0`, Format 2 intra-slot hopping unimplemented, `min_k1 < 3` abort |
+| **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 29 | 9 | 7 | 11 | **29 / 29 Format 0/1/2 PASS** (fixed via `oai/0013`–`0014` + `derive.py`: Format 2 intra-slot hopping, `rx2tx=1` ZMQ/rfsim TX align & reorder flush, `min_k1`/`min_k2` `rx2tx` derivation); remaining 16 are Format 3/4 (unimplemented/broken in upstream OAI) |
 | **PRACH** | [spec](docs/PRACH_CONFORMANCE.md) / [results](docs/PRACH_RESULTS.md) | 47 | **47** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0004`, `oai/0007`, `oai/0012` + `ocudu/0005`: Rel-16 2-step RACH shared ROs/MsgA scrambling/MsgB `successRAR`, Format 2/3 `ZCZ=0` thresholds, short CP & long PRACH race) |
 | **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | **37** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0011` + `ocudu/0006` + ZMQ TX backoff: TS 38.214 §5.1.3.2 fractional `N_info` TBS boundary, FAPI PDSCH power-control offset sign, positive-offset DAC headroom) |
 | **SRS** | [spec](docs/SRS_CONFORMANCE.md) / [results](docs/SRS_RESULTS.md) | 36 | **36** | 0 | 0 | 12 | 100% PASS with 0 HARQ failures and `+47..+56 dB` SRS SNR verified in gNB PHY |
-| **Total** | | **306** | **287** | **10** | **9** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
+| **Total** | | **306** | **290** | **9** | **7** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
 
 ## 5GC end-to-end
 

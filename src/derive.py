@@ -231,9 +231,11 @@ def complete(cell, target):
     cell.setdefault("prb", int(target["prb"]))
     cell.setdefault("offset_to_point_a", 0)
     cell.setdefault("k_ssb", 0)
+    min_k1 = (target.get("pucch") or {}).get("min_k1")
     min_k2 = (target.get("pusch") or {}).get("min_k2")
-    if min_k2 is not None and int(min_k2) < 3:
-        cell["rx2tx"] = max(2, int(min_k2))
+    min_k = [int(v) for v in (min_k1, min_k2) if v is not None]
+    if min_k and min(min_k) < 3:
+        cell["rx2tx"] = max(1, min(min_k))
     return cell
 
 

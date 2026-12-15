@@ -1,0 +1,31 @@
+From: ocudu_oai_connector
+Subject: [PATCH] NR UE PHY: support intra-slot frequency hopping for PUCCH Format 2
+
+nr_generate_pucch2() computed startingPRB once from pucch_pdu->prb_start
+before the per-symbol loop and ignored pucch_pdu->freq_hop_flag and
+pucch_pdu->second_hop_prb (even though MAC already populates both fields
+for Format 2 in nr_ue_procedures.c).
+
+Per 3GPP TS 38.211 Section 6.3.2.5.3 and Section 6.4.1.3.2.2, when
+intra-slot frequency hopping is enabled on a 2-symbol PUCCH Format 2,
+symbol l=1 hops to second_hop_prb + bwp_start for both RE mapping and
+the DM-RS Gold sequence PRB offset. Without hopping, the gNB received
+empty energy on hop 2, corrupting Format 2 timing-advance estimates and
+causing closed-loop TA drift / UL PUSCH CRC failures.
+---
+--- a/openair1/PHY/NR_UE_TRANSPORT/pucch_nr.c
++++ b/openair1/PHY/NR_UE_TRANSPORT/pucch_nr.c
+@@ -651,9 +651,12 @@
+   // int32_t *txptr;
+   int outSample = 0;
+   uint8_t  startingSymbolIndex = pucch_pdu->start_symbol_index;
+-  uint16_t startingPRB = pucch_pdu->prb_start + pucch_pdu->bwp_start;
+ 
+   for (int l = 0; l < pucch_pdu->nr_of_symbols; l++) {
++    // TS 38.211 Section 6.3.2.5.3 / 6.4.1.3.2.2: hop to second_hop_prb on the second symbol when enabled.
++    uint16_t startingPRB = (pucch_pdu->freq_hop_flag && l > 0)
++                               ? (pucch_pdu->second_hop_prb + pucch_pdu->bwp_start)
++                               : (pucch_pdu->prb_start + pucch_pdu->bwp_start);
+     // c_init calculation according to TS38.211 subclause
+     uint64_t temp_x2 = 1ll << 17;
+     temp_x2 *= 14UL * nr_slot_tx + l + startingSymbolIndex + 1;
