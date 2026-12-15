@@ -48,5 +48,58 @@ class SrsInventoryTests(unittest.TestCase):
         self.assertIn("srs_semi_persistent_type", text)
 
 
+class SrsDetectionCheckTests(unittest.TestCase):
+    def _case(self, name):
+        return next(c for c in srs_suite.RUNNABLE_CASES if c["name"] == name)
+
+    def test_valid_srs_passes_and_disabled_requires_zero_detections(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "gnb.log").write_text(
+                "2026 [PHY     ] [I] [164.7] SRS: sector_id=0 rnti=0x4601 crb=[5..45) re={[0, 4, 8]} "
+                "symb=[13, 14) sequence_id=1 t_align=+0.0ns epre=-24.6dB rsrp=-24.6dB noise_var=-77.8dB doa=NA\n"
+                "2026 [PHY     ] [I] [166.7] SRS: sector_id=0 rnti=0x4601 crb=[5..45) re={[0, 4, 8]} "
+                "symb=[13, 14) sequence_id=1 t_align=-32.6ns epre=-24.6dB rsrp=-24.6dB noise_var=-77.9dB doa=NA\n"
+            )
+            ok_res = srs_suite.apply_srs_check({"state": "PASS", "reason": "", "checks": {}},
+                                               self._case("srs_periodic_baseline"), d)
+            self.assertEqual(ok_res["state"], "PASS")
+            self.assertTrue(ok_res["checks"]["SRS detection"])
+            self.assertAlmostEqual(ok_res["srs_check"]["median_snr_db"], 53.25, delta=0.1)
+
+            # Disabled case must reject unexpected SRS detections.
+            bad_dis = srs_suite.apply_srs_check({"state": "PASS", "reason": "", "checks": {}},
+                                                self._case("srs_disabled_baseline"), d)
+            self.assertEqual(bad_dis["state"], "INCOMPLETE")
+            self.assertFalse(bad_dis["checks"]["SRS detection"])
+
+            (d / "gnb.log").write_text("")
+            ok_dis = srs_suite.apply_srs_check({"state": "PASS", "reason": "", "checks": {}},
+                                               self._case("srs_disabled_baseline"), d)
+            self.assertEqual(ok_dis["state"], "PASS")
+
+    def test_low_snr_or_sequence_mismatch_downgrades_pass_to_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            # Wrong sequence: EPRE is strong (-24 dB) but coherent RSRP collapses (-45 dB -> SNR 5 dB, gap 21 dB).
+            (d / "gnb.log").write_text(
+                "2026 [PHY     ] [I] [164.7] SRS: sector_id=0 rnti=0x4601 crb=[5..45) re={[0, 4, 8]} "
+                "symb=[13, 14) sequence_id=1 t_align=+0.0ns epre=-24.0dB rsrp=-45.0dB noise_var=-50.0dB doa=NA\n"
+            )
+            res = srs_suite.apply_srs_check({"state": "PASS", "reason": "", "checks": {}},
+                                            self._case("srs_periodic_baseline"), d)
+            self.assertEqual(res["state"], "INCOMPLETE")
+            self.assertFalse(res["checks"]["SRS detection"])
+            self.assertIn("median SNR", res["reason"])
+            self.assertIn("|EPRE-RSRP|", res["reason"])
+
+            # Missing SRS altogether also downgrades.
+            (d / "gnb.log").write_text("")
+            missing = srs_suite.apply_srs_check({"state": "PASS", "reason": "", "checks": {}},
+                                                self._case("srs_periodic_baseline"), d)
+            self.assertEqual(missing["state"], "INCOMPLETE")
+            self.assertIn("SRS not detected", missing["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()

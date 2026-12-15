@@ -20,7 +20,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -48,11 +49,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4244,
+          4245,
           0
         ],
         "ue_ul_rounds": [
-          1428,
+          1397,
           0
         ],
         "ue_dl_retx": 0,
@@ -107,24 +108,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.515,
-            "avg": 18.047,
-            "max": 19.444
+            "min": 15.575,
+            "avg": 18.905,
+            "max": 21.414
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.044,
-          "dl_bytes": 9830400,
-          "dl_mbps": 39.317
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.229,
+          "dl_bytes": 9568256,
+          "dl_mbps": 38.266
         },
         "ok": true
       },
       "dimension": "baseline",
-      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 (1-port no_CDM NZP, ZP row 4 sym 8, TRS {4,8}, periodic PUCCH 20 ms)"
+      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 (1-port no_CDM NZP, ZP row 4 sym 8, TRS {4,8}, periodic PUCCH 20 ms)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 466,
+        "gnb_csi1_nonzero": 466,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=466/466"
+      }
     },
     {
       "case": "csirs_disabled",
@@ -146,7 +160,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -174,11 +189,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4385,
+          4300,
           0
         ],
         "ue_ul_rounds": [
-          1374,
+          1279,
           0
         ],
         "ue_dl_retx": 0,
@@ -233,24 +248,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.76,
-            "avg": 18.273,
-            "max": 22.119
+            "min": 16.923,
+            "avg": 20.918,
+            "max": 25.462
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4718592,
-          "ul_mbps": 17.114,
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.629,
           "dl_bytes": 1703936,
           "dl_mbps": 6.813
         },
         "ok": true
       },
       "dimension": "baseline",
-      "spec_ref": "TS 38.331 CSI-MeasConfig omitted (csi_rs_enabled=false)"
+      "spec_ref": "TS 38.331 CSI-MeasConfig omitted (csi_rs_enabled=false)",
+      "csirs_check": {
+        "enabled": false,
+        "ue_samples": 0,
+        "na_samples": 7,
+        "median_rsrp_dbm": null,
+        "median_cqi": null,
+        "max_ri": null,
+        "gnb_csi1_total": 0,
+        "gnb_csi1_nonzero": 0,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS disabled (no UE RSRP / gNB CSI)"
+      }
     },
     {
       "case": "csirs_period_10ms_tdd",
@@ -272,7 +300,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -300,11 +329,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4542,
+          4290,
           0
         ],
         "ue_ul_rounds": [
-          1372,
+          1363,
           0
         ],
         "ue_dl_retx": 0,
@@ -359,24 +388,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 20.515,
-            "avg": 21.165,
-            "max": 22.382
+            "min": 16.996,
+            "avg": 17.743,
+            "max": 19.122
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.37,
-          "dl_bytes": 10485760,
-          "dl_mbps": 41.924
+          "ul_bytes": 3932160,
+          "ul_mbps": 14.669,
+          "dl_bytes": 9699328,
+          "dl_mbps": 38.778
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (csi_rs_period=10 ms / 20 slots at 30 kHz, 51 PRBs <= 52)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (csi_rs_period=10 ms / 20 slots at 30 kHz, 51 PRBs <= 52)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 923,
+        "gnb_csi1_nonzero": 923,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=923/923"
+      }
     },
     {
       "case": "csirs_period_40ms_tdd",
@@ -398,7 +440,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -426,11 +469,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4671,
+          4500,
           0
         ],
         "ue_ul_rounds": [
-          1429,
+          1409,
           0
         ],
         "ue_dl_retx": 0,
@@ -485,24 +528,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.961,
-            "avg": 19.243,
-            "max": 20.652
+            "min": 14.438,
+            "avg": 20.704,
+            "max": 25.29
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.385,
-          "dl_bytes": 10878976,
-          "dl_mbps": 43.497
+          "ul_bytes": 4325376,
+          "ul_mbps": 15.797,
+          "dl_bytes": 10485760,
+          "dl_mbps": 41.928
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots80 / 40 ms at 30 kHz)"
+      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots80 / 40 ms at 30 kHz)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 244,
+        "gnb_csi1_nonzero": 244,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=244/244"
+      }
     },
     {
       "case": "csirs_period_80ms_tdd",
@@ -524,7 +580,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -552,11 +609,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4504,
+          4509,
           0
         ],
         "ue_ul_rounds": [
-          1448,
+          1322,
           0
         ],
         "ue_dl_retx": 0,
@@ -611,24 +668,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.9,
-            "avg": 19.587,
-            "max": 20.83
+            "min": 18.502,
+            "avg": 22.792,
+            "max": 27.006
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4587520,
-          "ul_mbps": 16.913,
-          "dl_bytes": 10616832,
-          "dl_mbps": 42.457
+          "ul_bytes": 4063232,
+          "ul_mbps": 14.978,
+          "dl_bytes": 10878976,
+          "dl_mbps": 43.495
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots160 / 80 ms at 30 kHz)"
+      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots160 / 80 ms at 30 kHz)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 123,
+        "gnb_csi1_nonzero": 122,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=122/123"
+      }
     },
     {
       "case": "csirs_period_10ms_fdd_10mhz",
@@ -650,7 +720,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -678,11 +749,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4394,
+          4982,
           0
         ],
         "ue_ul_rounds": [
-          1937,
+          2244,
           0
         ],
         "ue_dl_retx": 0,
@@ -737,24 +808,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 6.705,
-            "avg": 12.485,
-            "max": 20.0
+            "min": 7.904,
+            "avg": 11.119,
+            "max": 12.99
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 6684672,
-          "ul_mbps": 24.934,
-          "dl_bytes": 9437184,
-          "dl_mbps": 37.748
+          "ul_bytes": 7733248,
+          "ul_mbps": 28.928,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.456
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (10 ms / 10 slots at 15 kHz FDD, 52 PRBs boundary)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (10 ms / 10 slots at 15 kHz FDD, 52 PRBs boundary)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 10,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18.0,
+        "median_cqi": 15.0,
+        "max_ri": 1,
+        "gnb_csi1_total": 1323,
+        "gnb_csi1_nonzero": 1323,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=1323/1323"
+      }
     },
     {
       "case": "csirs_period_20ms_fdd",
@@ -776,7 +860,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -804,11 +889,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2930,
+          2870,
           0
         ],
         "ue_ul_rounds": [
-          1362,
+          1289,
           0
         ],
         "ue_dl_retx": 0,
@@ -863,24 +948,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.236,
-            "avg": 15.155,
-            "max": 19.852
+            "min": 11.827,
+            "avg": 18.501,
+            "max": 25.708
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 9568256,
-          "ul_mbps": 35.874,
+          "ul_bytes": 9043968,
+          "ul_mbps": 33.765,
           "dl_bytes": 12189696,
-          "dl_mbps": 48.744
+          "dl_mbps": 48.752
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots20 / 20 ms at 15 kHz FDD)"
+      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots20 / 20 ms at 15 kHz FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 461,
+        "gnb_csi1_nonzero": 461,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=461/461"
+      }
     },
     {
       "case": "csirs_period_80ms_fdd",
@@ -902,7 +1000,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -930,11 +1029,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2464,
+          2943,
           0
         ],
         "ue_ul_rounds": [
-          740,
+          1348,
           0
         ],
         "ue_dl_retx": 0,
@@ -989,24 +1088,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.096,
-            "avg": 19.643,
-            "max": 23.54
+            "min": 10.97,
+            "avg": 16.598,
+            "max": 20.212
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 15.987,
-          "dl_bytes": 13893632,
-          "dl_mbps": 55.561
+          "ul_bytes": 9568256,
+          "ul_mbps": 35.67,
+          "dl_bytes": 12582912,
+          "dl_mbps": 50.33
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots80 / 80 ms at 15 kHz FDD)"
+      "spec_ref": "TS 38.331 CSI-ResourcePeriodicityAndOffset (slots80 / 80 ms at 15 kHz FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 115,
+        "gnb_csi1_nonzero": 115,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=115/115"
+      }
     },
     {
       "case": "csirs_period_10ms_2port_tdd",
@@ -1028,7 +1140,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -1056,11 +1169,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2514,
+          2664,
           0
         ],
         "ue_ul_rounds": [
-          1110,
+          1120,
           0
         ],
         "ue_dl_retx": 0,
@@ -1115,9 +1228,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 28.891,
-            "avg": 30.677,
-            "max": 33.079
+            "min": 26.987,
+            "avg": 28.319,
+            "max": 29.634
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -1125,14 +1238,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.56,
-          "dl_bytes": 14024704,
-          "dl_mbps": 56.077
+          "ul_mbps": 16.637,
+          "dl_bytes": 13238272,
+          "dl_mbps": 52.93
         },
         "ok": true
       },
       "dimension": "periodicity",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (2-port fd_CDM2 CSI-RS at 10 ms / 20 slots)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (2-port fd_CDM2 CSI-RS at 10 ms / 20 slots)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -24,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 714,
+        "gnb_csi1_nonzero": 714,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=714/714"
+      }
     },
     {
       "case": "csirs_aperiodic_1port_tdd",
@@ -1154,7 +1280,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -1182,11 +1309,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4382,
+          4462,
           0
         ],
         "ue_ul_rounds": [
-          1382,
+          1368,
           0
         ],
         "ue_dl_retx": 0,
@@ -1241,9 +1368,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 10.101,
-            "avg": 16.715,
-            "max": 22.017
+            "min": 10.051,
+            "avg": 12.77,
+            "max": 17.208
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -1251,14 +1378,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4325376,
-          "ul_mbps": 15.695,
-          "dl_bytes": 10092544,
-          "dl_mbps": 40.355
+          "ul_mbps": 16.085,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.878
         },
         "ok": true
       },
       "dimension": "aperiodic_report",
-      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic CSI-ReportConfig triggered via DCI 0_1 on PUSCH, 1-port TDD)"
+      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic CSI-ReportConfig triggered via DCI 0_1 on PUSCH, 1-port TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 199,
+        "gnb_csi1_nonzero": 199,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=199/199"
+      }
     },
     {
       "case": "csirs_aperiodic_1port_fdd",
@@ -1280,7 +1420,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -1308,11 +1449,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2933,
+          3074,
           0
         ],
         "ue_ul_rounds": [
-          1341,
+          1285,
           0
         ],
         "ue_dl_retx": 0,
@@ -1367,24 +1508,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.007,
-            "avg": 22.535,
-            "max": 26.47
+            "min": 11.562,
+            "avg": 13.313,
+            "max": 15.812
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 9699328,
-          "ul_mbps": 36.257,
-          "dl_bytes": 12189696,
-          "dl_mbps": 48.74
+          "ul_bytes": 9043968,
+          "ul_mbps": 34.407,
+          "dl_bytes": 13893632,
+          "dl_mbps": 55.565
         },
         "ok": true
       },
       "dimension": "aperiodic_report",
-      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic CSI reporting on PUSCH, 1-port FDD)"
+      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic CSI reporting on PUSCH, 1-port FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 163,
+        "gnb_csi1_nonzero": 163,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=163/163"
+      }
     },
     {
       "case": "csirs_aperiodic_2port_mimo",
@@ -1406,7 +1560,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -1434,11 +1589,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          1993,
+          2557,
           0
         ],
         "ue_ul_rounds": [
-          1046,
+          1135,
           0
         ],
         "ue_dl_retx": 0,
@@ -1493,24 +1648,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.287,
-            "avg": 28.438,
-            "max": 37.597
+            "min": 22.649,
+            "avg": 23.25,
+            "max": 24.207
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.407,
-          "dl_bytes": 10223616,
-          "dl_mbps": 40.891
+          "ul_bytes": 4718592,
+          "ul_mbps": 17.445,
+          "dl_bytes": 13631488,
+          "dl_mbps": 54.518
         },
         "ok": true
       },
       "dimension": "aperiodic_report",
-      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic 2-port Type-I RI/PMI/CQI on PUSCH)"
+      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic 2-port Type-I RI/PMI/CQI on PUSCH)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -24,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 166,
+        "gnb_csi1_nonzero": 166,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=166/166"
+      }
     },
     {
       "case": "csirs_aperiodic_4port_mimo",
@@ -1532,7 +1700,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -1560,889 +1729,7 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2487,
-          0
-        ],
-        "ue_ul_rounds": [
-          799,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 4,
-        "ue_rx": 4
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 4,
-        "rx_antennas": 4,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "4T4R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 32.418,
-            "avg": 35.983,
-            "max": 39.177
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 3145728,
-          "ul_mbps": 11.842,
-          "dl_bytes": 6553600,
-          "dl_mbps": 26.204
-        },
-        "ok": true
-      },
-      "dimension": "aperiodic_report",
-      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic 4-port Type-I RI/PMI/CQI on PUSCH)"
-    },
-    {
-      "case": "csirs_aperiodic_cqi_table2",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 30 kHz TDD aperiodic CSI reporting on PUSCH with 256QAM CQI Table 2",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          4300,
-          0
-        ],
-        "ue_ul_rounds": [
-          1360,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 1,
-        "ue_rx": 1
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 1,
-        "rx_antennas": 1,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "1T1R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 14.587,
-            "avg": 17.065,
-            "max": 18.46
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 4194304,
-          "ul_mbps": 15.55,
-          "dl_bytes": 9830400,
-          "dl_mbps": 39.313
-        },
-        "ok": true
-      },
-      "dimension": "aperiodic_report",
-      "spec_ref": "TS 38.214 \u00a75.2.1.4 / Table 5.2.2.1-3 (aperiodic CSI with 256QAM CQI Table 2)"
-    },
-    {
-      "case": "csirs_2port_type1_tdd",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 2T2R TDD: 2-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel codebook + periodic RI/PMI/CQI",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          2802,
-          0
-        ],
-        "ue_ul_rounds": [
-          1137,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 2,
-        "ue_rx": 2
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 2,
-        "rx_antennas": 2,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "2T2R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 27.863,
-            "avg": 29.539,
-            "max": 32.477
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 4587520,
-          "ul_mbps": 17.091,
-          "dl_bytes": 13107200,
-          "dl_mbps": 52.408
-        },
-        "ok": true
-      },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 3 / TS 38.214 \u00a75.2.2.2.1 (2-port fd-CDM2 Type-I TDD)"
-    },
-    {
-      "case": "csirs_2port_type1_fdd",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n3 2T2R 15 kHz FDD: 2-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel codebook",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          1855,
-          0
-        ],
-        "ue_ul_rounds": [
-          913,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 0,
-        "prb": 106,
-        "band": 3,
-        "dl_freq_hz": 1825000000,
-        "ul_offset_hz": -95000000,
-        "ssb": 66,
-        "ue_tx": 2,
-        "ue_rx": 2
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 2,
-        "rx_antennas": 2,
-        "arfcn": 365000,
-        "band": 3,
-        "dl_freq_mhz": "1825",
-        "ul_freq_mhz": "1730",
-        "prb": 106,
-        "scs_khz": 15,
-        "offset_to_point_a": 5,
-        "k_ssb": 6,
-        "dl_freq_hz": 1825000000,
-        "ul_freq_hz": 1730000000
-      },
-      "run": {
-        "band": 3,
-        "bandwidth_mhz": 20,
-        "scs_khz": 15,
-        "prb": 106,
-        "srate": 30.72,
-        "antennas": "2T2R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 25.065,
-            "avg": 29.453,
-            "max": 32.558
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 8257536,
-          "ul_mbps": 31.111,
-          "dl_bytes": 8912896,
-          "dl_mbps": 35.635
-        },
-        "ok": true
-      },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 3 / TS 38.214 \u00a75.2.2.2.1 (2-port fd-CDM2 Type-I FDD)"
-    },
-    {
-      "case": "csirs_4port_type1_tdd",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 4T4R TDD: 4-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel (2,1) codebook + periodic RI/PMI/CQI",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          2361,
-          0
-        ],
-        "ue_ul_rounds": [
-          787,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 4,
-        "ue_rx": 4
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 4,
-        "rx_antennas": 4,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "4T4R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 37.98,
-            "avg": 40.748,
-            "max": 44.785
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 3145728,
-          "ul_mbps": 11.665,
-          "dl_bytes": 6291456,
-          "dl_mbps": 25.156
-        },
-        "ok": true
-      },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 4 / TS 38.214 \u00a75.2.2.2.1 (4-port fd-CDM2 Type-I N1=2,N2=1 TDD)"
-    },
-    {
-      "case": "csirs_4port_type1_fdd",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n3 4T4R 15 kHz FDD: 4-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel (2,1) codebook",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          603,
-          0
-        ],
-        "ue_ul_rounds": [
-          510,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 0,
-        "prb": 106,
-        "band": 3,
-        "dl_freq_hz": 1825000000,
-        "ul_offset_hz": -95000000,
-        "ssb": 66,
-        "ue_tx": 4,
-        "ue_rx": 4
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 4,
-        "rx_antennas": 4,
-        "arfcn": 365000,
-        "band": 3,
-        "dl_freq_mhz": "1825",
-        "ul_freq_mhz": "1730",
-        "prb": 106,
-        "scs_khz": 15,
-        "offset_to_point_a": 5,
-        "k_ssb": 6,
-        "dl_freq_hz": 1825000000,
-        "ul_freq_hz": 1730000000
-      },
-      "run": {
-        "band": 3,
-        "bandwidth_mhz": 20,
-        "scs_khz": 15,
-        "prb": 106,
-        "srate": 30.72,
-        "antennas": "4T4R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 28.107,
-            "avg": 37.608,
-            "max": 47.433
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 4980736,
-          "ul_mbps": 18.862,
-          "dl_bytes": 5767168,
-          "dl_mbps": 23.057
-        },
-        "ok": true
-      },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 4 / TS 38.214 \u00a75.2.2.2.1 (4-port fd-CDM2 Type-I N1=2,N2=1 FDD)"
-    },
-    {
-      "case": "csirs_4port_type2_codebook",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 4T4R TDD with type2_codebook_enabled=true and aperiodic CSI reporting on PUSCH",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          2304,
-          0
-        ],
-        "ue_ul_rounds": [
-          835,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 4,
-        "ue_rx": 4
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 4,
-        "rx_antennas": 4,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "4T4R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 39.406,
-            "avg": 44.512,
-            "max": 47.456
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 3407872,
-          "ul_mbps": 12.172,
-          "dl_bytes": 6422528,
-          "dl_mbps": 25.682
-        },
-        "ok": true
-      },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.214 \u00a75.2.2.2.3 (4-port Type-II codebook enabled with aperiodic CSI on PUSCH)"
-    },
-    {
-      "case": "csirs_4port_max_rank_2",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 4T4R TDD with 4-port CSI-RS and Type-I RI restriction capped at max_rank=2",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          2314,
+          2317,
           0
         ],
         "ue_ul_rounds": [
@@ -2501,32 +1788,45 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 35.386,
-            "avg": 41.746,
-            "max": 47.487
+            "min": 30.996,
+            "avg": 35.755,
+            "max": 42.487
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 3145728,
-          "ul_mbps": 11.506,
-          "dl_bytes": 5767168,
-          "dl_mbps": 23.065
+          "ul_bytes": 3276800,
+          "ul_mbps": 12.226,
+          "dl_bytes": 6029312,
+          "dl_mbps": 24.111
         },
         "ok": true
       },
-      "dimension": "ports_and_codebook",
-      "spec_ref": "TS 38.214 \u00a75.2.2.2.1 (4-port Type-I codebook with RI restriction bitmap = rank <= 2)"
+      "dimension": "aperiodic_report",
+      "spec_ref": "TS 38.214 \u00a75.2.1.4 (aperiodic 4-port Type-I RI/PMI/CQI on PUSCH)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 4,
+        "na_samples": 0,
+        "median_rsrp_dbm": -30.0,
+        "median_cqi": 15.0,
+        "max_ri": 1,
+        "gnb_csi1_total": 130,
+        "gnb_csi1_nonzero": 130,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=130/130"
+      }
     },
     {
-      "case": "csirs_cqi_table2_qam256",
+      "case": "csirs_aperiodic_cqi_table2",
       "files": [
         "csirs_suite"
       ],
       "kind": "cell",
-      "note": "CSI-ReportConfig with CQI Table 2 (256QAM, pdsch.mcs_table=qam256)",
+      "note": "n78 30 kHz TDD aperiodic CSI reporting on PUSCH with 256QAM CQI Table 2",
       "state": "PASS",
       "reason": "",
       "checks": {
@@ -2540,7 +1840,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -2568,11 +1869,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4693,
+          4720,
           0
         ],
         "ue_ul_rounds": [
-          1353,
+          1367,
           0
         ],
         "ue_dl_retx": 0,
@@ -2627,32 +1928,45 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 14.438,
-            "avg": 21.723,
-            "max": 26.382
+            "min": 13.619,
+            "avg": 19.44,
+            "max": 24.188
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 15.281,
-          "dl_bytes": 11403264,
-          "dl_mbps": 45.608
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.78,
+          "dl_bytes": 11272192,
+          "dl_mbps": 45.077
         },
         "ok": true
       },
-      "dimension": "cqi_table",
-      "spec_ref": "TS 38.214 Table 5.2.2.1-3 (CSI-ReportConfig cqi-Table = table2 for 256QAM)"
+      "dimension": "aperiodic_report",
+      "spec_ref": "TS 38.214 \u00a75.2.1.4 / Table 5.2.2.1-3 (aperiodic CSI with 256QAM CQI Table 2)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 209,
+        "gnb_csi1_nonzero": 209,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=209/209"
+      }
     },
     {
-      "case": "csirs_cqi_table3_qam64lowse",
+      "case": "csirs_2port_type1_tdd",
       "files": [
         "csirs_suite"
       ],
       "kind": "cell",
-      "note": "CSI-ReportConfig with CQI Table 3 (URLLC low-SE, pdsch.mcs_table=qam64lowse)",
+      "note": "n78 2T2R TDD: 2-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel codebook + periodic RI/PMI/CQI",
       "state": "PASS",
       "reason": "",
       "checks": {
@@ -2666,7 +1980,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -2694,137 +2009,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4572,
+          2752,
           0
         ],
         "ue_ul_rounds": [
-          1347,
-          0
-        ],
-        "ue_dl_retx": 0,
-        "ue_ul_retx": 0
-      },
-      "derived": {
-        "numerology": 1,
-        "prb": 51,
-        "band": 78,
-        "dl_freq_hz": 3489420000,
-        "ul_offset_hz": 0,
-        "ssb": 0,
-        "ue_tx": 1,
-        "ue_rx": 1
-      },
-      "cell": {
-        "pci": 1,
-        "bandwidth_mhz": 20,
-        "tx_antennas": 1,
-        "rx_antennas": 1,
-        "arfcn": 632628,
-        "band": 78,
-        "dl_freq_mhz": "3489.42",
-        "ul_freq_mhz": "3489.42",
-        "prb": 51,
-        "scs_khz": 30,
-        "offset_to_point_a": 0,
-        "k_ssb": 0,
-        "dl_freq_hz": 3489420000,
-        "ul_freq_hz": 3489420000
-      },
-      "run": {
-        "band": 78,
-        "bandwidth_mhz": 20,
-        "scs_khz": 30,
-        "prb": 51,
-        "srate": 30.72,
-        "antennas": "1T1R"
-      },
-      "exit_codes": [
-        0,
-        0
-      ],
-      "core": true,
-      "payload": {
-        "ifname": "oaitun_ue1",
-        "ue_ip": "10.45.1.2",
-        "peer_ip": "10.45.1.1",
-        "ping": {
-          "ok": true,
-          "transmitted": 3,
-          "received": 3,
-          "loss_percent": 0.0,
-          "rtt_ms": {
-            "min": 10.163,
-            "avg": 14.562,
-            "max": 21.744
-          },
-          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
-        },
-        "throughput": {
-          "ok": true,
-          "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 14.875,
-          "dl_bytes": 10878976,
-          "dl_mbps": 43.497
-        },
-        "ok": true
-      },
-      "dimension": "cqi_table",
-      "spec_ref": "TS 38.214 Table 5.2.2.1-4 (CSI-ReportConfig cqi-Table = table3 for qam64LowSE)"
-    },
-    {
-      "case": "csirs_cqi_table2_2port_mimo",
-      "files": [
-        "csirs_suite"
-      ],
-      "kind": "cell",
-      "note": "n78 2T2R TDD with 2-port Type-I CSI and CQI Table 2 (256QAM)",
-      "state": "PASS",
-      "reason": "",
-      "checks": {
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "milestones": {
-        "cell up": true,
-        "SSB derived": true,
-        "UE synced": true,
-        "PRACH": true,
-        "RAR": true,
-        "Msg3": true,
-        "RRC setup": true,
-        "RRC connected": true,
-        "0 HARQ failures": true,
-        "NG setup": true,
-        "registration": true,
-        "PDU session (UE)": true,
-        "PDU session (gNB)": true,
-        "UE tunnel": true,
-        "ping": true,
-        "UL payload": true,
-        "DL payload": true
-      },
-      "harq": {
-        "ok": true,
-        "failures": 0,
-        "ul_crc_ko": 0,
-        "harq_discards": 0,
-        "dl_nacks": 0,
-        "ue_dl_rounds": [
-          2484,
-          0
-        ],
-        "ue_ul_rounds": [
-          1102,
+          1138,
           0
         ],
         "ue_dl_retx": 0,
@@ -2879,9 +2068,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 20.816,
-            "avg": 24.342,
-            "max": 29.644
+            "min": 14.357,
+            "avg": 21.236,
+            "max": 27.533
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -2889,14 +2078,1147 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4587520,
-          "ul_mbps": 17.022,
-          "dl_bytes": 13238272,
-          "dl_mbps": 52.946
+          "ul_mbps": 16.802,
+          "dl_bytes": 16121856,
+          "dl_mbps": 64.468
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 3 / TS 38.214 \u00a75.2.2.2.1 (2-port fd-CDM2 Type-I TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -24,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 364,
+        "gnb_csi1_nonzero": 363,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/364"
+      }
+    },
+    {
+      "case": "csirs_2port_type1_fdd",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 2T2R 15 kHz FDD: 2-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel codebook",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          1885,
+          0
+        ],
+        "ue_ul_rounds": [
+          946,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 24.791,
+            "avg": 26.786,
+            "max": 30.692
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 8781824,
+          "ul_mbps": 33.06,
+          "dl_bytes": 8650752,
+          "dl_mbps": 34.588
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 3 / TS 38.214 \u00a75.2.2.2.1 (2-port fd-CDM2 Type-I FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -27,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 325,
+        "gnb_csi1_nonzero": 325,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-27dBm CQI=15 RI=2 csi1=325/325"
+      }
+    },
+    {
+      "case": "csirs_4port_type1_tdd",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 4T4R TDD: 4-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel (2,1) codebook + periodic RI/PMI/CQI",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2180,
+          0
+        ],
+        "ue_ul_rounds": [
+          804,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 4,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 4,
+        "rx_antennas": 4,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "4T4R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 24.56,
+            "avg": 32.235,
+            "max": 43.036
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 3145728,
+          "ul_mbps": 11.729,
+          "dl_bytes": 5373952,
+          "dl_mbps": 21.489
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 4 / TS 38.214 \u00a75.2.2.2.1 (4-port fd-CDM2 Type-I N1=2,N2=1 TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 4,
+        "na_samples": 0,
+        "median_rsrp_dbm": -30.0,
+        "median_cqi": 15.0,
+        "max_ri": 1,
+        "gnb_csi1_total": 260,
+        "gnb_csi1_nonzero": 259,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=259/260"
+      }
+    },
+    {
+      "case": "csirs_4port_type1_fdd",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n3 4T4R 15 kHz FDD: 4-port NZP-CSI-RS (fd-CDM2) + Type-I single-panel (2,1) codebook",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          925,
+          0
+        ],
+        "ue_ul_rounds": [
+          551,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 0,
+        "prb": 106,
+        "band": 3,
+        "dl_freq_hz": 1825000000,
+        "ul_offset_hz": -95000000,
+        "ssb": 66,
+        "ue_tx": 4,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 4,
+        "rx_antennas": 4,
+        "arfcn": 365000,
+        "band": 3,
+        "dl_freq_mhz": "1825",
+        "ul_freq_mhz": "1730",
+        "prb": 106,
+        "scs_khz": 15,
+        "offset_to_point_a": 5,
+        "k_ssb": 6,
+        "dl_freq_hz": 1825000000,
+        "ul_freq_hz": 1730000000
+      },
+      "run": {
+        "band": 3,
+        "bandwidth_mhz": 20,
+        "scs_khz": 15,
+        "prb": 106,
+        "srate": 30.72,
+        "antennas": "4T4R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 27.425,
+            "avg": 33.902,
+            "max": 45.651
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 5111808,
+          "ul_mbps": 19.045,
+          "dl_bytes": 5636096,
+          "dl_mbps": 22.537
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.211 Table 7.4.1.5.3-1 row 4 / TS 38.214 \u00a75.2.2.2.1 (4-port fd-CDM2 Type-I N1=2,N2=1 FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 3,
+        "na_samples": 0,
+        "median_rsrp_dbm": -34,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 206,
+        "gnb_csi1_nonzero": 206,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-34dBm CQI=15 RI=1 csi1=206/206"
+      }
+    },
+    {
+      "case": "csirs_4port_type2_codebook",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 4T4R TDD with type2_codebook_enabled=true and aperiodic CSI reporting on PUSCH",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2233,
+          0
+        ],
+        "ue_ul_rounds": [
+          771,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 4,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 4,
+        "rx_antennas": 4,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "4T4R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 26.889,
+            "avg": 35.332,
+            "max": 50.043
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 3145728,
+          "ul_mbps": 11.785,
+          "dl_bytes": 5505024,
+          "dl_mbps": 22.019
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.214 \u00a75.2.2.2.3 (4-port Type-II codebook enabled with aperiodic CSI on PUSCH)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 4,
+        "na_samples": 0,
+        "median_rsrp_dbm": -30.0,
+        "median_cqi": 15.0,
+        "max_ri": 1,
+        "gnb_csi1_total": 120,
+        "gnb_csi1_nonzero": 120,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=120/120"
+      }
+    },
+    {
+      "case": "csirs_4port_max_rank_2",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 4T4R TDD with 4-port CSI-RS and Type-I RI restriction capped at max_rank=2",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2297,
+          0
+        ],
+        "ue_ul_rounds": [
+          795,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 4,
+        "ue_rx": 4
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 4,
+        "rx_antennas": 4,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "4T4R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 28.19,
+            "avg": 38.015,
+            "max": 51.749
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 3145728,
+          "ul_mbps": 11.863,
+          "dl_bytes": 5767168,
+          "dl_mbps": 23.063
+        },
+        "ok": true
+      },
+      "dimension": "ports_and_codebook",
+      "spec_ref": "TS 38.214 \u00a75.2.2.2.1 (4-port Type-I codebook with RI restriction bitmap = rank <= 2)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 4,
+        "na_samples": 0,
+        "median_rsrp_dbm": -30.0,
+        "median_cqi": 15.0,
+        "max_ri": 1,
+        "gnb_csi1_total": 267,
+        "gnb_csi1_nonzero": 267,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=267/267"
+      }
+    },
+    {
+      "case": "csirs_cqi_table2_qam256",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "CSI-ReportConfig with CQI Table 2 (256QAM, pdsch.mcs_table=qam256)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4501,
+          0
+        ],
+        "ue_ul_rounds": [
+          1380,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 13.761,
+            "avg": 16.642,
+            "max": 20.455
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.548,
+          "dl_bytes": 10485760,
+          "dl_mbps": 41.935
         },
         "ok": true
       },
       "dimension": "cqi_table",
-      "spec_ref": "TS 38.214 Table 5.2.2.1-3 (2-port Type-I RI/PMI + CQI Table 2 256QAM)"
+      "spec_ref": "TS 38.214 Table 5.2.2.1-3 (CSI-ReportConfig cqi-Table = table2 for 256QAM)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 484,
+        "gnb_csi1_nonzero": 484,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484"
+      }
+    },
+    {
+      "case": "csirs_cqi_table3_qam64lowse",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "CSI-ReportConfig with CQI Table 3 (URLLC low-SE, pdsch.mcs_table=qam64lowse)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          4698,
+          0
+        ],
+        "ue_ul_rounds": [
+          1461,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 1,
+        "ue_rx": 1
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 1,
+        "rx_antennas": 1,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "1T1R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 12.842,
+            "avg": 14.934,
+            "max": 17.195
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4587520,
+          "ul_mbps": 16.689,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.463
+        },
+        "ok": true
+      },
+      "dimension": "cqi_table",
+      "spec_ref": "TS 38.214 Table 5.2.2.1-4 (CSI-ReportConfig cqi-Table = table3 for qam64LowSE)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 482,
+        "gnb_csi1_nonzero": 482,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=482/482"
+      }
+    },
+    {
+      "case": "csirs_cqi_table2_2port_mimo",
+      "files": [
+        "csirs_suite"
+      ],
+      "kind": "cell",
+      "note": "n78 2T2R TDD with 2-port Type-I CSI and CQI Table 2 (256QAM)",
+      "state": "PASS",
+      "reason": "",
+      "checks": {
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true,
+        "CSI-RS detection": true
+      },
+      "milestones": {
+        "cell up": true,
+        "SSB derived": true,
+        "UE synced": true,
+        "PRACH": true,
+        "RAR": true,
+        "Msg3": true,
+        "RRC setup": true,
+        "RRC connected": true,
+        "0 HARQ failures": true,
+        "NG setup": true,
+        "registration": true,
+        "PDU session (UE)": true,
+        "PDU session (gNB)": true,
+        "UE tunnel": true,
+        "ping": true,
+        "UL payload": true,
+        "DL payload": true
+      },
+      "harq": {
+        "ok": true,
+        "failures": 0,
+        "ul_crc_ko": 0,
+        "harq_discards": 0,
+        "dl_nacks": 0,
+        "ue_dl_rounds": [
+          2143,
+          0
+        ],
+        "ue_ul_rounds": [
+          1079,
+          0
+        ],
+        "ue_dl_retx": 0,
+        "ue_ul_retx": 0
+      },
+      "derived": {
+        "numerology": 1,
+        "prb": 51,
+        "band": 78,
+        "dl_freq_hz": 3489420000,
+        "ul_offset_hz": 0,
+        "ssb": 0,
+        "ue_tx": 2,
+        "ue_rx": 2
+      },
+      "cell": {
+        "pci": 1,
+        "bandwidth_mhz": 20,
+        "tx_antennas": 2,
+        "rx_antennas": 2,
+        "arfcn": 632628,
+        "band": 78,
+        "dl_freq_mhz": "3489.42",
+        "ul_freq_mhz": "3489.42",
+        "prb": 51,
+        "scs_khz": 30,
+        "offset_to_point_a": 0,
+        "k_ssb": 0,
+        "dl_freq_hz": 3489420000,
+        "ul_freq_hz": 3489420000
+      },
+      "run": {
+        "band": 78,
+        "bandwidth_mhz": 20,
+        "scs_khz": 30,
+        "prb": 51,
+        "srate": 30.72,
+        "antennas": "2T2R"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "core": true,
+      "payload": {
+        "ifname": "oaitun_ue1",
+        "ue_ip": "10.45.1.2",
+        "peer_ip": "10.45.1.1",
+        "ping": {
+          "ok": true,
+          "transmitted": 3,
+          "received": 3,
+          "loss_percent": 0.0,
+          "rtt_ms": {
+            "min": 22.838,
+            "avg": 31.081,
+            "max": 37.055
+          },
+          "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
+        },
+        "throughput": {
+          "ok": true,
+          "tool": "iperf3",
+          "ul_bytes": 4587520,
+          "ul_mbps": 16.689,
+          "dl_bytes": 12845056,
+          "dl_mbps": 51.367
+        },
+        "ok": true
+      },
+      "dimension": "cqi_table",
+      "spec_ref": "TS 38.214 Table 5.2.2.1-3 (2-port Type-I RI/PMI + CQI Table 2 256QAM)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -24,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 373,
+        "gnb_csi1_nonzero": 373,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=373/373"
+      }
     },
     {
       "case": "csirs_trs_syms_6_10_zp_sym9",
@@ -2918,7 +3240,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -2946,11 +3269,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4451,
+          4202,
           0
         ],
         "ue_ul_rounds": [
-          1432,
+          1394,
           0
         ],
         "ue_dl_retx": 0,
@@ -3005,24 +3328,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 13.817,
-            "avg": 18.775,
-            "max": 25.819
+            "min": 11.049,
+            "avg": 18.191,
+            "max": 21.978
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4456448,
-          "ul_mbps": 16.316,
-          "dl_bytes": 9306112,
-          "dl_mbps": 37.208
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.679,
+          "dl_bytes": 8912896,
+          "dl_mbps": 35.646
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (TRS symbols {6,10} and ZP-CSI-RS symbol 9 with PDSCH DMRS pos3)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (TRS symbols {6,10} and ZP-CSI-RS symbol 9 with PDSCH DMRS pos3)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 468,
+        "gnb_csi1_nonzero": 468,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=468/468"
+      }
     },
     {
       "case": "csirs_meas_offset_5_tdd",
@@ -3044,7 +3380,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3072,11 +3409,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4508,
+          4622,
           0
         ],
         "ue_ul_rounds": [
-          1309,
+          1355,
           0
         ],
         "ue_dl_retx": 0,
@@ -3131,24 +3468,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 10.254,
-            "avg": 17.172,
-            "max": 25.08
+            "min": 15.18,
+            "avg": 18.237,
+            "max": 22.454
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 15.177,
-          "dl_bytes": 10485760,
-          "dl_mbps": 41.922
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.237,
+          "dl_bytes": 11141120,
+          "dl_mbps": 44.552
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=5 on 30 kHz TDD)"
+      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=5 on 30 kHz TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 494,
+        "gnb_csi1_nonzero": 494,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=494/494"
+      }
     },
     {
       "case": "csirs_meas_offset_12_tdd",
@@ -3170,7 +3520,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3198,11 +3549,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4600,
+          4518,
           0
         ],
         "ue_ul_rounds": [
-          1392,
+          1499,
           0
         ],
         "ue_dl_retx": 0,
@@ -3257,24 +3608,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 12.247,
-            "avg": 17.084,
-            "max": 20.16
+            "min": 11.099,
+            "avg": 15.851,
+            "max": 19.843
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 15.496,
-          "dl_bytes": 10747904,
-          "dl_mbps": 42.981
+          "ul_bytes": 4587520,
+          "ul_mbps": 16.945,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.875
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=12 on 30 kHz TDD)"
+      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=12 on 30 kHz TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 488,
+        "gnb_csi1_nonzero": 488,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488"
+      }
     },
     {
       "case": "csirs_tracking_offset_12_tdd",
@@ -3296,7 +3660,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3324,11 +3689,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4203,
+          4594,
           0
         ],
         "ue_ul_rounds": [
-          1365,
+          1379,
           0
         ],
         "ue_dl_retx": 0,
@@ -3383,9 +3748,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.051,
-            "avg": 19.048,
-            "max": 21.228
+            "min": 13.299,
+            "avg": 18.768,
+            "max": 23.103
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -3393,14 +3758,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4194304,
-          "ul_mbps": 15.251,
-          "dl_bytes": 9306112,
-          "dl_mbps": 37.223
+          "ul_mbps": 15.718,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.462
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (custom TRS tracking_csi_rs_slot_offset=12 on 30 kHz TDD)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (custom TRS tracking_csi_rs_slot_offset=12 on 30 kHz TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 470,
+        "gnb_csi1_nonzero": 470,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=470/470"
+      }
     },
     {
       "case": "csirs_zp_offset_5_tdd",
@@ -3422,7 +3800,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3450,11 +3829,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4542,
+          4663,
           0
         ],
         "ue_ul_rounds": [
-          1464,
+          1360,
           0
         ],
         "ue_dl_retx": 0,
@@ -3509,24 +3888,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 9.808,
-            "avg": 12.931,
-            "max": 15.107
+            "min": 21.213,
+            "avg": 22.513,
+            "max": 23.909
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 15.823,
-          "dl_bytes": 10354688,
-          "dl_mbps": 41.417
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.508,
+          "dl_bytes": 10878976,
+          "dl_mbps": 43.509
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.331 ZP-CSI-RS-Resource (zp_csi_rs_slot_offset=5 distinct from meas offset 2, TDD)"
+      "spec_ref": "TS 38.331 ZP-CSI-RS-Resource (zp_csi_rs_slot_offset=5 distinct from meas offset 2, TDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 484,
+        "gnb_csi1_nonzero": 484,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484"
+      }
     },
     {
       "case": "csirs_meas_offset_5_fdd",
@@ -3548,7 +3940,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3576,11 +3969,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3059,
+          2671,
           0
         ],
         "ue_ul_rounds": [
-          1314,
+          1020,
           0
         ],
         "ue_dl_retx": 0,
@@ -3635,24 +4028,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.232,
-            "avg": 14.975,
-            "max": 18.112
+            "min": 18.043,
+            "avg": 20.818,
+            "max": 24.274
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 9043968,
-          "ul_mbps": 33.884,
-          "dl_bytes": 13500416,
-          "dl_mbps": 53.975
+          "ul_bytes": 6291456,
+          "ul_mbps": 24.117,
+          "dl_bytes": 12582912,
+          "dl_mbps": 50.322
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=5 on 15 kHz FDD)"
+      "spec_ref": "TS 38.331 NZP-CSI-RS-Resource (custom meas_csi_rs_slot_offset=5 on 15 kHz FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 446,
+        "gnb_csi1_nonzero": 446,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446"
+      }
     },
     {
       "case": "csirs_tracking_offset_15_fdd",
@@ -3674,7 +4080,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3702,11 +4109,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3145,
+          2997,
           0
         ],
         "ue_ul_rounds": [
-          1378,
+          1276,
           0
         ],
         "ue_dl_retx": 0,
@@ -3761,24 +4168,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 11.812,
-            "avg": 13.609,
-            "max": 16.294
+            "min": 13.471,
+            "avg": 14.6,
+            "max": 16.566
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 10092544,
-          "ul_mbps": 37.559,
-          "dl_bytes": 13631488,
-          "dl_mbps": 54.515
+          "ul_bytes": 9043968,
+          "ul_mbps": 33.854,
+          "dl_bytes": 13500416,
+          "dl_mbps": 53.987
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (custom TRS tracking_csi_rs_slot_offset=15 on 15 kHz FDD)"
+      "spec_ref": "TS 38.214 \u00a75.1.6.1.1 (custom TRS tracking_csi_rs_slot_offset=15 on 15 kHz FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 463,
+        "gnb_csi1_nonzero": 463,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=463/463"
+      }
     },
     {
       "case": "csirs_zp_offset_4_fdd",
@@ -3800,7 +4220,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3828,11 +4249,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          3214,
+          3090,
           0
         ],
         "ue_ul_rounds": [
-          1367,
+          1298,
           0
         ],
         "ue_dl_retx": 0,
@@ -3887,24 +4308,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 13.646,
-            "avg": 18.202,
-            "max": 22.077
+            "min": 16.271,
+            "avg": 17.522,
+            "max": 20.017
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 10092544,
-          "ul_mbps": 37.764,
-          "dl_bytes": 14680064,
-          "dl_mbps": 58.693
+          "ul_bytes": 8781824,
+          "ul_mbps": 33.08,
+          "dl_bytes": 13893632,
+          "dl_mbps": 55.566
         },
         "ok": true
       },
       "dimension": "time_domain",
-      "spec_ref": "TS 38.331 ZP-CSI-RS-Resource (zp_csi_rs_slot_offset=4 distinct from meas offset 2, FDD)"
+      "spec_ref": "TS 38.331 ZP-CSI-RS-Resource (zp_csi_rs_slot_offset=4 distinct from meas offset 2, FDD)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -21,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 446,
+        "gnb_csi1_nonzero": 446,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446"
+      }
     },
     {
       "case": "csirs_pwr_offset_neg8",
@@ -3926,7 +4360,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -3954,11 +4389,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4079,
+          4557,
           0
         ],
         "ue_ul_rounds": [
-          1367,
+          1421,
           0
         ],
         "ue_dl_retx": 0,
@@ -4013,24 +4448,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.178,
-            "avg": 18.347,
-            "max": 21.376
+            "min": 18.198,
+            "avg": 19.147,
+            "max": 20.358
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4063232,
-          "ul_mbps": 15.088,
-          "dl_bytes": 9043968,
-          "dl_mbps": 36.159
+          "ul_bytes": 4194304,
+          "ul_mbps": 15.185,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.455
         },
         "ok": true
       },
       "dimension": "power_offset",
-      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = -8 dB minimum)"
+      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = -8 dB minimum)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 477,
+        "gnb_csi1_nonzero": 477,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=477/477"
+      }
     },
     {
       "case": "csirs_pwr_offset_6",
@@ -4052,7 +4500,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -4080,11 +4529,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4285,
+          4462,
           0
         ],
         "ue_ul_rounds": [
-          1395,
+          1357,
           0
         ],
         "ue_dl_retx": 0,
@@ -4139,9 +4588,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 9.556,
-            "avg": 16.069,
-            "max": 19.799
+            "min": 19.986,
+            "avg": 21.342,
+            "max": 23.111
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -4149,14 +4598,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4194304,
-          "ul_mbps": 15.117,
-          "dl_bytes": 9699328,
-          "dl_mbps": 38.79
+          "ul_mbps": 15.697,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.888
         },
         "ok": true
       },
       "dimension": "power_offset",
-      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = +6 dB)"
+      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = +6 dB)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 479,
+        "gnb_csi1_nonzero": 479,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=479/479"
+      }
     },
     {
       "case": "csirs_pwr_offset_15",
@@ -4178,7 +4640,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -4206,11 +4669,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4344,
+          4424,
           0
         ],
         "ue_ul_rounds": [
-          1340,
+          1319,
           0
         ],
         "ue_dl_retx": 0,
@@ -4265,9 +4728,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 14.882,
-            "avg": 19.556,
-            "max": 26.986
+            "min": 11.242,
+            "avg": 15.079,
+            "max": 17.591
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -4275,14 +4738,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4063232,
-          "ul_mbps": 14.85,
-          "dl_bytes": 10092544,
-          "dl_mbps": 40.365
+          "ul_mbps": 14.971,
+          "dl_bytes": 10223616,
+          "dl_mbps": 40.888
         },
         "ok": true
       },
       "dimension": "power_offset",
-      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = +15 dB maximum)"
+      "spec_ref": "TS 38.214 \u00a75.2.2.3.1 (NZP-CSI-RS powerControlOffset = +15 dB maximum)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -25,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 482,
+        "gnb_csi1_nonzero": 482,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-25dBm CQI=15 RI=1 csi1=482/482"
+      }
     },
     {
       "case": "csirs_pci_5_comb_shift",
@@ -4304,7 +4780,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -4332,11 +4809,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4035,
+          4591,
           0
         ],
         "ue_ul_rounds": [
-          1420,
+          1410,
           0
         ],
         "ue_dl_retx": 0,
@@ -4391,9 +4868,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 15.755,
-            "avg": 18.619,
-            "max": 23.346
+            "min": 15.319,
+            "avg": 22.197,
+            "max": 27.167
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -4401,14 +4878,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4325376,
-          "ul_mbps": 15.952,
-          "dl_bytes": 8912896,
-          "dl_mbps": 35.633
+          "ul_mbps": 15.877,
+          "dl_bytes": 10616832,
+          "dl_mbps": 42.458
         },
         "ok": true
       },
       "dimension": "freq_comb_and_scram",
-      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (PCI=5 -> 1-port k0=5, ZP group 2, scramblingID=5)"
+      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (PCI=5 -> 1-port k0=5, ZP group 2, scramblingID=5)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 488,
+        "gnb_csi1_nonzero": 488,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488"
+      }
     },
     {
       "case": "csirs_pci_11_comb_shift",
@@ -4430,7 +4920,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -4458,11 +4949,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          4302,
+          4377,
           0
         ],
         "ue_ul_rounds": [
-          1431,
+          1426,
           0
         ],
         "ue_dl_retx": 0,
@@ -4517,24 +5008,37 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 10.646,
-            "avg": 13.538,
-            "max": 17.582
+            "min": 13.204,
+            "avg": 20.457,
+            "max": 29.937
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 4325376,
-          "ul_mbps": 16.093,
+          "ul_bytes": 4456448,
+          "ul_mbps": 16.071,
           "dl_bytes": 9699328,
-          "dl_mbps": 38.778
+          "dl_mbps": 38.779
         },
         "ok": true
       },
       "dimension": "freq_comb_and_scram",
-      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (PCI=11 -> 1-port max k0=11, ZP group 2, scramblingID=11)"
+      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (PCI=11 -> 1-port max k0=11, ZP group 2, scramblingID=11)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 7,
+        "na_samples": 0,
+        "median_rsrp_dbm": -18,
+        "median_cqi": 15,
+        "max_ri": 1,
+        "gnb_csi1_total": 491,
+        "gnb_csi1_nonzero": 491,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=491/491"
+      }
     },
     {
       "case": "csirs_2port_pci_5",
@@ -4556,7 +5060,8 @@
         "UE tunnel": true,
         "ping": true,
         "UL payload": true,
-        "DL payload": true
+        "DL payload": true,
+        "CSI-RS detection": true
       },
       "milestones": {
         "cell up": true,
@@ -4584,11 +5089,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          2421,
+          2450,
           0
         ],
         "ue_ul_rounds": [
-          1075,
+          1083,
           0
         ],
         "ue_dl_retx": 0,
@@ -4643,9 +5148,9 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 17.664,
-            "avg": 27.43,
-            "max": 45.309
+            "min": 23.663,
+            "avg": 29.956,
+            "max": 39.701
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
@@ -4653,14 +5158,27 @@
           "ok": true,
           "tool": "iperf3",
           "ul_bytes": 4456448,
-          "ul_mbps": 16.368,
-          "dl_bytes": 11010048,
-          "dl_mbps": 44.035
+          "ul_mbps": 16.235,
+          "dl_bytes": 13500416,
+          "dl_mbps": 53.964
         },
         "ok": true
       },
       "dimension": "freq_comb_and_scram",
-      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (2-port fd-CDM2 with PCI=5 -> comb shift k0=5, scramblingID=5)"
+      "spec_ref": "TS 38.211 \u00a77.4.1.5.3 (2-port fd-CDM2 with PCI=5 -> comb shift k0=5, scramblingID=5)",
+      "csirs_check": {
+        "enabled": true,
+        "ue_samples": 5,
+        "na_samples": 0,
+        "median_rsrp_dbm": -24,
+        "median_cqi": 15,
+        "max_ri": 2,
+        "gnb_csi1_total": 363,
+        "gnb_csi1_nonzero": 363,
+        "ok": true,
+        "reason": "",
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/363"
+      }
     }
   ],
   "ocudu_unsupported": [

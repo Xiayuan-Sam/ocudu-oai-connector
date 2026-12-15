@@ -4,42 +4,42 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `srs_disabled_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.3ms, iperf3 UL 14.96 / DL 35.11 Mbps |
-| `srs_periodic_baseline` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.3ms, iperf3 UL 14.98 / DL 41.41 Mbps |
-| `srs_periodic_fdd_15k` | `resource_type` | n3 20M/15k 1T1R | **PASS** | ping 3/3 19.3ms, iperf3 UL 32.71 / DL 52.93 Mbps |
-| `srs_aperiodic_tdd_30k` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.7ms, iperf3 UL 15.25 / DL 40.88 Mbps |
-| `srs_aperiodic_fdd_15k` | `resource_type` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 34.62 / DL 57.14 Mbps |
-| `srs_aperiodic_20ms_tdd` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.8ms, iperf3 UL 16.12 / DL 40.88 Mbps |
-| `srs_comb4_periodic_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.0ms, iperf3 UL 16.02 / DL 43.51 Mbps |
-| `srs_comb4_periodic_fdd` | `tx_comb` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.4ms, iperf3 UL 31.98 / DL 48.21 Mbps |
-| `srs_comb4_aperiodic_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.7ms, iperf3 UL 14.39 / DL 38.26 Mbps |
-| `srs_comb4_2sym_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.7ms, iperf3 UL 15.18 / DL 43.50 Mbps |
-| `srs_1sym_max1_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.7ms, iperf3 UL 15.19 / DL 43.50 Mbps |
-| `srs_2sym_max2_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 15.66 / DL 44.56 Mbps |
-| `srs_4sym_max4_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.8ms, iperf3 UL 15.55 / DL 45.60 Mbps |
-| `srs_1sym_max6_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.2ms, iperf3 UL 16.70 / DL 38.78 Mbps |
-| `srs_2sym_aperiodic_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.1ms, iperf3 UL 15.14 / DL 39.30 Mbps |
-| `srs_4sym_periodic_fdd` | `time_symbols` | n3 20M/15k 1T1R | **PASS** | ping 3/3 22.2ms, iperf3 UL 33.11 / DL 54.52 Mbps |
-| `srs_period_5ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.6ms, iperf3 UL 12.91 / DL 42.98 Mbps |
-| `srs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 25.8ms, iperf3 UL 15.16 / DL 40.36 Mbps |
-| `srs_period_80ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.7ms, iperf3 UL 15.53 / DL 42.97 Mbps |
-| `srs_period_320ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.3ms, iperf3 UL 15.34 / DL 45.07 Mbps |
-| `srs_period_2ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 25.6ms, iperf3 UL 23.50 / DL 53.46 Mbps |
-| `srs_period_160ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 33.25 / DL 49.26 Mbps |
-| `srs_csrs_0_4rb` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 15.27 / DL 42.45 Mbps |
-| `srs_csrs_4_16rb_shift16` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 16.05 / DL 39.84 Mbps |
-| `srs_csrs_8_28rb_shift10` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.6ms, iperf3 UL 15.50 / DL 38.27 Mbps |
-| `srs_csrs_12_48rb_shift2` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 12.4ms, iperf3 UL 15.09 / DL 41.40 Mbps |
-| `srs_csrs_23_96rb_fdd` | `bw_and_shift` | n3 20M/15k 1T1R | **PASS** | ping 3/3 19.1ms, iperf3 UL 32.55 / DL 55.05 Mbps |
-| `srs_2port_comb2_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 34.4ms, iperf3 UL 21.38 / DL 70.25 Mbps |
-| `srs_2port_comb4_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 24.8ms, iperf3 UL 22.84 / DL 58.18 Mbps |
-| `srs_2port_comb2_aperiodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 24.9ms, iperf3 UL 24.71 / DL 65.50 Mbps |
-| `srs_2port_2sym_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 28.4ms, iperf3 UL 23.41 / DL 62.36 Mbps |
-| `srs_cs_reuse_4_comb2` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.3ms, iperf3 UL 16.96 / DL 41.93 Mbps |
-| `srs_cs_reuse_6_comb4` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.4ms, iperf3 UL 15.03 / DL 42.47 Mbps |
-| `srs_seq_id_reuse_15_pci5` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.4ms, iperf3 UL 15.23 / DL 41.41 Mbps |
-| `srs_p0_neg60` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 14.55 / DL 42.98 Mbps |
-| `srs_p0_neg100` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.0ms, iperf3 UL 15.48 / DL 44.03 Mbps |
+| `srs_disabled_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.7ms, iperf3 UL 16.23 / DL 36.17 Mbps; SRS disabled (0 detections) |
+| `srs_periodic_baseline` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.0ms, iperf3 UL 14.89 / DL 35.65 Mbps; SRS 450/452 SNR=53.7dB RSRP=-24.6dB |
+| `srs_periodic_fdd_15k` | `resource_type` | n3 20M/15k 1T1R | **PASS** | ping 3/3 15.3ms, iperf3 UL 33.01 / DL 55.02 Mbps; SRS 447/450 SNR=53.6dB RSRP=-25.5dB |
+| `srs_aperiodic_tdd_30k` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.9ms, iperf3 UL 15.38 / DL 39.84 Mbps; SRS 245/245 SNR=52.8dB RSRP=-25.4dB |
+| `srs_aperiodic_fdd_15k` | `resource_type` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 37.00 / DL 53.45 Mbps; SRS 196/196 SNR=53.7dB RSRP=-25.9dB |
+| `srs_aperiodic_20ms_tdd` | `resource_type` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.3ms, iperf3 UL 15.17 / DL 39.84 Mbps; SRS 236/236 SNR=52.8dB RSRP=-25.4dB |
+| `srs_comb4_periodic_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.6ms, iperf3 UL 14.09 / DL 38.26 Mbps; SRS 466/467 SNR=53.7dB RSRP=-24.6dB |
+| `srs_comb4_periodic_fdd` | `tx_comb` | n3 20M/15k 1T1R | **PASS** | ping 3/3 22.9ms, iperf3 UL 29.93 / DL 53.98 Mbps; SRS 457/460 SNR=53.4dB RSRP=-25.5dB |
+| `srs_comb4_aperiodic_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.6ms, iperf3 UL 15.14 / DL 41.41 Mbps; SRS 245/245 SNR=52.8dB RSRP=-25.4dB |
+| `srs_comb4_2sym_tdd` | `tx_comb` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.5ms, iperf3 UL 14.28 / DL 41.40 Mbps; SRS 471/472 SNR=53.2dB RSRP=-24.6dB |
+| `srs_1sym_max1_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 15.10 / DL 39.32 Mbps; SRS 475/477 SNR=53.7dB RSRP=-24.6dB |
+| `srs_2sym_max2_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.9ms, iperf3 UL 15.61 / DL 39.84 Mbps; SRS 494/496 SNR=53.2dB RSRP=-24.6dB |
+| `srs_4sym_max4_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.0ms, iperf3 UL 14.78 / DL 41.41 Mbps; SRS 465/467 SNR=53.3dB RSRP=-24.6dB |
+| `srs_1sym_max6_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.2ms, iperf3 UL 16.78 / DL 38.79 Mbps; SRS 479/480 SNR=53.7dB RSRP=-24.6dB |
+| `srs_2sym_aperiodic_tdd` | `time_symbols` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.7ms, iperf3 UL 14.91 / DL 43.51 Mbps; SRS 248/248 SNR=52.6dB RSRP=-25.4dB |
+| `srs_4sym_periodic_fdd` | `time_symbols` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.0ms, iperf3 UL 36.14 / DL 52.40 Mbps; SRS 430/433 SNR=53.0dB RSRP=-25.5dB |
+| `srs_period_5ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.2ms, iperf3 UL 13.24 / DL 41.40 Mbps; SRS 1955/1960 SNR=53.7dB RSRP=-24.6dB |
+| `srs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.5ms, iperf3 UL 14.17 / DL 41.92 Mbps; SRS 944/948 SNR=53.7dB RSRP=-24.6dB |
+| `srs_period_80ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.3ms, iperf3 UL 16.37 / DL 41.93 Mbps; SRS 121/122 SNR=53.7dB RSRP=-24.6dB |
+| `srs_period_320ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.9ms, iperf3 UL 15.92 / DL 43.51 Mbps; SRS 31/31 SNR=53.7dB RSRP=-24.6dB |
+| `srs_period_2ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.2ms, iperf3 UL 24.35 / DL 57.12 Mbps; SRS 4274/4303 SNR=53.6dB RSRP=-25.5dB |
+| `srs_period_160ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 13.4ms, iperf3 UL 15.93 / DL 54.51 Mbps; SRS 52/52 SNR=53.6dB RSRP=-25.5dB |
+| `srs_csrs_0_4rb` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.1ms, iperf3 UL 15.36 / DL 40.88 Mbps; SRS 494/496 SNR=55.9dB RSRP=-15.8dB |
+| `srs_csrs_4_16rb_shift16` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.9ms, iperf3 UL 15.28 / DL 39.30 Mbps; SRS 482/484 SNR=54.2dB RSRP=-20.6dB |
+| `srs_csrs_8_28rb_shift10` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.1ms, iperf3 UL 15.66 / DL 38.80 Mbps; SRS 473/474 SNR=53.1dB RSRP=-23.0dB |
+| `srs_csrs_12_48rb_shift2` | `bw_and_shift` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.6ms, iperf3 UL 16.13 / DL 40.37 Mbps; SRS 476/478 SNR=52.9dB RSRP=-25.4dB |
+| `srs_csrs_23_96rb_fdd` | `bw_and_shift` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.9ms, iperf3 UL 33.20 / DL 57.65 Mbps; SRS 441/444 SNR=53.4dB RSRP=-25.5dB |
+| `srs_2port_comb2_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 26.8ms, iperf3 UL 22.14 / DL 58.69 Mbps; SRS 351/353 SNR=46.5dB RSRP=-33.6dB |
+| `srs_2port_comb4_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 25.5ms, iperf3 UL 22.59 / DL 56.07 Mbps; SRS 350/352 SNR=47.7dB RSRP=-30.6dB |
+| `srs_2port_comb2_aperiodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 23.2ms, iperf3 UL 25.57 / DL 59.75 Mbps; SRS 181/181 SNR=45.6dB RSRP=-34.4dB |
+| `srs_2port_2sym_periodic` | `multi_port` | n78 20M/30k 2T2R | **PASS** | ping 3/3 24.5ms, iperf3 UL 24.98 / DL 60.28 Mbps; SRS 348/350 SNR=48.4dB RSRP=-30.6dB |
+| `srs_cs_reuse_4_comb2` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.6ms, iperf3 UL 15.43 / DL 40.88 Mbps; SRS 489/490 SNR=50.9dB RSRP=-27.6dB |
+| `srs_cs_reuse_6_comb4` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.7ms, iperf3 UL 15.29 / DL 41.40 Mbps; SRS 487/489 SNR=53.7dB RSRP=-24.6dB |
+| `srs_seq_id_reuse_15_pci5` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 24.6ms, iperf3 UL 15.37 / DL 39.83 Mbps; SRS 472/474 SNR=53.6dB RSRP=-24.6dB |
+| `srs_p0_neg60` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 23.0ms, iperf3 UL 15.40 / DL 42.45 Mbps; SRS 491/493 SNR=53.7dB RSRP=-24.6dB |
+| `srs_p0_neg100` | `reuse_and_power` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.8ms, iperf3 UL 16.00 / DL 39.83 Mbps; SRS 487/488 SNR=53.7dB RSRP=-24.6dB |
 
 Totals: PASS 36
 

@@ -13,9 +13,12 @@ power target p0), and records 3GPP SRS features that OCUDU cannot run.
 import argparse
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
+import re
 import shutil
+import statistics
 import sys
 import time
 
@@ -459,6 +462,95 @@ def build_plan(case):
     }
 
 
+_SRS_LINE = re.compile(
+    r"\[PHY\s*\].*\bSRS:\s+.*?"
+    r"t_align=([+-]?[\d.]+)ns\s+"
+    r"epre=([+-]?(?:[\d.]+|nan|inf))dB\s+"
+    r"rsrp=([+-]?(?:[\d.]+|nan|inf))dB\s+"
+    r"noise_var=([+-]?(?:[\d.]+|nan|inf))dB"
+)
+
+SRS_MIN_VALID_RATIO = 0.80
+SRS_MIN_MEDIAN_SNR_DB = 20.0
+SRS_MAX_EPRE_RSRP_GAP_DB = 3.0
+SRS_MAX_MEDIAN_TA_NS = 1500.0
+
+
+def check_srs_detection(case, out_dir):
+    """Verify gNB PHY SRS correlation energy, SNR, and timing alignment in gnb.log."""
+    srs_type = (case["cell_cfg"].get("srs") or {}).get("type_enabled", "disabled")
+    enabled = srs_type != "disabled"
+    log_path = Path(out_dir) / "gnb.log"
+    text = log_path.read_text(errors="replace") if log_path.is_file() else ""
+    matches = _SRS_LINE.findall(text)
+    total = len(matches)
+
+    if not enabled:
+        ok = total == 0
+        summary = "SRS disabled (0 detections)" if ok else f"unexpected SRS detections ({total}) when disabled"
+        return {
+            "enabled": False, "total": total, "valid": 0,
+            "median_snr_db": None, "median_rsrp_db": None,
+            "median_epre_gap_db": None, "median_ta_ns": None,
+            "ok": ok, "reason": "" if ok else summary, "summary": summary,
+        }
+
+    snrs, rsrps, gaps, tas = [], [], [], []
+    for ta_s, epre_s, rsrp_s, nv_s in matches:
+        ta, epre, rsrp, nv = float(ta_s), float(epre_s), float(rsrp_s), float(nv_s)
+        if math.isfinite(epre) and math.isfinite(rsrp) and math.isfinite(nv) and math.isfinite(ta):
+            snrs.append(rsrp - nv)
+            rsrps.append(rsrp)
+            gaps.append(abs(epre - rsrp))
+            tas.append(abs(ta))
+
+    valid = len(snrs)
+    if valid == 0:
+        reason = f"SRS not detected at gNB PHY (valid=0/{total})"
+        return {
+            "enabled": True, "total": total, "valid": 0,
+            "median_snr_db": None, "median_rsrp_db": None,
+            "median_epre_gap_db": None, "median_ta_ns": None,
+            "ok": False, "reason": reason, "summary": reason,
+        }
+
+    med_snr = round(statistics.median(snrs), 1)
+    med_rsrp = round(statistics.median(rsrps), 1)
+    med_gap = round(statistics.median(gaps), 1)
+    med_ta = round(statistics.median(tas), 1)
+    valid_ratio = valid / total
+
+    failures = []
+    if valid_ratio < SRS_MIN_VALID_RATIO:
+        failures.append(f"valid ratio {valid}/{total} ({valid_ratio:.0%}) < {SRS_MIN_VALID_RATIO:.0%}")
+    if med_snr < SRS_MIN_MEDIAN_SNR_DB:
+        failures.append(f"median SNR {med_snr:.1f} dB < {SRS_MIN_MEDIAN_SNR_DB:.1f} dB")
+    if med_gap > SRS_MAX_EPRE_RSRP_GAP_DB:
+        failures.append(f"median |EPRE-RSRP| {med_gap:.1f} dB > {SRS_MAX_EPRE_RSRP_GAP_DB:.1f} dB")
+    if med_ta > SRS_MAX_MEDIAN_TA_NS:
+        failures.append(f"median |t_align| {med_ta:.1f} ns > {SRS_MAX_MEDIAN_TA_NS:.1f} ns")
+
+    ok = not failures
+    summary = f"SRS {valid}/{total} SNR={med_snr:.1f}dB RSRP={med_rsrp:.1f}dB"
+    reason = "" if ok else f"SRS correlation check failed ({'; '.join(failures)})"
+    return {
+        "enabled": True, "total": total, "valid": valid,
+        "median_snr_db": med_snr, "median_rsrp_db": med_rsrp,
+        "median_epre_gap_db": med_gap, "median_ta_ns": med_ta,
+        "ok": ok, "reason": reason, "summary": summary,
+    }
+
+
+def apply_srs_check(res, case, out_dir):
+    srs_res = check_srs_detection(case, out_dir)
+    res["srs_check"] = srs_res
+    res.setdefault("checks", {})["SRS detection"] = srs_res["ok"]
+    if res["state"] == "PASS" and not srs_res["ok"]:
+        res["state"] = "INCOMPLETE"
+        res["reason"] = srs_res["reason"]
+    return res
+
+
 def run_srs_case(case, out_dir, duration, core=False, payload_duration=3.0,
                  container=payload.DEFAULT_CONTAINER, payload_tool="auto"):
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -475,7 +567,17 @@ def run_srs_case(case, out_dir, duration, core=False, payload_duration=3.0,
                           container=container, payload_tool=payload_tool)
     res["dimension"] = case["dimension"]
     res["spec_ref"] = case["spec_ref"]
-    return res
+    return apply_srs_check(res, case, out_dir)
+
+
+def _detail_with_srs(item):
+    base = (payload.format_summary(item.get("payload"))
+            if item["state"] == "PASS" and item.get("payload")
+            else (item.get("reason") or "-"))
+    srs_summary = (item.get("srs_check") or {}).get("summary")
+    if item["state"] == "PASS" and srs_summary:
+        return f"{base}; {srs_summary}" if base and base != "-" else srs_summary
+    return base
 
 
 def report(verdicts, out_dir):
@@ -491,12 +593,10 @@ def report(verdicts, out_dir):
         run = item.get("run") or {}
         cell_str = (f"n{run['band']} {run['bandwidth_mhz']}M/{run['scs_khz']}k "
                     f"{run['antennas']}") if run.get("band") else "-"
-        detail = (payload.format_summary(item.get("payload"))
-                  if item["state"] == "PASS" and item.get("payload")
-                  else (item.get("reason") or "-"))
+        detail = _detail_with_srs(item)
         lines.append(
             f"| `{item['case']}` | `{item.get('dimension', '-')}` | {cell_str} | "
-            f"**{item['state']}** | {detail.splitlines()[0][:150]} |"
+            f"**{item['state']}** | {detail.splitlines()[0][:220]} |"
         )
 
     summary = {}
@@ -520,7 +620,7 @@ def report(verdicts, out_dir):
         )
 
     (out_dir / "srs_report.md").write_text("\n".join(lines) + "\n")
-    summary_lines = [f"{item['state']:10s} {item['case']:32s} {matrix._detail(item)}" for item in verdicts]
+    summary_lines = [f"{item['state']:10s} {item['case']:32s} {_detail_with_srs(item)}" for item in verdicts]
     return summary_lines + ["", totals, f"OCUDU-unsupported SRS cases recorded: {len(OCUDU_UNSUPPORTED)}"]
 
 

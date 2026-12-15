@@ -48,5 +48,52 @@ class CsirsInventoryTests(unittest.TestCase):
         self.assertIn("csirs_cdm_4_and_8_and_td_cdm", text)
 
 
+class CsirsDetectionCheckTests(unittest.TestCase):
+    def _case(self, name):
+        return next(c for c in csirs_suite.RUNNABLE_CASES if c["name"] == name)
+
+    def test_valid_csirs_and_disabled_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "ue.log").write_text(
+                "    DL Chan: SSB 0 SINR 73.3 dB RSRP -9 dBm, RI 2 CQI 15 CSI-RS RSRP -24 dBm\n"
+                "    DL Chan: SSB 0 SINR 74.0 dB RSRP -9 dBm, RI 2 CQI 15 CSI-RS RSRP -24 dBm\n"
+            )
+            (d / "gnb.log").write_text(
+                "2026 [PHY     ] [I] [148.8] PUCCH: rnti=0x4601 format=2 prb=[11, 12) prb2=na symb=[4, 6) csi1=1111 sinr=49.8dB\n"
+            )
+            res = csirs_suite.apply_csirs_check({"state": "PASS", "reason": "", "checks": {}},
+                                                self._case("csirs_2port_type1_tdd"), d)
+            self.assertEqual(res["state"], "PASS")
+            self.assertTrue(res["checks"]["CSI-RS detection"])
+            self.assertEqual(res["csirs_check"]["max_ri"], 2)
+
+            # Disabled case expects CQI: N/A and zero gnb csi1 reports.
+            (d / "ue.log").write_text("    DL Chan: SSB 0 SINR 73.3 dB RSRP -9 dBm, RI 1 CQI: N/A\n")
+            (d / "gnb.log").write_text("")
+            dis = csirs_suite.apply_csirs_check({"state": "PASS", "reason": "", "checks": {}},
+                                                self._case("csirs_disabled"), d)
+            self.assertEqual(dis["state"], "PASS")
+            self.assertTrue(dis["checks"]["CSI-RS detection"])
+
+    def test_low_rsrp_cqi_or_wrong_2port_ri_downgrades_to_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "ue.log").write_text(
+                "    DL Chan: SSB 0 SINR 73.3 dB RSRP -9 dBm, RI 1 CQI 3 CSI-RS RSRP -95 dBm\n"
+            )
+            (d / "gnb.log").write_text(
+                "2026 [PHY     ] [I] [148.8] PUCCH: rnti=0x4601 format=2 csi1=0000 sinr=49.8dB\n"
+            )
+            res = csirs_suite.apply_csirs_check({"state": "PASS", "reason": "", "checks": {}},
+                                                self._case("csirs_2port_type1_tdd"), d)
+            self.assertEqual(res["state"], "INCOMPLETE")
+            self.assertFalse(res["checks"]["CSI-RS detection"])
+            self.assertIn("CSI-RS RSRP", res["reason"])
+            self.assertIn("median CQI", res["reason"])
+            self.assertIn("max RI 1 < expected 2", res["reason"])
+            self.assertIn("no non-zero gNB CSI-Part1", res["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()

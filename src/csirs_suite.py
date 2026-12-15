@@ -17,7 +17,9 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import statistics
 import sys
 import time
 
@@ -474,6 +476,102 @@ def build_plan(case):
     }
 
 
+_UE_CSIRS = re.compile(
+    r"DL Chan:.*?\bRI\s+(\d+)\s+"
+    r"(?:CQI\s+(\d+)\s+CSI-RS RSRP\s+([+-]?\d+)\s+dBm|(CQI:\s*N/A))"
+)
+_GNB_CSI1 = re.compile(r"\[PHY\s*\].*\b(?:PUCCH|PUSCH):.*\bcsi1=([01]+)")
+
+CSIRS_MIN_MEDIAN_RSRP_DBM = -60.0
+CSIRS_MIN_MEDIAN_CQI = 12.0
+CSIRS_MIN_NONZERO_CSI1_RATIO = 0.80
+
+
+def check_csirs_detection(case, out_dir):
+    """Verify UE CSI-RS RSRP/CQI/RI measurements and gNB decoded CSI reports."""
+    csi_cfg = case["cell_cfg"].get("csi") or {}
+    enabled = csi_cfg.get("csi_rs_enabled", True)
+    ue_log = Path(out_dir) / "ue.log"
+    gnb_log = Path(out_dir) / "gnb.log"
+    ue_text = ue_log.read_text(errors="replace") if ue_log.is_file() else ""
+    gnb_text = gnb_log.read_text(errors="replace") if gnb_log.is_file() else ""
+
+    ue_matches = _UE_CSIRS.findall(ue_text)
+    cqis = [int(c) for _, c, _, _ in ue_matches if c]
+    rsrps = [int(r) for _, _, r, _ in ue_matches if r]
+    ris = [int(ri) for ri, c, _, _ in ue_matches if c]
+    na_count = sum(1 for _, _, _, na in ue_matches if na)
+
+    csi1_reports = _GNB_CSI1.findall(gnb_text)
+    gnb_total = len(csi1_reports)
+    gnb_nonzero = sum(1 for bits in csi1_reports if "1" in bits)
+
+    if not enabled:
+        ok = len(rsrps) == 0 and gnb_total == 0
+        summary = "CSI-RS disabled (no UE RSRP / gNB CSI)" if ok else (
+            f"unexpected CSI-RS activity when disabled (ue_samples={len(rsrps)}, gnb_csi1={gnb_total})"
+        )
+        return {
+            "enabled": False, "ue_samples": len(rsrps), "na_samples": na_count,
+            "median_rsrp_dbm": None, "median_cqi": None, "max_ri": None,
+            "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+            "ok": ok, "reason": "" if ok else summary, "summary": summary,
+        }
+
+    if not rsrps:
+        reason = f"UE did not measure CSI-RS RSRP (CQI: N/A count={na_count}, gnb_csi1={gnb_total})"
+        return {
+            "enabled": True, "ue_samples": 0, "na_samples": na_count,
+            "median_rsrp_dbm": None, "median_cqi": None, "max_ri": None,
+            "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+            "ok": False, "reason": reason, "summary": reason,
+        }
+
+    med_rsrp = round(statistics.median(rsrps), 1)
+    med_cqi = round(statistics.median(cqis), 1)
+    max_ri = max(ris)
+    tx_ant = int(case["cell_cfg"].get("nof_antennas_dl", 1))
+    rx_ant = int(case["cell_cfg"].get("nof_antennas_ul", 1))
+    # OAI UE computes RI for 2x2 MIMO (csi_rx.c:565); 4x4 RI computation is unimplemented upstream (returns RI=1).
+    expected_ri = 2 if (tx_ant == 2 and rx_ant == 2) else 1
+
+    failures = []
+    if na_count > 0:
+        failures.append(f"UE reported CQI: N/A {na_count} time(s)")
+    if med_rsrp < CSIRS_MIN_MEDIAN_RSRP_DBM:
+        failures.append(f"median CSI-RS RSRP {med_rsrp:.1f} dBm < {CSIRS_MIN_MEDIAN_RSRP_DBM:.1f} dBm")
+    if med_cqi < CSIRS_MIN_MEDIAN_CQI:
+        failures.append(f"median CQI {med_cqi:.1f} < {CSIRS_MIN_MEDIAN_CQI:.1f}")
+    if max_ri < expected_ri:
+        failures.append(f"max RI {max_ri} < expected {expected_ri} for {tx_ant}T{rx_ant}R")
+    if gnb_nonzero == 0:
+        failures.append(f"no non-zero gNB CSI-Part1 reports decoded (total={gnb_total})")
+    elif gnb_nonzero / gnb_total < CSIRS_MIN_NONZERO_CSI1_RATIO:
+        failures.append(
+            f"non-zero gNB CSI-Part1 ratio {gnb_nonzero}/{gnb_total} < {CSIRS_MIN_NONZERO_CSI1_RATIO:.0%}"
+        )
+
+    ok = not failures
+    summary = f"CSI-RS RSRP={med_rsrp:.0f}dBm CQI={med_cqi:.0f} RI={max_ri} csi1={gnb_nonzero}/{gnb_total}"
+    reason = "" if ok else f"CSI-RS detection check failed ({'; '.join(failures)})"
+    return {
+        "enabled": True, "ue_samples": len(rsrps), "na_samples": na_count,
+        "median_rsrp_dbm": med_rsrp, "median_cqi": med_cqi, "max_ri": max_ri,
+        "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+        "ok": ok, "reason": reason, "summary": summary,
+    }
+
+
+def apply_csirs_check(res, case, out_dir):
+    csirs_res = check_csirs_detection(case, out_dir)
+    res["csirs_check"] = csirs_res
+    res.setdefault("checks", {})["CSI-RS detection"] = csirs_res["ok"]
+    if res["state"] == "PASS" and not csirs_res["ok"]:
+        res["state"] = "INCOMPLETE"
+        res["reason"] = csirs_res["reason"]
+    return res
+
+
 def run_csirs_case(case, out_dir, duration, core=False, payload_duration=3.0,
                    container=payload.DEFAULT_CONTAINER, payload_tool="auto"):
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -490,7 +588,17 @@ def run_csirs_case(case, out_dir, duration, core=False, payload_duration=3.0,
                           container=container, payload_tool=payload_tool)
     res["dimension"] = case["dimension"]
     res["spec_ref"] = case["spec_ref"]
-    return res
+    return apply_csirs_check(res, case, out_dir)
+
+
+def _detail_with_csirs(item):
+    base = (payload.format_summary(item.get("payload"))
+            if item["state"] == "PASS" and item.get("payload")
+            else (item.get("reason") or "-"))
+    csirs_summary = (item.get("csirs_check") or {}).get("summary")
+    if item["state"] == "PASS" and csirs_summary:
+        return f"{base}; {csirs_summary}" if base and base != "-" else csirs_summary
+    return base
 
 
 def report(verdicts, out_dir):
@@ -506,12 +614,10 @@ def report(verdicts, out_dir):
         run = item.get("run") or {}
         cell_str = (f"n{run['band']} {run['bandwidth_mhz']}M/{run['scs_khz']}k "
                     f"{run['antennas']}") if run.get("band") else "-"
-        detail = (payload.format_summary(item.get("payload"))
-                  if item["state"] == "PASS" and item.get("payload")
-                  else (item.get("reason") or "-"))
+        detail = _detail_with_csirs(item)
         lines.append(
             f"| `{item['case']}` | `{item.get('dimension', '-')}` | {cell_str} | "
-            f"**{item['state']}** | {detail.splitlines()[0][:150]} |"
+            f"**{item['state']}** | {detail.splitlines()[0][:220]} |"
         )
 
     summary = {}
@@ -535,7 +641,7 @@ def report(verdicts, out_dir):
         )
 
     (out_dir / "csirs_report.md").write_text("\n".join(lines) + "\n")
-    summary_lines = [f"{item['state']:10s} {item['case']:32s} {matrix._detail(item)}" for item in verdicts]
+    summary_lines = [f"{item['state']:10s} {item['case']:32s} {_detail_with_csirs(item)}" for item in verdicts]
     return summary_lines + ["", totals, f"OCUDU-unsupported CSI-RS cases recorded: {len(OCUDU_UNSUPPORTED)}"]
 
 
