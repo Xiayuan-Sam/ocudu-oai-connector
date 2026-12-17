@@ -480,11 +480,46 @@ _UE_CSIRS = re.compile(
     r"DL Chan:.*?\bRI\s+(\d+)\s+"
     r"(?:CQI\s+(\d+)\s+CSI-RS RSRP\s+([+-]?\d+)\s+dBm|(CQI:\s*N/A))"
 )
-_GNB_CSI1 = re.compile(r"\[PHY\s*\].*\b(?:PUCCH|PUSCH):.*\bcsi1=([01]+)")
+_GNB_CSI1 = re.compile(r"\[PHY\s*\].*\b(PUCCH|PUSCH):.*\bcsi1=([^\s,]*)")
+_CODEBOOK = re.compile(r"Configuring the (Type-II?) codebook(?:\. Cause: ([^\n]+))?")
 
 CSIRS_MIN_MEDIAN_RSRP_DBM = -60.0
 CSIRS_MIN_MEDIAN_CQI = 12.0
 CSIRS_MIN_NONZERO_CSI1_RATIO = 0.80
+
+
+def _csi_reports(text, cfg):
+    """Count every attempt, including OCUDU's invalid UCI payload (all twos)."""
+    total = nonzero = invalid = transition_invalid = 0
+    selected = cause = None
+    channel = "PUSCH" if cfg.get("report_type") == "aperiodic" else "PUCCH"
+    after_selection = False
+    transition = False
+    for line in text.splitlines():
+        if "DCCH DL rrcRelease" in line or "CCCH DL rrcSetup" in line:
+            transition = True
+        elif "DCCH UL rrcReconfigurationComplete" in line:
+            transition = False
+        if "Configuring the Type-" in line and (selection := _CODEBOOK.search(line)):
+            selected, cause = selection.groups()
+            after_selection = False
+        if "csi1=" not in line or not (match := _GNB_CSI1.search(line)):
+            continue
+        transport, bits = match.groups()
+        total += 1
+        if not re.fullmatch(r"[01]+", bits):
+            invalid += 1
+            transition_invalid += int(transition)
+        elif "1" in bits:
+            nonzero += 1
+            if transport == channel and not transition:
+                after_selection = True
+    return {
+        "gnb_csi1_total": total, "gnb_csi1_nonzero": nonzero, "gnb_csi1_invalid": invalid,
+        "gnb_csi1_transition_invalid": transition_invalid, "gnb_csi1_active_invalid": invalid - transition_invalid,
+        "codebook": selected,
+        "codebook_reason": cause, "expected_channel": channel, "report_observed": after_selection,
+    }
 
 
 def check_csirs_detection(case, out_dir):
@@ -502,9 +537,9 @@ def check_csirs_detection(case, out_dir):
     ris = [int(ri) for ri, c, _, _ in ue_matches if c]
     na_count = sum(1 for _, _, _, na in ue_matches if na)
 
-    csi1_reports = _GNB_CSI1.findall(gnb_text)
-    gnb_total = len(csi1_reports)
-    gnb_nonzero = sum(1 for bits in csi1_reports if "1" in bits)
+    reports = _csi_reports(gnb_text, csi_cfg)
+    gnb_total = reports["gnb_csi1_total"]
+    gnb_nonzero = reports["gnb_csi1_nonzero"]
 
     if not enabled:
         ok = len(rsrps) == 0 and gnb_total == 0
@@ -514,7 +549,7 @@ def check_csirs_detection(case, out_dir):
         return {
             "enabled": False, "ue_samples": len(rsrps), "na_samples": na_count,
             "median_rsrp_dbm": None, "median_cqi": None, "max_ri": None,
-            "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+            **reports,
             "ok": ok, "reason": "" if ok else summary, "summary": summary,
         }
 
@@ -523,7 +558,7 @@ def check_csirs_detection(case, out_dir):
         return {
             "enabled": True, "ue_samples": 0, "na_samples": na_count,
             "median_rsrp_dbm": None, "median_cqi": None, "max_ri": None,
-            "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+            **reports,
             "ok": False, "reason": reason, "summary": reason,
         }
 
@@ -544,6 +579,13 @@ def check_csirs_detection(case, out_dir):
         failures.append(f"median CQI {med_cqi:.1f} < {CSIRS_MIN_MEDIAN_CQI:.1f}")
     if max_ri < expected_ri:
         failures.append(f"max RI {max_ri} < expected {expected_ri} for {tx_ant}T{rx_ant}R")
+    limit = min(tx_ant, int(case["cell_cfg"].get("pdsch", {}).get("max_rank", tx_ant)))
+    if max_ri > limit:
+        failures.append(f"max RI {max_ri} exceeds rank limit {limit}")
+    if csi_cfg.get("type2_codebook_enabled") and reports["codebook"] != "Type-II":
+        failures.append("Type-II not negotiated (" + (reports["codebook_reason"] or "no selection evidence") + ")")
+    if gnb_nonzero and not reports["report_observed"]:
+        failures.append(f"no non-zero CSI-Part1 on {reports['expected_channel']} after configuration")
     if gnb_nonzero == 0:
         failures.append(f"no non-zero gNB CSI-Part1 reports decoded (total={gnb_total})")
     elif gnb_nonzero / gnb_total < CSIRS_MIN_NONZERO_CSI1_RATIO:
@@ -553,11 +595,13 @@ def check_csirs_detection(case, out_dir):
 
     ok = not failures
     summary = f"CSI-RS RSRP={med_rsrp:.0f}dBm CQI={med_cqi:.0f} RI={max_ri} csi1={gnb_nonzero}/{gnb_total}"
+    if reports["gnb_csi1_invalid"]:
+        summary += f" invalid={reports['gnb_csi1_invalid']} (transition={reports['gnb_csi1_transition_invalid']})"
     reason = "" if ok else f"CSI-RS detection check failed ({'; '.join(failures)})"
     return {
         "enabled": True, "ue_samples": len(rsrps), "na_samples": na_count,
         "median_rsrp_dbm": med_rsrp, "median_cqi": med_cqi, "max_ri": max_ri,
-        "gnb_csi1_total": gnb_total, "gnb_csi1_nonzero": gnb_nonzero,
+        **reports,
         "ok": ok, "reason": reason, "summary": summary,
     }
 

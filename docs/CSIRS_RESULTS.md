@@ -4,45 +4,45 @@
 
 | case | dimension | cell | state | detail |
 |---|---|---|---|---|
-| `csirs_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.9ms, iperf3 UL 15.23 / DL 38.27 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=466/466 |
+| `csirs_baseline` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.9ms, iperf3 UL 15.23 / DL 38.27 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=466/468 invalid=2 (transition=2) |
 | `csirs_disabled` | `baseline` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.9ms, iperf3 UL 15.63 / DL 6.81 Mbps; CSI-RS disabled (no UE RSRP / gNB CSI) |
-| `csirs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.7ms, iperf3 UL 14.67 / DL 38.78 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=923/923 |
+| `csirs_period_10ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 17.7ms, iperf3 UL 14.67 / DL 38.78 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=923/928 invalid=5 (transition=5) |
 | `csirs_period_40ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.7ms, iperf3 UL 15.80 / DL 41.93 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=244/244 |
 | `csirs_period_80ms_tdd` | `periodicity` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.8ms, iperf3 UL 14.98 / DL 43.49 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=122/123 |
-| `csirs_period_10ms_fdd_10mhz` | `periodicity` | n3 10M/15k 1T1R | **PASS** | ping 3/3 11.1ms, iperf3 UL 28.93 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=1323/1323 |
-| `csirs_period_20ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.5ms, iperf3 UL 33.77 / DL 48.75 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=461/461 |
-| `csirs_period_80ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 35.67 / DL 50.33 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=115/115 |
-| `csirs_period_10ms_2port_tdd` | `periodicity` | n78 20M/30k 2T2R | **PASS** | ping 3/3 28.3ms, iperf3 UL 16.64 / DL 52.93 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=714/714 |
+| `csirs_period_10ms_fdd_10mhz` | `periodicity` | n3 10M/15k 1T1R | **PASS** | ping 3/3 11.1ms, iperf3 UL 28.93 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=1323/1329 invalid=6 (transition=6) |
+| `csirs_period_20ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 18.5ms, iperf3 UL 33.77 / DL 48.75 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=461/463 invalid=2 (transition=2) |
+| `csirs_period_80ms_fdd` | `periodicity` | n3 20M/15k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 35.67 / DL 50.33 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=115/116 invalid=1 (transition=1) |
+| `csirs_period_10ms_2port_tdd` | `periodicity` | n78 20M/30k 2T2R | **PASS** | ping 3/3 28.3ms, iperf3 UL 16.64 / DL 52.93 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=714/719 invalid=5 (transition=5) |
 | `csirs_aperiodic_1port_tdd` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 12.8ms, iperf3 UL 16.09 / DL 40.88 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=199/199 |
 | `csirs_aperiodic_1port_fdd` | `aperiodic_report` | n3 20M/15k 1T1R | **PASS** | ping 3/3 13.3ms, iperf3 UL 34.41 / DL 55.56 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=163/163 |
 | `csirs_aperiodic_2port_mimo` | `aperiodic_report` | n78 20M/30k 2T2R | **PASS** | ping 3/3 23.2ms, iperf3 UL 17.45 / DL 54.52 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=166/166 |
 | `csirs_aperiodic_4port_mimo` | `aperiodic_report` | n78 20M/30k 4T4R | **PASS** | ping 3/3 35.8ms, iperf3 UL 12.23 / DL 24.11 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=130/130 |
 | `csirs_aperiodic_cqi_table2` | `aperiodic_report` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.4ms, iperf3 UL 15.78 / DL 45.08 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=209/209 |
-| `csirs_2port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 2T2R | **PASS** | ping 3/3 21.2ms, iperf3 UL 16.80 / DL 64.47 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/364 |
-| `csirs_2port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 2T2R | **PASS** | ping 3/3 26.8ms, iperf3 UL 33.06 / DL 34.59 Mbps; CSI-RS RSRP=-27dBm CQI=15 RI=2 csi1=325/325 |
-| `csirs_4port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 32.2ms, iperf3 UL 11.73 / DL 21.49 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=259/260 |
-| `csirs_4port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 4T4R | **PASS** | ping 3/3 33.9ms, iperf3 UL 19.05 / DL 22.54 Mbps; CSI-RS RSRP=-34dBm CQI=15 RI=1 csi1=206/206 |
-| `csirs_4port_type2_codebook` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 35.3ms, iperf3 UL 11.79 / DL 22.02 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=120/120 |
-| `csirs_4port_max_rank_2` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 38.0ms, iperf3 UL 11.86 / DL 23.06 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=267/267 |
-| `csirs_cqi_table2_qam256` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 15.55 / DL 41.94 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484 |
-| `csirs_cqi_table3_qam64lowse` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.9ms, iperf3 UL 16.69 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=482/482 |
-| `csirs_cqi_table2_2port_mimo` | `cqi_table` | n78 20M/30k 2T2R | **PASS** | ping 3/3 31.1ms, iperf3 UL 16.69 / DL 51.37 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=373/373 |
-| `csirs_trs_syms_6_10_zp_sym9` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 15.68 / DL 35.65 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=468/468 |
-| `csirs_meas_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 15.24 / DL 44.55 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=494/494 |
-| `csirs_meas_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.9ms, iperf3 UL 16.95 / DL 40.88 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488 |
-| `csirs_tracking_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.8ms, iperf3 UL 15.72 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=470/470 |
-| `csirs_zp_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 15.51 / DL 43.51 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484 |
-| `csirs_meas_offset_5_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.8ms, iperf3 UL 24.12 / DL 50.32 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446 |
-| `csirs_tracking_offset_15_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.6ms, iperf3 UL 33.85 / DL 53.99 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=463/463 |
-| `csirs_zp_offset_4_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.5ms, iperf3 UL 33.08 / DL 55.57 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446 |
-| `csirs_pwr_offset_neg8` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.1ms, iperf3 UL 15.19 / DL 42.45 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=477/477 |
-| `csirs_pwr_offset_6` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.3ms, iperf3 UL 15.70 / DL 40.89 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=479/479 |
-| `csirs_pwr_offset_15` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.1ms, iperf3 UL 14.97 / DL 40.89 Mbps; CSI-RS RSRP=-25dBm CQI=15 RI=1 csi1=482/482 |
-| `csirs_pci_5_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.2ms, iperf3 UL 15.88 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488 |
-| `csirs_pci_11_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 16.07 / DL 38.78 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=491/491 |
-| `csirs_2port_pci_5` | `freq_comb_and_scram` | n78 20M/30k 2T2R | **PASS** | ping 3/3 30.0ms, iperf3 UL 16.23 / DL 53.96 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/363 |
+| `csirs_2port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 2T2R | **PASS** | ping 3/3 21.2ms, iperf3 UL 16.80 / DL 64.47 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/367 invalid=3 (transition=3) |
+| `csirs_2port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 2T2R | **PASS** | ping 3/3 26.8ms, iperf3 UL 33.06 / DL 34.59 Mbps; CSI-RS RSRP=-27dBm CQI=15 RI=2 csi1=325/328 invalid=3 (transition=3) |
+| `csirs_4port_type1_tdd` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 32.2ms, iperf3 UL 11.73 / DL 21.49 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=259/263 invalid=3 (transition=3) |
+| `csirs_4port_type1_fdd` | `ports_and_codebook` | n3 20M/15k 4T4R | **PASS** | ping 3/3 25.3ms, iperf3 UL 15.88 / DL 15.72 Mbps; CSI-RS RSRP=-34dBm CQI=15 RI=1 csi1=187/192 invalid=4 (transition=4) |
+| `csirs_4port_type2_codebook` | `ports_and_codebook` | n78 20M/30k 4T4R | **INCOMPLETE** | CSI-RS detection check failed (Type-II not negotiated (UE does not support the Type-II codebook)) |
+| `csirs_4port_max_rank_2` | `ports_and_codebook` | n78 20M/30k 4T4R | **PASS** | ping 3/3 38.0ms, iperf3 UL 11.86 / DL 23.06 Mbps; CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=267/270 invalid=3 (transition=3) |
+| `csirs_cqi_table2_qam256` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 16.6ms, iperf3 UL 15.55 / DL 41.94 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/485 invalid=1 (transition=1) |
+| `csirs_cqi_table3_qam64lowse` | `cqi_table` | n78 20M/30k 1T1R | **PASS** | ping 3/3 14.9ms, iperf3 UL 16.69 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=482/485 invalid=3 (transition=3) |
+| `csirs_cqi_table2_2port_mimo` | `cqi_table` | n78 20M/30k 2T2R | **PASS** | ping 3/3 31.1ms, iperf3 UL 16.69 / DL 51.37 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=373/376 invalid=3 (transition=3) |
+| `csirs_trs_syms_6_10_zp_sym9` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 15.68 / DL 35.65 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=468/471 invalid=3 (transition=3) |
+| `csirs_meas_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.2ms, iperf3 UL 15.24 / DL 44.55 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=494/497 invalid=3 (transition=3) |
+| `csirs_meas_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.9ms, iperf3 UL 16.95 / DL 40.88 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/491 invalid=3 (transition=3) |
+| `csirs_tracking_offset_12_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 18.8ms, iperf3 UL 15.72 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=470/473 invalid=3 (transition=3) |
+| `csirs_zp_offset_5_tdd` | `time_domain` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.5ms, iperf3 UL 15.51 / DL 43.51 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/486 invalid=2 (transition=2) |
+| `csirs_meas_offset_5_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 20.8ms, iperf3 UL 24.12 / DL 50.32 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/449 invalid=3 (transition=3) |
+| `csirs_tracking_offset_15_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 14.6ms, iperf3 UL 33.85 / DL 53.99 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=463/466 invalid=3 (transition=3) |
+| `csirs_zp_offset_4_fdd` | `time_domain` | n3 20M/15k 1T1R | **PASS** | ping 3/3 17.5ms, iperf3 UL 33.08 / DL 55.57 Mbps; CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/449 invalid=3 (transition=3) |
+| `csirs_pwr_offset_neg8` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 19.1ms, iperf3 UL 15.19 / DL 42.45 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=477/478 invalid=1 (transition=1) |
+| `csirs_pwr_offset_6` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 21.3ms, iperf3 UL 15.70 / DL 40.89 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=479/482 invalid=3 (transition=3) |
+| `csirs_pwr_offset_15` | `power_offset` | n78 20M/30k 1T1R | **PASS** | ping 3/3 15.1ms, iperf3 UL 14.97 / DL 40.89 Mbps; CSI-RS RSRP=-25dBm CQI=15 RI=1 csi1=482/484 invalid=2 (transition=2) |
+| `csirs_pci_5_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 22.2ms, iperf3 UL 15.88 / DL 42.46 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/491 invalid=3 (transition=3) |
+| `csirs_pci_11_comb_shift` | `freq_comb_and_scram` | n78 20M/30k 1T1R | **PASS** | ping 3/3 20.5ms, iperf3 UL 16.07 / DL 38.78 Mbps; CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=491/493 invalid=2 (transition=2) |
+| `csirs_2port_pci_5` | `freq_comb_and_scram` | n78 20M/30k 2T2R | **PASS** | ping 3/3 30.0ms, iperf3 UL 16.23 / DL 53.96 Mbps; CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/365 invalid=2 (transition=2) |
 
-Totals: PASS 37
+Totals: INCOMPLETE 1, PASS 36
 
 ## 3GPP CSI-RS Cases OCUDU Cannot Run (14)
 

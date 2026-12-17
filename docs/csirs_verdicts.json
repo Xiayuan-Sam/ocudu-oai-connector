@@ -133,11 +133,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 466,
+        "gnb_csi1_total": 468,
         "gnb_csi1_nonzero": 466,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=466/466"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=466/468 invalid=2 (transition=2)"
       }
     },
     {
@@ -275,6 +282,13 @@
         "max_ri": null,
         "gnb_csi1_total": 0,
         "gnb_csi1_nonzero": 0,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": false,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS disabled (no UE RSRP / gNB CSI)"
@@ -413,11 +427,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 923,
+        "gnb_csi1_total": 928,
         "gnb_csi1_nonzero": 923,
+        "gnb_csi1_invalid": 5,
+        "gnb_csi1_transition_invalid": 5,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=923/923"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=923/928 invalid=5 (transition=5)"
       }
     },
     {
@@ -555,6 +576,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 244,
         "gnb_csi1_nonzero": 244,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=244/244"
@@ -695,6 +723,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 123,
         "gnb_csi1_nonzero": 122,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=122/123"
@@ -833,11 +868,18 @@
         "median_rsrp_dbm": -18.0,
         "median_cqi": 15.0,
         "max_ri": 1,
-        "gnb_csi1_total": 1323,
+        "gnb_csi1_total": 1329,
         "gnb_csi1_nonzero": 1323,
+        "gnb_csi1_invalid": 6,
+        "gnb_csi1_transition_invalid": 6,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=1323/1323"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=1323/1329 invalid=6 (transition=6)"
       }
     },
     {
@@ -973,11 +1015,18 @@
         "median_rsrp_dbm": -21,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 461,
+        "gnb_csi1_total": 463,
         "gnb_csi1_nonzero": 461,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=461/461"
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=461/463 invalid=2 (transition=2)"
       }
     },
     {
@@ -1113,11 +1162,18 @@
         "median_rsrp_dbm": -21,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 115,
+        "gnb_csi1_total": 116,
         "gnb_csi1_nonzero": 115,
+        "gnb_csi1_invalid": 1,
+        "gnb_csi1_transition_invalid": 1,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=115/115"
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=115/116 invalid=1 (transition=1)"
       }
     },
     {
@@ -1253,11 +1309,18 @@
         "median_rsrp_dbm": -24,
         "median_cqi": 15,
         "max_ri": 2,
-        "gnb_csi1_total": 714,
+        "gnb_csi1_total": 719,
         "gnb_csi1_nonzero": 714,
+        "gnb_csi1_invalid": 5,
+        "gnb_csi1_transition_invalid": 5,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=714/714"
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=714/719 invalid=5 (transition=5)"
       }
     },
     {
@@ -1395,6 +1458,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 199,
         "gnb_csi1_nonzero": 199,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUSCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=199/199"
@@ -1535,6 +1605,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 163,
         "gnb_csi1_nonzero": 163,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUSCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=163/163"
@@ -1675,6 +1752,13 @@
         "max_ri": 2,
         "gnb_csi1_total": 166,
         "gnb_csi1_nonzero": 166,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUSCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=166/166"
@@ -1815,6 +1899,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 130,
         "gnb_csi1_nonzero": 130,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUSCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=130/130"
@@ -1955,6 +2046,13 @@
         "max_ri": 1,
         "gnb_csi1_total": 209,
         "gnb_csi1_nonzero": 209,
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUSCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
         "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=209/209"
@@ -2093,11 +2191,18 @@
         "median_rsrp_dbm": -24,
         "median_cqi": 15,
         "max_ri": 2,
-        "gnb_csi1_total": 364,
+        "gnb_csi1_total": 367,
         "gnb_csi1_nonzero": 363,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/364"
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/367 invalid=3 (transition=3)"
       }
     },
     {
@@ -2233,11 +2338,18 @@
         "median_rsrp_dbm": -27,
         "median_cqi": 15,
         "max_ri": 2,
-        "gnb_csi1_total": 325,
+        "gnb_csi1_total": 328,
         "gnb_csi1_nonzero": 325,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-27dBm CQI=15 RI=2 csi1=325/325"
+        "summary": "CSI-RS RSRP=-27dBm CQI=15 RI=2 csi1=325/328 invalid=3 (transition=3)"
       }
     },
     {
@@ -2373,11 +2485,18 @@
         "median_rsrp_dbm": -30.0,
         "median_cqi": 15.0,
         "max_ri": 1,
-        "gnb_csi1_total": 260,
+        "gnb_csi1_total": 263,
         "gnb_csi1_nonzero": 259,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=259/260"
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=259/263 invalid=3 (transition=3)"
       }
     },
     {
@@ -2429,11 +2548,11 @@
         "harq_discards": 0,
         "dl_nacks": 0,
         "ue_dl_rounds": [
-          925,
+          613,
           0
         ],
         "ue_ul_rounds": [
-          551,
+          305,
           0
         ],
         "ue_dl_retx": 0,
@@ -2488,19 +2607,19 @@
           "received": 3,
           "loss_percent": 0.0,
           "rtt_ms": {
-            "min": 27.425,
-            "avg": 33.902,
-            "max": 45.651
+            "min": 23.527,
+            "avg": 25.279,
+            "max": 28.499
           },
           "command": "ping -I oaitun_ue1 -c 3 -W 3 -i 0.2 10.45.1.1"
         },
         "throughput": {
           "ok": true,
           "tool": "iperf3",
-          "ul_bytes": 5111808,
-          "ul_mbps": 19.045,
-          "dl_bytes": 5636096,
-          "dl_mbps": 22.537
+          "ul_bytes": 2097152,
+          "ul_mbps": 15.881,
+          "dl_bytes": 1966080,
+          "dl_mbps": 15.718
         },
         "ok": true
       },
@@ -2513,11 +2632,18 @@
         "median_rsrp_dbm": -34,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 206,
-        "gnb_csi1_nonzero": 206,
+        "gnb_csi1_total": 192,
+        "gnb_csi1_nonzero": 187,
+        "gnb_csi1_invalid": 4,
+        "gnb_csi1_transition_invalid": 4,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-34dBm CQI=15 RI=1 csi1=206/206"
+        "summary": "CSI-RS RSRP=-34dBm CQI=15 RI=1 csi1=187/192 invalid=4 (transition=4)"
       }
     },
     {
@@ -2527,8 +2653,8 @@
       ],
       "kind": "cell",
       "note": "n78 4T4R TDD with type2_codebook_enabled=true and aperiodic CSI reporting on PUSCH",
-      "state": "PASS",
-      "reason": "",
+      "state": "INCOMPLETE",
+      "reason": "CSI-RS detection check failed (Type-II not negotiated (UE does not support the Type-II codebook))",
       "checks": {
         "RRC setup": true,
         "RRC connected": true,
@@ -2541,7 +2667,7 @@
         "ping": true,
         "UL payload": true,
         "DL payload": true,
-        "CSI-RS detection": true
+        "CSI-RS detection": false
       },
       "milestones": {
         "cell up": true,
@@ -2655,8 +2781,15 @@
         "max_ri": 1,
         "gnb_csi1_total": 120,
         "gnb_csi1_nonzero": 120,
-        "ok": true,
-        "reason": "",
+        "gnb_csi1_invalid": 0,
+        "gnb_csi1_transition_invalid": 0,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": "Type-I",
+        "codebook_reason": "UE does not support the Type-II codebook",
+        "expected_channel": "PUSCH",
+        "report_observed": true,
+        "ok": false,
+        "reason": "CSI-RS detection check failed (Type-II not negotiated (UE does not support the Type-II codebook))",
         "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=120/120"
       }
     },
@@ -2793,11 +2926,18 @@
         "median_rsrp_dbm": -30.0,
         "median_cqi": 15.0,
         "max_ri": 1,
-        "gnb_csi1_total": 267,
+        "gnb_csi1_total": 270,
         "gnb_csi1_nonzero": 267,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=267/267"
+        "summary": "CSI-RS RSRP=-30dBm CQI=15 RI=1 csi1=267/270 invalid=3 (transition=3)"
       }
     },
     {
@@ -2933,11 +3073,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 484,
+        "gnb_csi1_total": 485,
         "gnb_csi1_nonzero": 484,
+        "gnb_csi1_invalid": 1,
+        "gnb_csi1_transition_invalid": 1,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/485 invalid=1 (transition=1)"
       }
     },
     {
@@ -3073,11 +3220,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 482,
+        "gnb_csi1_total": 485,
         "gnb_csi1_nonzero": 482,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=482/482"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=482/485 invalid=3 (transition=3)"
       }
     },
     {
@@ -3213,11 +3367,18 @@
         "median_rsrp_dbm": -24,
         "median_cqi": 15,
         "max_ri": 2,
-        "gnb_csi1_total": 373,
+        "gnb_csi1_total": 376,
         "gnb_csi1_nonzero": 373,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=373/373"
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=373/376 invalid=3 (transition=3)"
       }
     },
     {
@@ -3353,11 +3514,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 468,
+        "gnb_csi1_total": 471,
         "gnb_csi1_nonzero": 468,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=468/468"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=468/471 invalid=3 (transition=3)"
       }
     },
     {
@@ -3493,11 +3661,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 494,
+        "gnb_csi1_total": 497,
         "gnb_csi1_nonzero": 494,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=494/494"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=494/497 invalid=3 (transition=3)"
       }
     },
     {
@@ -3633,11 +3808,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 488,
+        "gnb_csi1_total": 491,
         "gnb_csi1_nonzero": 488,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/491 invalid=3 (transition=3)"
       }
     },
     {
@@ -3773,11 +3955,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 470,
+        "gnb_csi1_total": 473,
         "gnb_csi1_nonzero": 470,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=470/470"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=470/473 invalid=3 (transition=3)"
       }
     },
     {
@@ -3913,11 +4102,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 484,
+        "gnb_csi1_total": 486,
         "gnb_csi1_nonzero": 484,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/484"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=484/486 invalid=2 (transition=2)"
       }
     },
     {
@@ -4053,11 +4249,18 @@
         "median_rsrp_dbm": -21,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 446,
+        "gnb_csi1_total": 449,
         "gnb_csi1_nonzero": 446,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446"
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/449 invalid=3 (transition=3)"
       }
     },
     {
@@ -4193,11 +4396,18 @@
         "median_rsrp_dbm": -21,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 463,
+        "gnb_csi1_total": 466,
         "gnb_csi1_nonzero": 463,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=463/463"
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=463/466 invalid=3 (transition=3)"
       }
     },
     {
@@ -4333,11 +4543,18 @@
         "median_rsrp_dbm": -21,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 446,
+        "gnb_csi1_total": 449,
         "gnb_csi1_nonzero": 446,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/446"
+        "summary": "CSI-RS RSRP=-21dBm CQI=15 RI=1 csi1=446/449 invalid=3 (transition=3)"
       }
     },
     {
@@ -4473,11 +4690,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 477,
+        "gnb_csi1_total": 478,
         "gnb_csi1_nonzero": 477,
+        "gnb_csi1_invalid": 1,
+        "gnb_csi1_transition_invalid": 1,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=477/477"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=477/478 invalid=1 (transition=1)"
       }
     },
     {
@@ -4613,11 +4837,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 479,
+        "gnb_csi1_total": 482,
         "gnb_csi1_nonzero": 479,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=479/479"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=479/482 invalid=3 (transition=3)"
       }
     },
     {
@@ -4753,11 +4984,18 @@
         "median_rsrp_dbm": -25,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 482,
+        "gnb_csi1_total": 484,
         "gnb_csi1_nonzero": 482,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-25dBm CQI=15 RI=1 csi1=482/482"
+        "summary": "CSI-RS RSRP=-25dBm CQI=15 RI=1 csi1=482/484 invalid=2 (transition=2)"
       }
     },
     {
@@ -4893,11 +5131,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 488,
+        "gnb_csi1_total": 491,
         "gnb_csi1_nonzero": 488,
+        "gnb_csi1_invalid": 3,
+        "gnb_csi1_transition_invalid": 3,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/488"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=488/491 invalid=3 (transition=3)"
       }
     },
     {
@@ -5033,11 +5278,18 @@
         "median_rsrp_dbm": -18,
         "median_cqi": 15,
         "max_ri": 1,
-        "gnb_csi1_total": 491,
+        "gnb_csi1_total": 493,
         "gnb_csi1_nonzero": 491,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=491/491"
+        "summary": "CSI-RS RSRP=-18dBm CQI=15 RI=1 csi1=491/493 invalid=2 (transition=2)"
       }
     },
     {
@@ -5173,11 +5425,18 @@
         "median_rsrp_dbm": -24,
         "median_cqi": 15,
         "max_ri": 2,
-        "gnb_csi1_total": 363,
+        "gnb_csi1_total": 365,
         "gnb_csi1_nonzero": 363,
+        "gnb_csi1_invalid": 2,
+        "gnb_csi1_transition_invalid": 2,
+        "gnb_csi1_active_invalid": 0,
+        "codebook": null,
+        "codebook_reason": null,
+        "expected_channel": "PUCCH",
+        "report_observed": true,
         "ok": true,
         "reason": "",
-        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/363"
+        "summary": "CSI-RS RSRP=-24dBm CQI=15 RI=2 csi1=363/365 invalid=2 (transition=2)"
       }
     }
   ],

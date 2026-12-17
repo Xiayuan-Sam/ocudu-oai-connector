@@ -24,6 +24,7 @@ import derive
 import link
 import matrix
 import payload
+import phy_checks
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "results/prach"
@@ -592,7 +593,7 @@ def run_prach_case(case, out_dir, duration, core=False, payload_duration=3.0,
                           container=container, payload_tool=payload_tool)
     res["dimension"] = case["dimension"]
     res["spec_ref"] = case["spec_ref"]
-    return res
+    return phy_checks.apply(res, case, out_dir, "prach")
 
 
 def report(verdicts, out_dir):

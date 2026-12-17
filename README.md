@@ -19,7 +19,7 @@ src/
   configs/gnb_zmq_n78_20mhz.yml           # cell: n78, 20 MHz, 30 kHz, PCI 1, 1T1R, no_core
   configs/gnb_zmq_with_core.yml           # overlay: AMF, NG-U and the timers a core needs
   configs/ue_zmq.conf                     # nrUE config incl. the soft SIM subscriber
-  patch/                                  # 18 upstream patches (12 OAI, 6 OCUDU; see patch/README.md)
+  patch/                                  # 21 upstream patches (14 OAI, 7 OCUDU, see patch/README.md)
   scripts/prepare.py                      # verify snapshots, stage & patch build sources
   scripts/build.sh                        # build gNB and nrUE with the ZMQ radio
   scripts/5gc.sh                          # build, start, inspect and remove Open5GS
@@ -35,7 +35,8 @@ src/
   pdsch_suite.py, pusch_suite.py,         #   SSB, PDCCH, PDSCH, PUSCH, PUCCH, PRACH,
   pucch_suite.py, prach_suite.py,         #   CSI-RS, SRS; each with --list / --core)
   csirs_suite.py, srs_suite.py
-  tests/                                  # offline unit tests (81 tests)
+  phy_checks.py                           # per-channel radio evidence checks
+  tests/                                  # offline unit tests
 docs/                                     # matrix & per-channel conformance specs + live results
 build/                                    # generated, ignored by git
 ```
@@ -125,7 +126,11 @@ make pusch-core DIMENSION=transform_precoding
 make prach-core CASES=prach_fdd_fmt0_idx16,prach_tdd_fmtC0_idx172
 ```
 
-Live `--core` results across all 8 channels (**290 / 306 PASS**, **9 INCOMPLETE**, **7 FAIL**, **104 OCUDU-unsupported** recorded — 7 of 8 suites at 100% PASS and **29 / 29 PUCCH Format 0/1/2 PASS** with 20 non-conflicting patches in [src/patch/README.md](src/patch/README.md); only PUCCH Format 3/4 unimplemented in OAI):
+Run `make build` before using the updated verdict checks. [OCUDU patch 0007](src/patch/README.md) adds the negotiated codebook and grant fields used by the suites. Each case records its observations in `verdict.json` under `checks`. Missing or inconsistent PHY evidence changes an otherwise successful run to `INCOMPLETE`. Use `--core` for cases that need post-registration traffic.
+
+The checks cover PBCH and SIB1, random access messages, DCI formats and aggregation levels, shared-channel grants matched to PHY transmissions, configured grants, decoded PUCCH formats, hopping, repetitions, CSI and SRS. A PASS covers the checks recorded for that case. Some configuration details, such as an RV sequence on a link with no retransmissions, remain unverified.
+
+**Historical core results.** Only the CSI-RS row has been refreshed with the new checks. Other rows preserve the earlier results, which can include successful links without evidence for the requested feature. The totals do not measure coverage under the new criteria.
 
 | Channel | Suite | Runnable | PASS | INCOMPLETE | FAIL | OCUDU-Unsupported | Status & Key Fixes / Findings |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -135,9 +140,9 @@ Live `--core` results across all 8 channels (**290 / 306 PASS**, **9 INCOMPLETE*
 | **PUSCH** | [spec](docs/PUSCH_CONFORMANCE.md) / [results](docs/PUSCH_RESULTS.md) | 40 | **40** | 0 | 0 | 13 | 100% PASS (fixed via `oai/0009`–`0010` + `ocudu/0004`: transform-precoding DMRS/Msg3, Configured Grant Type 1 & Type 2, narrow RB MCS step-down, UE `rx2tx` capability for `min_k2=2`) |
 | **PUCCH** | [spec](docs/PUCCH_CONFORMANCE.md) / [results](docs/PUCCH_RESULTS.md) | 45 | 29 | 9 | 7 | 11 | **29 / 29 Format 0/1/2 PASS** (fixed via `oai/0013`–`0014` + `derive.py`: Format 2 intra-slot hopping, `rx2tx=1` ZMQ/rfsim TX align & reorder flush, `min_k1`/`min_k2` `rx2tx` derivation); remaining 16 are Format 3/4 (unimplemented/broken in upstream OAI) |
 | **PRACH** | [spec](docs/PRACH_CONFORMANCE.md) / [results](docs/PRACH_RESULTS.md) | 47 | **47** | 0 | 0 | 14 | 100% PASS (fixed via `oai/0004`, `oai/0007`, `oai/0012` + `ocudu/0005`: Rel-16 2-step RACH shared ROs/MsgA scrambling/MsgB `successRAR`, Format 2/3 `ZCZ=0` thresholds, short CP & long PRACH race) |
-| **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | **37** | 0 | 0 | 14 | 100% PASS with UE CSI-RS RSRP/CQI/RI & gNB `csi1` checks (`-18..-34 dBm`, `CQI=15`, `RI=2` on 2T2R; fixed via `oai/0011` + `ocudu/0006` + ZMQ TX backoff) |
+| **CSI-RS** | [spec](docs/CSIRS_CONFORMANCE.md) / [results](docs/CSIRS_RESULTS.md) | 37 | **36** | 1 | 0 | 14 | Type-II fell back to Type-I. The CSI-Part1 denominator now includes invalid payloads. |
 | **SRS** | [spec](docs/SRS_CONFORMANCE.md) / [results](docs/SRS_RESULTS.md) | 36 | **36** | 0 | 0 | 12 | 100% PASS with gNB PHY SRS correlation checks (`+45.6..+55.9 dB` median SNR, `|EPRE-RSRP| <= 0.5 dB`, valid ratio `>= 80%`) and 0 HARQ failures |
-| **Total** | | **306** | **290** | **9** | **7** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
+| **Total** | | **306** | **289** | **10** | **7** | **104** | Machine-readable verdicts in `docs/*_verdicts.json` |
 
 ## 5GC end-to-end
 

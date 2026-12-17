@@ -52,6 +52,60 @@ class CsirsDetectionCheckTests(unittest.TestCase):
     def _case(self, name):
         return next(c for c in csirs_suite.RUNNABLE_CASES if c["name"] == name)
 
+    def evaluate(self, gnb, name="csirs_baseline", ri=1, state="PASS"):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "ue.log").write_text(f"DL Chan: SSB 0 RI {ri} CQI 15 CSI-RS RSRP -24 dBm\n")
+            (d / "gnb.log").write_text(gnb)
+            return csirs_suite.apply_csirs_check(
+                {"state": state, "reason": "original" if state != "PASS" else ""}, self._case(name), d)
+
+    def test_type_ii_requires_selection_and_subsequent_report(self):
+        name = "csirs_4port_type2_codebook"
+        wait = "[DU-MNG ] ue=0: Configuring the Type-I codebook. Cause: UE capabilities have not been decoded yet\n"
+        reject = "[DU-MNG ] ue=0: Configuring the Type-I codebook. Cause: UE does not support the Type-II codebook\n"
+        select = "[DU-MNG ] ue=0: Configuring the Type-II codebook\n"
+        report = "[PHY ] PUSCH: rnti=0x4601 csi1=001111\n"
+        self.assertEqual(self.evaluate(wait + select + report, name)["state"], "PASS")
+        for trace in (report, wait + report, report + select, select + reject + report,
+                      select + report.replace("PUSCH", "PUCCH")):
+            self.assertEqual(self.evaluate(trace, name)["state"], "INCOMPLETE")
+        result = self.evaluate(wait + reject + report, name)
+        self.assertIn("UE does not support the Type-II codebook", result["reason"])
+        self.assertEqual(self.evaluate(reject + report, name, state="FAIL")["reason"], "original")
+
+    def test_invalid_payloads_count_in_ratio_and_disabled_check(self):
+        valid = "[PHY ] PUCCH: rnti=0x4601 csi1=1111\n"
+        invalid = "[PHY ] PUSCH: rnti=0x4601 csi1=2222\n"
+        result = self.evaluate(valid + invalid * 9)
+        self.assertEqual(result["state"], "INCOMPLETE")
+        check = result["csirs_check"]
+        self.assertEqual((check["gnb_csi1_nonzero"], check["gnb_csi1_total"], check["gnb_csi1_invalid"]),
+                         (1, 10, 9))
+        self.assertEqual(check["gnb_csi1_active_invalid"], 9)
+        result = self.evaluate(valid * 4 + "[RRC ] DCCH DL rrcRelease\n" + invalid)
+        self.assertEqual(result["state"], "PASS")
+        self.assertEqual(result["csirs_check"]["gnb_csi1_transition_invalid"], 1)
+        self.assertEqual(self.evaluate(valid + invalid.replace("2222", "1122"))["state"], "INCOMPLETE")
+        self.assertEqual(self.evaluate(valid + invalid.replace("2222", "1112"))["state"], "INCOMPLETE")
+        self.assertEqual(self.evaluate(valid + invalid.replace("2222", ""))["state"], "INCOMPLETE")
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "gnb.log").write_text(invalid)
+            self.assertFalse(csirs_suite.check_csirs_detection(self._case("csirs_disabled"), d)["ok"])
+
+    def test_report_must_reach_the_requested_channel_during_active_operation(self):
+        setup = "[RRC ] CCCH DL rrcSetup\n"
+        connected = "[RRC ] DCCH UL rrcReconfigurationComplete\n"
+        report = "[PHY ] PUCCH: csi1=1111\n"
+        self.assertEqual(self.evaluate(setup + report + connected)["state"], "INCOMPLETE")
+        self.assertEqual(self.evaluate(setup + connected + report)["state"], "PASS")
+        self.assertEqual(self.evaluate(report.replace("PUCCH", "PUSCH"))["state"], "INCOMPLETE")
+
+    def test_rank_restriction(self):
+        report = "[PHY ] PUCCH: csi1=1111\n"
+        self.assertEqual(self.evaluate(report, "csirs_4port_max_rank_2", ri=4)["state"], "INCOMPLETE")
+
     def test_valid_csirs_and_disabled_checks(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)

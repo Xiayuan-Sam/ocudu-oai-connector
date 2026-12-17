@@ -148,6 +148,8 @@ def runnable_config(config, srate, tx_ports, rx_ports, log_dir, log_name="gnb.lo
         cu_cp["inactivity_timer"] = 1
     out["ru_sdr"] = zmq_radio(srate, tx_ports, rx_ports, tx_gain_backoff=_zmq_tx_gain_backoff(out))
     out["log"] = {"filename": f"{log_dir}/{log_name}", "all_level": "info"}
+    if "fixed_sib1_mcs" in out.get("cell_cfg", {}).get("pdsch", {}):
+        out["log"]["broadcast_enabled"] = True
     out["pcap"] = {
         "mac_enable": False, "mac_filename": f"{log_dir}/mac.pcap",
         "ngap_enable": False, "ngap_filename": f"{log_dir}/ngap.pcap",

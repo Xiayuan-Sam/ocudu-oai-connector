@@ -24,6 +24,12 @@ Every runnable case must achieve:
 - Bi-directional UL & DL `iperf3` payload
 - **0 HARQ failures** (no gNB DL NACK / UL CRC KO, no UE DL/UL retransmission)
 
+Enabled cases also require median UE CSI-RS RSRP of at least −60 dBm, median CQI of at least 12, no unavailable CQI samples and RI within the case limits. At least 80% of all logged CSI-Part1 attempts must be binary and nonzero. Zero and invalid payloads (including `2222`) stay in the denominator. The JSON records invalid counts separately during setup and release transitions and during active operation. The disabled case requires zero UE measurements and zero gNB reports.
+
+Periodic reporting needs a nonzero PUCCH report and aperiodic reporting needs a nonzero PUSCH report. The Type-II case also requires an explicit final Type-II selection followed by a report on the expected channel. A Type-I fallback or missing evidence yields `INCOMPLETE` when the link otherwise passes.
+
+The [updated results](CSIRS_RESULTS.md) use 36 archived runs checked against their original verdicts and a fresh core run for `csirs_4port_type1_fdd`, whose local logs differed from the published run. The new run used a 15-second attach timeout and one second of payload per direction.
+
 ## Runnable CSI-RS Test Cases (37)
 
 | # | Case | Dimension | 3GPP Reference | Description |
